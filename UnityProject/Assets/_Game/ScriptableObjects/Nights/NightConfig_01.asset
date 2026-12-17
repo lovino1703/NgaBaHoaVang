@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e5bfc03472b25e4a9c86a275d990eb9, type: 3}
+  m_Name: NightConfig_01
+  m_EditorClassIdentifier: 
+  nightNumber: 1
+  lunarDateLabel: "11/7 \xC2m l\u1ECBch"
+  nightTitle: "M\u1EDF C\u1EEDa Ti\u1EC7m"
+  nightObjectiveHint: "L\xE0m quen qu\u1EA7y h\xE0ng, S\u1ED5 H\xF3a V\xE0ng v\xE0
+    ti\u1EBFp \u0111\xF3n nh\u1EEFng v\u1ECB kh\xE1ch \u0111\xEAm \u0111\u1EA7u th\xE1ng
+    B\u1EA3y."
+  nightIntroDialogues:
+  - dialogueId: n1_intro_01
+    speakerName: An
+    text: "\u0110\xEAm 11 th\xE1ng B\u1EA3y \xE2m l\u1ECBch. \xD4ng n\u1ED9i bi\u1EC7t
+      t\u0103m \u0111\xE3 ba h\xF4m, ch\u1EC9 \u0111\u1EC3 l\u1EA1i cu\u1ED1n <color=#E8C56E>S\u1ED5
+      H\xF3a V\xE0ng</color> v\xE0 h\u1ED9p b\xF9a c\u0169 tr\xEAn qu\u1EA7y."
+    useRevealedPortrait: 0
+    sfxCueName: 
+  - dialogueId: n1_intro_02
+    speakerName: "L\u1EDDi d\u1EB7n m\u1EF1c \u0111\u1ECF c\u1EE7a \xF4ng n\u1ED9i"
+    text: "<i>\"C\xF2n 5 \u0111\xEAm n\u1EEFa \u0111\u1EBFn R\u1EB1m th\xE1ng B\u1EA3y.
+      Ti\u1EC7m tuy\u1EC7t \u0111\u1ED1i kh\xF4ng \u0111\u01B0\u1EE3c \u0111\xF3ng
+      c\u1EEDa. H\xF3a \u0111\xFAng l\u1EC5 cho ng\u01B0\u1EDDi c\u1EA7n, \u0111u\u1ED5i
+      k\u1EBB gi\u1EA3 d\u1EA1ng, v\xE0 s\u1ED1ng ch\u1EBFt kh\xF4ng \u0111\u01B0\u1EE3c
+      giao <color=#B83227>Chi\u1EBFc \u0110\xF2 Gi\u1EA5y Kh\xF4ng Ng\u01B0\u1EDDi</color>
+      cho b\u1EA5t k\u1EF3 ai g\xF5 c\u1EEDa sau n\u1EEDa \u0111\xEAm.\"</i>"
+    useRevealedPortrait: 0
+    sfxCueName: 
+  customers:
+  - {fileID: 11400000, guid: 8abe90201ea9e8c4997dbb4061863799, type: 2}
+  - {fileID: 11400000, guid: d9c0d8e05c1c1244d9c4880bb55a42b9, type: 2}
+  - {fileID: 11400000, guid: 386ee03f8a7669e4cad712fd2ee46a19, type: 2}
+  - {fileID: 11400000, guid: d35e091f6958cc7409445182e2fdd1d7, type: 2}
+  - {fileID: 11400000, guid: d654f550d1f72024ead871c944efe775, type: 2}
+  - {fileID: 11400000, guid: a670e89279566484898fe6687f36a144, type: 2}
+  - {fileID: 11400000, guid: 82b708461e38fa549bada8f2a14369d7, type: 2}
+  - {fileID: 11400000, guid: 6b85470a7a54d2e4dbce27632bab4630, type: 2}
+  - {fileID: 11400000, guid: aa6c7f22923774b4ebde75b908e7d34c, type: 2}
+  - {fileID: 11400000, guid: fb12627993552e54999b72e6fa6a6045, type: 2}
+  ambientLightColor: {r: 0.24, g: 0.29, b: 0.3, a: 1}
+  ambientLightIntensity: 0.55
+  oilLampIntensity: 1.25
+  rainIntensity: 0.25
+  bgmClip: {fileID: 0}
+  ambienceClip: {fileID: 0}
+  hasInterNightShop: 1
+  shopTalismans:
+  - {fileID: 11400000, guid: ebf3ba53e3b50e34498dd9ff50112969, type: 2}
+  - {fileID: 11400000, guid: 025de6fd615f13841afa71b836c13267, type: 2}
+  - {fileID: 11400000, guid: 23b4949c38b1832478d9837f0174e12b, type: 2}
+  - {fileID: 11400000, guid: 996bd34d630b9d14cac4439f7ba8bd3d, type: 2}
+  - {fileID: 11400000, guid: 5b60953f8ba00694f9dd6fa20570af84, type: 2}
+  - {fileID: 11400000, guid: 0fa53190e93784d409ec04758bd80518, type: 2}
+  autoUnlockLedgerEntries: []

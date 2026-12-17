@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 796274869bf97de4db938cf015ff69fc, type: 3}
+  m_Name: Offering_05_DoKhongNguoi
+  m_EditorClassIdentifier: 
+  offeringId: do_khong_nguoi
+  displayName: "Chi\u1EBFc \u0110\xF2 Gi\u1EA5y Kh\xF4ng Ng\u01B0\u1EDDi"
+  description: "C\u1ED5 v\u1EADt gi\u1EA5y \xF4ng n\u1ED9i t\u1EF1 tay d\xE1n \u0111\u1EB7t
+    tr\xEAn g\xF3c b\xE0n."
+  icon: {fileID: 0}
+  isUnmannedBoat: 1
+  isLiberationBoat: 0

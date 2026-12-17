@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf8dc032d32f381428ef0e6ad17aac47, type: 3}
+  m_Name: N1_07_ChiLan
+  m_EditorClassIdentifier: 
+  customerId: n1_07
+  displayName: "Ch\u1ECB Lan (Kh\xE1ch l\u1EA1)"
+  customerType: 0
+  appearanceNote: "\u0102n m\u1EB7c ch\u1EC9nh t\u1EC1, nh\xECn quanh \u0111\u1EA7y
+    ng\u1EA1i ng\xF9ng nh\u01B0 s\u1EE3 ng\u01B0\u1EDDi quen b\u1EAFt g\u1EB7p."
+  baseSprite: {fileID: 21300000, guid: 13d25e649e55e7341ada0e9e43a7c3ab, type: 3}
+  revealedSprite: {fileID: 21300000, guid: 13d25e649e55e7341ada0e9e43a7c3ab, type: 3}
+  shadowSprite: {fileID: 21300000, guid: 0d21095d423f1024ca64be4f06e74a89, type: 3}
+  shadowType: 0
+  shadowDescription: "B\xF3ng ng\u01B0\u1EDDi ph\u1EE5 n\u1EEF \u0111\u1ED5 r\xF5
+    n\xE9t v\xE0 \u0111\u1EC1u \u0111\u1EB7n tr\xEAn v\xE1ch."
+  counterItemName: "Chi\u1EBFc v\xED v\u1EA3i nh\u1ECF"
+  counterItemDescription: "V\xED v\u1EA3i s\u1EA1ch s\u1EBD th\u01A1m m\xF9i d\u1EA7u
+    gi\xF3, ho\xE0n to\xE0n b\xECnh th\u01B0\u1EDDng."
+  counterItemSprite: {fileID: 21300000, guid: df8f11ed9c9f9f645bc40eb93caeb082, type: 3}
+  revealedCounterItemSprite: {fileID: 0}
+  hiddenClues:
+  - clueId: n1_07_clue
+    clueTitle: "T\u1EA5m \u1EA3nh c\u0169 g\u1EA5p nh\u1ECF"
+    clueDescription: "Ch\u1ECB l\xE9n \u0111i c\xFAng cho ng\u01B0\u1EDDi y\xEAu
+      c\u0169 \u0111\xE3 m\u1EA5t nhi\u1EC1u n\u0103m n\xEAn ng\u1EA1i kh\xF4ng mu\u1ED1n
+      n\xF3i th\u1EADt."
+    isOnCounterItem: 0
+    normalizedPosition: {x: 0.5, y: 0.5}
+    normalizedRadius: 0.16
+  introDialogues:
+  - dialogueId: n1_c7_01
+    speakerName: "Ch\u1ECB Lan"
+    text: "Em \u01A1i, b\xE1n g\u1EA5p cho ch\u1ECB m\u1ED9t b\u1ED9 l\u1EC5... \xE0,
+      lo\u1EA1i <color=#E8C56E>Qu\u1EA7n \xC1o Gi\u1EA5y</color> d\xE0nh cho ng\u01B0\u1EDDi
+      \u0111\xE3 khu\u1EA5t \u1EA5y."
+    useRevealedPortrait: 0
+    sfxCueName: 
+  - dialogueId: n1_c7_02
+    speakerName: "Ch\u1ECB Lan"
+    text: "Ch\u1ECB mua gi\xF9m h\xE0ng x\xF3m th\xF4i ch\u1EE9 nh\xE0 ch\u1ECB kh\xF4ng
+      c\xF3 ai c\u1EA7n \u0111\xE2u, em g\xF3i nhanh gi\xFAp ch\u1ECB nh\xE9."
+    useRevealedPortrait: 0
+    sfxCueName: 
+  epKhaiDialogues:
+  - dialogueId: n1_07_ep
+    speakerName: "Ch\u1ECB Lan"
+    text: "\u1EEA th\xEC... ch\u1ECB mua c\xFAng cho m\u1ED9t ng\u01B0\u1EDDi b\u1EA1n
+      c\u0169 m\u1EA5t s\u1EDBm. S\u1EE3 ch\u1ED3ng ch\u1ECB bi\u1EBFt l\u1EA1i gi\u1EADn
+      n\xEAn ch\u1ECB m\u1EDBi n\xF3i d\u1ED1i l\xE0 mua gi\xF9m th\xF4i."
+    useRevealedPortrait: 0
+    sfxCueName: 
+  troGaoReactionDialogues:
+  - dialogueId: n1_07_tg
+    speakerName: "Ch\u1ECB Lan"
+    text: "Tr\u1EDDi \u0111\u1EA5t \u01A1i! T\u1EF1 d\u01B0ng em r\u1EAFc tro g\u1EA1o
+      l\xE0m g\xEC, ch\u1ECB \u0111\xE2u ph\u1EA3i ma qu\u1EF7!"
+    useRevealedPortrait: 0
+    sfxCueName: 
+  correctActions: 00000000
+  requiredOffering: {fileID: 11400000, guid: e6f779a7612c0094484e46a4ecb919b5, type: 2}
+  requiresExposeToLiberate: 0
+  troGaoExposesCustomer: 0
+  troGaoScaresCustomer: 1
+  huongHoaReward: 15
+  noTalismanBonus: 5
+  wrongDecisionDuongKhiPenalty: 1
+  troGaoPenaltyHuongHoa: 10
+  outcomeCorrectDialogues:
+  - dialogueId: n1_07_ok
+    speakerName: "Ch\u1ECB Lan"
+    text: "C\u1EA3m \u01A1n em nhi\u1EC1u l\u1EAFm. Em \u0111\u1EEBng k\u1EC3 v\u1EDBi
+      ai l\xE0 th\u1EA5y ch\u1ECB gh\xE9 \u0111\xE2y nh\xE9."
+    useRevealedPortrait: 0
+    sfxCueName: 
+  outcomeWrongDialogues:
+  - dialogueId: n1_07_fail
+    speakerName: "Ch\u1ECB Lan"
+    text: "\u01A0 \u0111\xE2y \u0111\xE2u ph\u1EA3i qu\u1EA7n \xE1o gi\u1EA5y...
+      Th\xF4i ch\u1ECB \u0111i ti\u1EC7m kh\xE1c v\u1EADy."
+    useRevealedPortrait: 0
+    sfxCueName: 
+  outcomeRefuseDialogues:
+  - dialogueId: n1_07_fail
+    speakerName: "Ch\u1ECB Lan"
+    text: "\u01A0 \u0111\xE2y \u0111\xE2u ph\u1EA3i qu\u1EA7n \xE1o gi\u1EA5y...
+      Th\xF4i ch\u1ECB \u0111i ti\u1EC7m kh\xE1c v\u1EADy."
+    useRevealedPortrait: 0
+    sfxCueName: 
+  outcomeExorciseDialogues:
+  - dialogueId: n1_07_fail
+    speakerName: "Ch\u1ECB Lan"
+    text: "\u01A0 \u0111\xE2y \u0111\xE2u ph\u1EA3i qu\u1EA7n \xE1o gi\u1EA5y...
+      Th\xF4i ch\u1ECB \u0111i ti\u1EC7m kh\xE1c v\u1EADy."
+    useRevealedPortrait: 0
+    sfxCueName: 
+  outcomeLiberateDialogues: []
+  outcomeScapegoatAcceptDialogues: []
+  isNight3SpecialGuest: 0
+  isNight4Culprit: 0
+  isNight5FerrySpirit: 0
+  unlockedLedgerEntryOnSuccess: {fileID: 0}

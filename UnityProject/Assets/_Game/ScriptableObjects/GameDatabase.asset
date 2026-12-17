@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcf0d448959d3194aa15ada68ccc4099, type: 3}
+  m_Name: GameDatabase
+  m_EditorClassIdentifier: 
+  nights:
+  - {fileID: 11400000, guid: 7fd9d80b09f532b41aecd62089ce454b, type: 2}
+  talismans:
+  - {fileID: 11400000, guid: ebf3ba53e3b50e34498dd9ff50112969, type: 2}
+  - {fileID: 11400000, guid: 025de6fd615f13841afa71b836c13267, type: 2}
+  - {fileID: 11400000, guid: 23b4949c38b1832478d9837f0174e12b, type: 2}
+  - {fileID: 11400000, guid: 996bd34d630b9d14cac4439f7ba8bd3d, type: 2}
+  - {fileID: 11400000, guid: 5b60953f8ba00694f9dd6fa20570af84, type: 2}
+  - {fileID: 11400000, guid: 0fa53190e93784d409ec04758bd80518, type: 2}
+  offerings:
+  - {fileID: 11400000, guid: 27a2ea562746877448543244c89e8b4c, type: 2}
+  - {fileID: 11400000, guid: e6f779a7612c0094484e46a4ecb919b5, type: 2}
+  - {fileID: 11400000, guid: 0e3a65864963b254798ee92660173f81, type: 2}
+  - {fileID: 11400000, guid: ba929a2ac29b3e746a77b202e59a768f, type: 2}
+  - {fileID: 11400000, guid: 8b1881bb407aef54e9f4327964144563, type: 2}
+  ledgerEntries:
+  - {fileID: 11400000, guid: 4017c22029d4d0d48b309309cf9d061f, type: 2}
+  - {fileID: 11400000, guid: b7afe646d40c5634cba916db127fcbaa, type: 2}
+  - {fileID: 11400000, guid: 7a9d2b49dc8913f48a107196b1763d25, type: 2}
+  - {fileID: 11400000, guid: cae5d4c20ae5fbc4bb60175e55fb5809, type: 2}
+  - {fileID: 11400000, guid: 7b80cf963053ff8478f8e7cef686b0d8, type: 2}
+  endings: []

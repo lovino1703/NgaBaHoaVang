@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc47305e7ca42ed449d94ecbe559b576, type: 3}
+  m_Name: Ledger_05_LoiDonBenCu
+  m_EditorClassIdentifier: 
+  entryId: journal_bencu_rumor
+  tabType: 2
+  title: "L\u1EDDi k\u1EC3 c\u1EE7a Ch\xFA B\u1EA3y v\u1EC1 B\u1EBFn C\u0169"
+  content: "Ch\xFA B\u1EA3y \u0111\u1EA7u ng\xF5 nh\u1EAFc l\u1EA1i v\u1EE5 ch\xECm
+    \u0111\xF2 \u0111\xEAm b\xE3o 15 n\u0103m tr\u01B0\u1EDBc ngay sau l\u01B0ng
+    ti\u1EC7m.\n\nD\xE2n l\xE0ng ai c\u0169ng ngh\u0129 l\xE0 tai n\u1EA1n, nh\u01B0ng
+    t\u1EEB d\u1EA1o \u1EA5y \xF4ng n\u1ED9i \u0111\u1ED9t ng\u1ED9t \u0111\xF3ng
+    c\u1EEDa b\u1EBFn v\xE0 \xEDt khi cho An l\u1EA1i g\u1EA7n b\u1EDD s\xF4ng."
+  unlockNight: 1
+  unlockedByDefault: 0
+  illustration: {fileID: 0}

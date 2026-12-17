@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 796274869bf97de4db938cf015ff69fc, type: 3}
+  m_Name: Offering_01_TienVang
+  m_EditorClassIdentifier: 
+  offeringId: tien_vang
+  displayName: "Ti\u1EC1n V\xE0ng & Nhang \u0110\xE8n"
+  description: "L\u1EC5 c\u01A1 b\u1EA3n d\xF9ng cho ng\u01B0\u1EDDi \u0111i c\xFAng
+    gia ti\xEAn, c\xFAng r\u1EB1m ho\u1EB7c th\xED th\u1EF1c c\xF4 h\u1ED3n."
+  icon: {fileID: 0}
+  isUnmannedBoat: 0
+  isLiberationBoat: 0

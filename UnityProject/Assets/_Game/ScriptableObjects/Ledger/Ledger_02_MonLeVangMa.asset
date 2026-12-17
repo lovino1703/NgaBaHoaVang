@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc47305e7ca42ed449d94ecbe559b576, type: 3}
+  m_Name: Ledger_02_MonLeVangMa
+  m_EditorClassIdentifier: 
+  entryId: rule_offerings
+  tabType: 0
+  title: "Ph\xE2n bi\u1EC7t 4 m\xF3n l\u1EC5 v\xE0ng m\xE3"
+  content: "\u2022 <b>Ti\u1EC1n V\xE0ng & Nhang \u0110\xE8n:</b> C\xFAng gia ti\xEAn,
+    c\xFAng r\u1EB1m, c\xFAng c\xF4 h\u1ED3n th\xF4ng th\u01B0\u1EDDng.\n\n\u2022
+    <b>Qu\u1EA7n \xC1o Gi\u1EA5y (\xC1o Binh):</b> D\xE0nh cho vong linh hi\u1EC1n
+    l\xE0nh thi\u1EBFu \xE1o m\u1EB7c ho\u1EB7c l\u1EC5 c\xFAng Vu Lan.\n\n\u2022
+    <b>Ng\u1EF1a & H\xECnh Nh\xE2n Gi\u1EA5y:</b> D\xE0nh cho l\u1EC5 t\u1EA1, c\xFAng
+    gi\u1EA3i h\u1EA1n, c\u1EA7u b\xECnh an \u0111\u01B0\u1EDDng xa.\n\n\u2022 <b>\u0110\xE8n
+    Hoa \u0110\u0103ng & Th\u1EBB \u0110\xF2:</b> Th\u1EA3 b\u1EBFn s\xF4ng c\u1EA7u
+    si\xEAu, soi \u0111\u01B0\u1EDDng cho ng\u01B0\u1EDDi \u0111i s\xF4ng n\u01B0\u1EDBc."
+  unlockNight: 1
+  unlockedByDefault: 1
+  illustration: {fileID: 0}
