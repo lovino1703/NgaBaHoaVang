@@ -34,6 +34,11 @@ namespace NgaBaHoaVang.Gameplay
         public bool IsExposed { get; private set; }
         public bool HasUsedSoiBong { get; private set; }
 
+        /// <summary>
+        /// Sự kiện phát ra mỗi khi lượt khách đổi pha (giúp TalismanController & TalismanTrayUI đồng bộ không cần polling).
+        /// </summary>
+        public event Action<EncounterPhase, CustomerDataSO> OnPhaseChanged;
+
         private Action<bool, int> _onEncounterCompleted;
         private readonly List<DialogueLineData> _heardLinesForCurrentCustomer = new List<DialogueLineData>();
 
@@ -67,7 +72,7 @@ namespace NgaBaHoaVang.Gameplay
 
             if (customer == null)
             {
-                CurrentPhase = EncounterPhase.Finished;
+                SetPhase(EncounterPhase.Finished);
                 onEncounterCompleted?.Invoke(true, 0);
                 return;
             }
@@ -76,7 +81,7 @@ namespace NgaBaHoaVang.Gameplay
             customerStageUI?.ShowCustomer(customer);
             decisionPanelUI?.Hide();
 
-            CurrentPhase = EncounterPhase.IntroDialogue;
+            SetPhase(EncounterPhase.IntroDialogue);
             dialogueUI.ShowDialogues(
                 customer.introDialogues,
                 EnterInspectAndDecidePhase,
@@ -111,10 +116,16 @@ namespace NgaBaHoaVang.Gameplay
 
         private void EnterInspectAndDecidePhase()
         {
-            CurrentPhase = EncounterPhase.InspectAndDecide;
+            SetPhase(EncounterPhase.InspectAndDecide);
             customerStageUI?.SetReviewHintVisible(true);
             bool canLiberate = CanOfferLiberationOption();
             decisionPanelUI?.ShowForCustomer(CurrentCustomer, IsExposed, canLiberate, HandleDecisionSubmitted);
+        }
+
+        private void SetPhase(EncounterPhase newPhase)
+        {
+            CurrentPhase = newPhase;
+            OnPhaseChanged?.Invoke(CurrentPhase, CurrentCustomer);
         }
 
         private bool CanOfferLiberationOption()
@@ -189,7 +200,7 @@ namespace NgaBaHoaVang.Gameplay
                 GameEvents.RaiseNotificationToast("Đã vạch trần thủ phạm! Thu được Chứng cứ tội phạm & Công thức Đò Siêu Thoát.");
             }
 
-            CurrentPhase = EncounterPhase.TalismanReactionDialogue;
+            SetPhase(EncounterPhase.TalismanReactionDialogue);
             List<DialogueLineData> lines = CurrentCustomer.epKhaiDialogues;
             if (lines == null || lines.Count == 0)
             {
@@ -220,7 +231,7 @@ namespace NgaBaHoaVang.Gameplay
                 GameEvents.RaiseNotificationToast($"Rắc nhầm tro gạo lên khách thiện! (-{CurrentCustomer.troGaoPenaltyHuongHoa} Hương Hỏa)");
             }
 
-            CurrentPhase = EncounterPhase.TalismanReactionDialogue;
+            SetPhase(EncounterPhase.TalismanReactionDialogue);
             List<DialogueLineData> lines = CurrentCustomer.troGaoReactionDialogues;
             if (lines == null || lines.Count == 0)
             {
@@ -317,18 +328,18 @@ namespace NgaBaHoaVang.Gameplay
 
             if (triggeredBadEnding)
             {
-                CurrentPhase = EncounterPhase.Finished;
+                SetPhase(EncounterPhase.Finished);
                 return;
             }
 
-            CurrentPhase = EncounterPhase.OutcomeDialogue;
+            SetPhase(EncounterPhase.OutcomeDialogue);
             bool capturedCorrect = isCorrect;
             int capturedHuongHoa = huongHoaGained;
 
             dialogueUI.ShowDialogues(outcomeLines, () =>
             {
                 customerStageUI?.HideCustomer();
-                CurrentPhase = EncounterPhase.Finished;
+                SetPhase(EncounterPhase.Finished);
                 Action<bool, int> callback = _onEncounterCompleted;
                 _onEncounterCompleted = null;
                 callback?.Invoke(capturedCorrect, capturedHuongHoa);

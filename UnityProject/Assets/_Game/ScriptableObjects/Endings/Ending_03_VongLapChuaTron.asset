@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8287a201265ed8a4ba3da2ed79712cc4, type: 3}
+  m_Name: Ending_03_VongLapChuaTron
+  m_EditorClassIdentifier: 
+  endingType: 3
+  endingTitle: "V\xF2ng L\u1EB7p Ch\u01B0a Tr\u1ECDn"
+  categoryLabel: Normal Ending 1
+  lockedGalleryHint: "S\u1ED1ng s\xF3t qua \u0110\xEAm R\u1EB1m v\xE0 kh\xF4ng sa
+    b\u1EABy \u0110\xEAm 4, nh\u01B0ng b\xED m\u1EADt B\u1EBFn C\u0169 v\u1EABn ch\u01B0a
+    \u0111\u01B0\u1EE3c h\xF3a gi\u1EA3i."
+  unlockedSummary: "S\xE1ng 16/7, ng\xF5 ph\u1ED1 y\xEAn b\xECnh tr\u1EDF l\u1EA1i.
+    An s\u1ED1ng s\xF3t qua 5 \u0111\xEAm, nh\u01B0ng \xF4ng n\u1ED9i v\u1EABn b\u1EB7t
+    v\xF4 \xE2m t\xEDn v\xE0 cu\u1ED1n S\u1ED5 H\xF3a V\xE0ng l\u1EA1i hi\u1EC7n
+    d\xF2ng \u0111\u1EBFm ng\u01B0\u1EE3c cho m\xF9a th\xE1ng B\u1EA3y n\u0103m sau."
+  galleryThumbnail: {fileID: 21300000, guid: 96bdaad9ab0148f4789f2c951c2689fb, type: 3}
+  endingBgm: {fileID: 0}
+  slides:
+  - cgSprite: {fileID: 21300000, guid: 96bdaad9ab0148f4789f2c951c2689fb, type: 3}
+    narrationText: "\xC1nh n\u1EAFng s\u1EDBm ng\xE0y 16 th\xE1ng B\u1EA3y r\u1ECDi
+      qua khe c\u1EEDa g\u1ED7. S\u01B0\u01A1ng m\xF9 ngo\xE0i b\u1EBFn s\xF4ng d\u1EA7n
+      tan, ti\u1EBFng rao s\xE1ng quen thu\u1ED9c tr\u1EDF l\u1EA1i \u0111\u1EA7u
+      ng\xF5."
+  - cgSprite: {fileID: 21300000, guid: 96bdaad9ab0148f4789f2c951c2689fb, type: 3}
+    narrationText: "An \u0111\xE3 tr\u1EE5 v\u1EEFng qua n\u0103m \u0111\xEAm th\u1EED
+      th\xE1ch m\xE0 kh\xF4ng giao n\u1ED9p Chi\u1EBFc \u0110\xF2 Kh\xF4ng Ng\u01B0\u1EDDi,
+      nh\u01B0ng nh\u1EEFng o\xE1n linh n\u0103m x\u01B0a v\u1EABn l\u1EB7ng l\u1EBD
+      r\u1EDDi \u0111i trong n\u01B0\u1EDBc m\u1EAFt."
+  - cgSprite: {fileID: 21300000, guid: 96bdaad9ab0148f4789f2c951c2689fb, type: 3}
+    narrationText: "Khi An kh\xE9p cu\u1ED1n S\u1ED5 H\xF3a V\xE0ng l\u1EA1i, \u1EDF
+      trang cu\u1ED1i b\u1ED7ng r\u1EC9 ra h\xE0ng ch\u1EEF m\u1EF1c \u0111\u1ECF
+      m\u1EDBi: 'H\u1EB9n m\xF9a R\u1EB1m th\xE1ng B\u1EA3y sang n\u0103m...'"

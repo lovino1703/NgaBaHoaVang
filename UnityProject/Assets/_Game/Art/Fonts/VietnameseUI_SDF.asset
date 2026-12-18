@@ -60,9 +60,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
   m_Name: VietnameseUI_SDF
   m_EditorClassIdentifier: 
-  hashCode: 0
+  hashCode: 908877581
   material: {fileID: 8129166034070428862}
-  materialHashCode: -2006316128
+  materialHashCode: -52273011
   m_Version: 1.1.0
   m_SourceFontFileGUID: 2a48e12ce770d6b46b679ed53030b7bf
   m_SourceFontFile_EditorRef: {fileID: 12800000, guid: 2a48e12ce770d6b46b679ed53030b7bf, type: 3}
@@ -6591,9 +6591,9 @@ Material:
     - _OutlineSoftness: 0
     - _OutlineWidth: 0
     - _PerspectiveFilter: 0.875
-    - _ScaleRatioA: 1
+    - _ScaleRatioA: 0.85714287
     - _ScaleRatioB: 1
-    - _ScaleRatioC: 1
+    - _ScaleRatioC: 0.6964286
     - _ScaleX: 1
     - _ScaleY: 1
     - _ShaderFlags: 0

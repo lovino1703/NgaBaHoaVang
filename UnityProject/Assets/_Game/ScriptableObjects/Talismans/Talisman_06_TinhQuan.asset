@@ -17,8 +17,8 @@ MonoBehaviour:
   displayName: "B\xF9a T\u1ECBnh Qu\xE1n"
   shortDescription: "\u0110\u1ED1t thanh t\u1EA9y gian ti\u1EC7m gi\u1EEFa hai \u0111\xEAm
     \u0111\u1EC3 h\u1ED3i ph\u1EE5c 1 \u0111i\u1EC3m D\u01B0\u01A1ng kh\xED."
-  tacticalNote: "Ch\u1EC9 b\xE1n gi\u1EDBi h\u1EA1n t\u1EA1i C\u1EEDa h\xE0ng H\u01B0\u01A1ng
-    H\u1ECFa cu\u1ED1i \u0111\xEAm."
+  tacticalNote: "Ch\u1EC9 ch\u1EBF t\u1EA1o v\xE0 s\u1EED d\u1EE5ng gi\u1EEFa hai
+    \u0111\xEAm."
   unlockNight: 2
   huongHoaCost: 35
   maxStockPerNight: 1

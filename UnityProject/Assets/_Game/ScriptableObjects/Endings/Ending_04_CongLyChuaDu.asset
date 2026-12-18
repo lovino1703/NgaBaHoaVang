@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8287a201265ed8a4ba3da2ed79712cc4, type: 3}
+  m_Name: Ending_04_CongLyChuaDu
+  m_EditorClassIdentifier: 
+  endingType: 4
+  endingTitle: "C\xF4ng L\xFD Ch\u01B0a \u0110\u1EE7"
+  categoryLabel: Normal Ending 2
+  lockedGalleryHint: "V\u1EA1ch tr\u1EA7n th\u1EE7 ph\u1EA1m \u0110\xEAm 4 v\xE0
+    ch\u1EBF t\u1EA1o \u0110\xF2 Si\xEAu Tho\xE1t, nh\u01B0ng v\u1EABn c\xF2n o\xE1n
+    linh B\u1EBFn C\u0169 b\u1ECB b\u1ECF s\xF3t \u1EDF \u0110\xEAm 5."
+  unlockedSummary: "An mang ch\u1EE9ng c\u1EE9 \u0110\xEAm 4 b\xE1o c\xF4ng an khi\u1EBFn
+    k\u1EBB th\u1EE7 ph\u1EA1m ph\u1EA3i tr\u1EA3 gi\xE1 tr\u01B0\u1EDBc ph\xE1p
+    lu\u1EADt. Tuy nhi\xEAn v\xEC ch\u01B0a si\xEAu tho\xE1t tr\u1ECDn v\u1EB9n m\u1ECDi
+    o\xE1n linh, An t\u1EF1 h\u1EE9a n\u0103m sau s\u1EBD ho\xE0n th\xE0nh n\u1ED1t
+    chuy\u1EBFn \u0111\xF2."
+  galleryThumbnail: {fileID: 21300000, guid: 996dd598cb1b0c545aabbefe9cdbe92d, type: 3}
+  endingBgm: {fileID: 0}
+  slides:
+  - cgSprite: {fileID: 21300000, guid: 996dd598cb1b0c545aabbefe9cdbe92d, type: 3}
+    narrationText: "R\u1EA1ng s\xE1ng 16 th\xE1ng B\u1EA3y, An \u0111em to\xE0n b\u1ED9
+      v\u1EADt ch\u1EE9ng thu \u0111\u01B0\u1EE3c \u1EDF \u0110\xEAm 4 giao cho c\u01A1
+      quan ch\u1EE9c n\u0103ng. S\u1EF1 th\u1EADt v\u1EC1 v\u1EE5 c\u1EAFt d\xE2y
+      \u0111\xF2 15 n\u0103m tr\u01B0\u1EDBc cu\u1ED1i c\xF9ng c\u0169ng \u0111\u01B0\u1EE3c
+      ph\u01A1i b\xE0y."
+  - cgSprite: {fileID: 21300000, guid: 996dd598cb1b0c545aabbefe9cdbe92d, type: 3}
+    narrationText: "K\u1EBB th\u1EE7 ph\u1EA1m ph\u1EA3i tr\u1EA3 gi\xE1 tr\u01B0\u1EDBc
+      ph\xE1p lu\u1EADt, ng\xF5 ph\u1ED1 tr\u1EDF l\u1EA1i b\xECnh y\xEAn. Nh\u01B0ng
+      nh\xECn Chi\u1EBFc \u0110\xF2 Si\xEAu Tho\xE1t c\xF2n khuy\u1EBFt \u0111\u1ED1m
+      s\xE1ng tr\xEAn g\xF3c b\xE0n, l\xF2ng An v\u1EABn tr\u0129u n\u1EB7ng."
+  - cgSprite: {fileID: 21300000, guid: 996dd598cb1b0c545aabbefe9cdbe92d, type: 3}
+    narrationText: "\xD4ng n\u1ED9i v\u1EABn ch\u01B0a tr\u1EDF v\u1EC1, v\xE0 trang
+      cu\u1ED1i S\u1ED5 H\xF3a V\xE0ng v\u1EABn \xE2m \u1EC9 l\u1EDDi h\u1EB9n. An
+      c\u1EA5t k\u1EF9 chi\u1EBFc \u0111\xF2, t\u1EF1 nh\u1EE7 m\xF9a R\u1EB1m n\u0103m
+      sau nh\u1EA5t \u0111\u1ECBnh s\u1EBD \u0111\u01B0a n\u1ED1t nh\u1EEFng ng\u01B0\u1EDDi
+      c\xF2n s\xF3t l\u1EA1i qua s\xF4ng."

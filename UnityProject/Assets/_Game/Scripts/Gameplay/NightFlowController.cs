@@ -22,6 +22,7 @@ namespace NgaBaHoaVang.Gameplay
         [SerializeField] private DialogueUI dialogueUI;
         [SerializeField] private CustomerStageUI customerStageUI;
         [SerializeField] private NightSummaryUI nightSummaryUI;
+        [SerializeField] private InterNightShopUI interNightShopUI;
 
         private NightConfigSO _currentNightConfig;
         private int _currentCustomerIndex;
@@ -205,11 +206,22 @@ namespace NgaBaHoaVang.Gameplay
                 return;
             }
 
+            if (_currentNightConfig.hasInterNightShop && interNightShopUI != null)
+            {
+                interNightShopUI.Show(_currentNightConfig, ProceedToNextNightAfterShop);
+                return;
+            }
+
+            ProceedToNextNightAfterShop();
+        }
+
+        private void ProceedToNextNightAfterShop()
+        {
             // Kiểm tra xem đã có cấu hình cho đêm kế tiếp chưa (phục vụ kiểm thử bản Prototype Đêm 1)
             NightConfigSO nextConfig = GameManager.Instance.Database.GetNightConfig(_currentNightConfig.nightNumber + 1);
             if (nextConfig == null)
             {
-                GameEvents.RaiseNotificationToast("Đã hoàn tất bản thử nghiệm Đêm 1! Khởi động lại Đêm 1 để thử nhánh khác.");
+                GameEvents.RaiseNotificationToast("Đã hoàn tất Đêm 1 & chế tạo bùa! Quay lại Đêm 1 (giữ nguyên bùa vừa chế tạo) để thử tiếp.");
                 StartNight(1);
                 return;
             }

@@ -41,6 +41,17 @@ namespace NgaBaHoaVang.Editor
         [MenuItem("NgaBaHoaVang/2. Dung Prototype Dem 1 & GameplayScene")]
         public static void BuildStep2Prototype()
         {
+            BuildPrototypeAndScene();
+        }
+
+        [MenuItem("NgaBaHoaVang/3. Cap nhat Buoc 3 (Khay Bua & Cua Hang)")]
+        public static void BuildStep3TalismanAndShop()
+        {
+            BuildPrototypeAndScene();
+        }
+
+        private static void BuildPrototypeAndScene()
+        {
             TMP_FontAsset serifCheck = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(SerifFontPath);
             TMP_FontAsset uiCheck = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(UiFontPath);
 
@@ -135,13 +146,12 @@ namespace NgaBaHoaVang.Editor
             BuildGameplayScene(db, sprBoat, sprCandle);
 
             EditorUtility.DisplayDialog(
-                "Hoàn tất cập nhật Bước 2!",
-                "Đã cập nhật xong:\n" +
-                "- Sửa dứt điểm lỗi font tiếng Việt trên toàn bộ UI\n" +
-                "- Mở rộng Đêm 1 lên 10 vị khách (bỏ bộ đếm khách trên HUD)\n" +
-                "- Sửa lỗi chữ chồng nhau trong Sổ Hóa Vàng\n" +
-                "- Ẩn Chiếc Đò Không Người khỏi danh sách giao ngày thường\n" +
-                "- Thêm tính năng bấm vào khách để xem lại toàn bộ lời thoại\n\n" +
+                "Hoàn tất dựng GameplayScene (Bước 2 & Bước 3)!",
+                "Đã cập nhật hoàn chỉnh:\n" +
+                "- TalismanController nối vào EncounterController cho đủ 6 Lá Bùa\n" +
+                "- TalismanTrayUI (khay bùa bên trái) hiển thị số lượng real-time, khóa theo đêm, đặt Bùa Hộ Thân\n" +
+                "- InterNightShopUI (Cửa hàng Hương Hỏa giữa đêm) mua bùa giới hạn tồn kho & đốt Bùa Tịnh Quán (+1 Dương Khí)\n" +
+                "- Toàn bộ UI sử dụng font TMP tiếng Việt và layout không trùng dòng\n\n" +
                 "Hãy bấm Play (▶) để kiểm tra ngay!",
                 "OK");
         }
@@ -158,7 +168,7 @@ namespace NgaBaHoaVang.Editor
                     "Mở khóa Đêm 1. Bóng rõ = người thường, bóng mờ = vong thiện, bóng méo/không bóng = ác linh.", 1, 15, 2, false),
                 CreateTalisman("Talisman_03_EpKhai.asset", TalismanType.EpKhai, TalismanCategory.Interrogate,
                     "Bùa Ép Khai", "Hương Dẫn Hồn: Buộc khách trả lời thành thật hoặc phơi bày lời nói dối.",
-                    "Mở khóa Đêm 1. LƯU Ý QUAN TRỌNG: Cần giữ ít nhất 1 lá cho Đêm 4.", 1, 25, 2, false),
+                    "Mở khóa Đêm 1.", 1, 25, 2, false),
                 CreateTalisman("Talisman_04_TroGao.asset", TalismanType.TroGao, TalismanCategory.Interrogate,
                     "Bùa Tro Gạo", "Rắc ngang quầy thử phản ứng: ác linh/kẻ giả dạng giật mình lộ sơ hở.",
                     "Mở khóa Đêm 2. Rắc nhầm lên khách thiện sẽ khiến họ hoảng sợ (giảm Hương hỏa).", 2, 20, 2, false),
@@ -167,7 +177,7 @@ namespace NgaBaHoaVang.Editor
                     "Nhận thưởng từ khách đặc biệt Đêm 3.", 3, 40, 1, false),
                 CreateTalisman("Talisman_06_TinhQuan.asset", TalismanType.TinhQuan, TalismanCategory.Defense,
                     "Bùa Tịnh Quán", "Đốt thanh tẩy gian tiệm giữa hai đêm để hồi phục 1 điểm Dương khí.",
-                    "Chỉ bán giới hạn tại Cửa hàng Hương Hỏa cuối đêm.", 2, 35, 1, true)
+                    "Chỉ chế tạo và sử dụng giữa hai đêm.", 2, 35, 1, true)
             };
         }
 
@@ -564,7 +574,9 @@ namespace NgaBaHoaVang.Editor
             // Gameplay Controllers
             GameObject gameplayObj = new GameObject("_GameplayControllers");
             EncounterController encounterCtrl = gameplayObj.AddComponent<EncounterController>();
+            TalismanController talismanCtrl = gameplayObj.AddComponent<TalismanController>();
             NightFlowController nightFlowCtrl = gameplayObj.AddComponent<NightFlowController>();
+            SetPrivateField(talismanCtrl, "encounterController", encounterCtrl);
             SetPrivateField(nightFlowCtrl, "fallbackDatabase", db);
 
             // Canvas 1920x1080
@@ -583,8 +595,8 @@ namespace NgaBaHoaVang.Editor
             // 2. CustomerStageUI (Khách bấm được để xem lại thoại, bóng vách, vật phẩm bàn, Đò Giấy góc phải)
             CustomerStageUI stageUI = BuildCustomerStageUI(stageLayer, serifFont, boldFont, uiFont, sprBoat);
 
-            // 3. Khay bùa bên trái (Placeholder cho Bước 3)
-            BuildTalismanTrayPlaceholder(canvasObj.transform, boldFont, uiFont);
+            // 3. Khay 6 Lá Bùa bên trái (TalismanTrayUI - Bước 3)
+            BuildTalismanTrayUI(canvasObj.transform, boldFont, uiFont, talismanCtrl);
 
             // 4. DecisionPanelUI (bên phải phía trên hộp thoại)
             DecisionPanelUI decisionUI = BuildDecisionPanelUI(canvasObj.transform, boldFont, uiFont);
@@ -598,7 +610,10 @@ namespace NgaBaHoaVang.Editor
             // 7. NightSummaryUI (Tổng kết cuối đêm)
             NightSummaryUI nightSummaryUI = BuildNightSummaryUI(canvasObj.transform, serifFont, boldFont, uiFont);
 
-            // 8. HUDController (Đã bỏ bộ đếm số lượng khách)
+            // 8. InterNightShopUI (Cửa hàng Hương Hỏa giữa đêm & hồi Dương Khí bằng Tịnh Quán - Bước 3)
+            InterNightShopUI interNightShopUI = BuildInterNightShopUI(canvasObj.transform, serifFont, boldFont, uiFont, talismanCtrl);
+
+            // 9. HUDController (Đã bỏ bộ đếm số lượng khách; ToastPanel nằm trên cùng)
             HUDController hudCtrl = BuildHUD(canvasObj.transform, boldFont, uiFont, sprCandle, ledgerUI);
 
             // Kết nối tham chiếu
@@ -611,6 +626,7 @@ namespace NgaBaHoaVang.Editor
             SetPrivateField(nightFlowCtrl, "dialogueUI", dialogueUI);
             SetPrivateField(nightFlowCtrl, "customerStageUI", stageUI);
             SetPrivateField(nightFlowCtrl, "nightSummaryUI", nightSummaryUI);
+            SetPrivateField(nightFlowCtrl, "interNightShopUI", interNightShopUI);
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, GameplayScenePath);
@@ -804,21 +820,176 @@ namespace NgaBaHoaVang.Editor
             return stageUI;
         }
 
-        private static void BuildTalismanTrayPlaceholder(Transform parent, TMP_FontAsset boldFont, TMP_FontAsset uiFont)
+        private static TalismanTrayUI BuildTalismanTrayUI(
+            Transform parent, TMP_FontAsset boldFont, TMP_FontAsset uiFont, TalismanController talismanCtrl)
         {
-            RectTransform tray = CreatePanel("TalismanTray_Left", parent, new Color(0.14f, 0.11f, 0.09f, 0.88f));
+            RectTransform tray = CreatePanel("TalismanTray_Left", parent, new Color(0.14f, 0.11f, 0.09f, 0.92f));
             tray.anchorMin = new Vector2(0.02f, 0.22f);
             tray.anchorMax = new Vector2(0.24f, 0.88f);
             tray.offsetMin = Vector2.zero;
             tray.offsetMax = Vector2.zero;
 
-            CreateText("TrayTitle", tray, boldFont, "KHAY LÁ BÙA", 24, ColWarmGold, TextAlignmentOptions.Center,
-                new Vector2(0.05f, 0.91f), new Vector2(0.95f, 0.98f));
+            TalismanTrayUI trayUI = tray.gameObject.AddComponent<TalismanTrayUI>();
 
-            CreateText("TrayHint", tray, uiFont,
-                "Hộp bùa gỗ của ông nội.\n\n(Hệ thống tương tác 6 Lá Bùa sẽ được kích hoạt đầy đủ ở Bước 3)",
-                18, new Color(0.85f, 0.80f, 0.68f, 0.82f), TextAlignmentOptions.Center,
-                new Vector2(0.08f, 0.15f), new Vector2(0.92f, 0.85f));
+            CreateText("TrayTitle", tray, boldFont, "KHAY LÁ BÙA", 23, ColWarmGold, TextAlignmentOptions.Center,
+                new Vector2(0.04f, 0.925f), new Vector2(0.96f, 0.985f));
+
+            TMP_Text hoThanStatus = CreateText("HoThanStatusText", tray, uiFont, "Dưới quầy: Bùa Hộ Thân ĐANG BẬT", 14, ColWarmGold,
+                TextAlignmentOptions.Center, new Vector2(0.04f, 0.885f), new Vector2(0.96f, 0.925f));
+            hoThanStatus.gameObject.SetActive(false);
+
+            // Danh sách 6 ô bùa (VerticalLayoutGroup + LayoutElement tránh chồng chữ)
+            GameObject listObj = new GameObject("TalismanSlotList", typeof(RectTransform), typeof(VerticalLayoutGroup));
+            listObj.transform.SetParent(tray, false);
+            RectTransform listRt = listObj.GetComponent<RectTransform>();
+            listRt.anchorMin = new Vector2(0.04f, 0.34f);
+            listRt.anchorMax = new Vector2(0.96f, 0.885f);
+            listRt.offsetMin = Vector2.zero;
+            listRt.offsetMax = Vector2.zero;
+
+            VerticalLayoutGroup vlg = listObj.GetComponent<VerticalLayoutGroup>();
+            vlg.padding = new RectOffset(4, 4, 4, 4);
+            vlg.spacing = 6f;
+            vlg.childAlignment = TextAnchor.UpperCenter;
+            vlg.childControlWidth = true;
+            vlg.childControlHeight = true;
+            vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
+
+            // Template 1 ô lá bùa
+            RectTransform slotTplRt = CreatePanel("TalismanSlotTemplate", tray, new Color(0.24f, 0.18f, 0.13f, 0.96f));
+            Button slotTemplate = slotTplRt.gameObject.AddComponent<Button>();
+            slotTemplate.targetGraphic = slotTplRt.GetComponent<Image>();
+            LayoutElement slotLe = slotTplRt.gameObject.AddComponent<LayoutElement>();
+            slotLe.minHeight = 52f;
+            slotLe.preferredHeight = 52f;
+
+            CreateText("NameText", slotTplRt, boldFont, "Bùa Kính Chiếu", 17, ColDoPaper, TextAlignmentOptions.MidlineLeft,
+                new Vector2(0.05f, 0.05f), new Vector2(0.64f, 0.95f));
+            CreateText("CountText", slotTplRt, uiFont, "x2", 15, ColWarmGold, TextAlignmentOptions.MidlineRight,
+                new Vector2(0.64f, 0.05f), new Vector2(0.95f, 0.95f));
+            slotTplRt.gameObject.SetActive(false);
+
+            // Khung mô tả chi tiết & Nút kích hoạt phía dưới khay
+            RectTransform detailBox = CreatePanel("TalismanDetailBox", tray, new Color(0.10f, 0.08f, 0.07f, 0.95f));
+            detailBox.anchorMin = new Vector2(0.04f, 0.02f);
+            detailBox.anchorMax = new Vector2(0.96f, 0.325f);
+            detailBox.offsetMin = Vector2.zero;
+            detailBox.offsetMax = Vector2.zero;
+
+            TMP_Text selectedName = CreateText("SelectedNameText", detailBox, boldFont, "Chọn 1 lá bùa", 18, ColWarmGold,
+                TextAlignmentOptions.MidlineLeft, new Vector2(0.05f, 0.78f), new Vector2(0.95f, 0.97f));
+            TMP_Text selectedDesc = CreateText("SelectedDescText", detailBox, uiFont, "", 14, ColDoPaper,
+                TextAlignmentOptions.TopLeft, new Vector2(0.05f, 0.31f), new Vector2(0.95f, 0.77f));
+            selectedDesc.lineSpacing = 3f;
+
+            Button useBtn = CreateButton("UseTalismanBtn", detailBox, ColVermilion, boldFont, "Kích Hoạt Bùa", 18, Color.white,
+                new Vector2(0.06f, 0.05f), new Vector2(0.94f, 0.28f));
+
+            SetPrivateField(trayUI, "talismanController", talismanCtrl);
+            SetPrivateField(trayUI, "slotContainer", listObj.transform);
+            SetPrivateField(trayUI, "slotButtonTemplate", slotTemplate);
+            SetPrivateField(trayUI, "selectedNameText", selectedName);
+            SetPrivateField(trayUI, "selectedDescText", selectedDesc);
+            SetPrivateField(trayUI, "hoThanStatusText", hoThanStatus);
+            SetPrivateField(trayUI, "useSelectedButton", useBtn);
+            SetPrivateField(trayUI, "useSelectedButtonLabel", useBtn.GetComponentInChildren<TMP_Text>());
+
+            return trayUI;
+        }
+
+        private static InterNightShopUI BuildInterNightShopUI(
+            Transform parent, TMP_FontAsset serifFont, TMP_FontAsset boldFont, TMP_FontAsset uiFont, TalismanController talismanCtrl)
+        {
+            RectTransform overlay = CreatePanel("InterNightShopOverlay", parent, new Color(0.04f, 0.05f, 0.05f, 0.90f));
+            StretchFull(overlay);
+
+            InterNightShopUI shopUI = overlay.gameObject.AddComponent<InterNightShopUI>();
+
+            RectTransform card = CreatePanel("ShopCard", overlay, ColWoodDark);
+            card.anchorMin = new Vector2(0.10f, 0.06f);
+            card.anchorMax = new Vector2(0.90f, 0.89f);
+            card.offsetMin = Vector2.zero;
+            card.offsetMax = Vector2.zero;
+
+            // Header chế tạo bùa (bỏ chữ cửa hàng, bỏ subtitle và bỏ Dương Khí vì HUD đã hiển thị)
+            RectTransform header = CreatePanel("ShopHeader", card, new Color(0.11f, 0.09f, 0.08f, 0.96f));
+            header.anchorMin = new Vector2(0.02f, 0.86f);
+            header.anchorMax = new Vector2(0.98f, 0.98f);
+            header.offsetMin = Vector2.zero;
+            header.offsetMax = Vector2.zero;
+
+            TMP_Text title = CreateText("ShopTitle", header, boldFont, "CHẾ TẠO BÙA", 28, ColWarmGold,
+                TextAlignmentOptions.MidlineLeft, new Vector2(0.02f, 0.12f), new Vector2(0.70f, 0.88f));
+            TMP_Text hhText = CreateText("ShopHuongHoa", header, boldFont, "Hương Hỏa: 0", 22, ColWarmGold,
+                TextAlignmentOptions.MidlineRight, new Vector2(0.70f, 0.12f), new Vector2(0.98f, 0.88f));
+
+            // Danh sách bùa bày bán
+            RectTransform listPanel = CreatePanel("ShopListPanel", card, new Color(0.12f, 0.10f, 0.09f, 0.94f));
+            listPanel.anchorMin = new Vector2(0.02f, 0.25f);
+            listPanel.anchorMax = new Vector2(0.98f, 0.84f);
+            listPanel.offsetMin = Vector2.zero;
+            listPanel.offsetMax = Vector2.zero;
+
+            GameObject listObj = new GameObject("ShopListContainer", typeof(RectTransform), typeof(VerticalLayoutGroup));
+            listObj.transform.SetParent(listPanel, false);
+            RectTransform listRt = listObj.GetComponent<RectTransform>();
+            StretchFull(listRt);
+
+            VerticalLayoutGroup vlg = listObj.GetComponent<VerticalLayoutGroup>();
+            vlg.padding = new RectOffset(14, 14, 10, 10);
+            vlg.spacing = 10f;
+            vlg.childAlignment = TextAnchor.UpperCenter;
+            vlg.childControlWidth = true;
+            vlg.childControlHeight = true;
+            vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
+
+            // Template 1 dòng sản phẩm bùa
+            RectTransform rowTpl = CreatePanel("ShopRowTemplate", listPanel, new Color(0.20f, 0.16f, 0.13f, 0.96f));
+            LayoutElement rowLe = rowTpl.gameObject.AddComponent<LayoutElement>();
+            rowLe.minHeight = 72f;
+            rowLe.preferredHeight = 72f;
+
+            CreateText("NameText", rowTpl, boldFont, "Bùa Kính Chiếu", 20, ColWarmGold, TextAlignmentOptions.MidlineLeft,
+                new Vector2(0.02f, 0.10f), new Vector2(0.23f, 0.90f));
+            CreateText("DescText", rowTpl, serifFont, "Mô tả tác dụng lá bùa.", 16, ColDoPaper, TextAlignmentOptions.MidlineLeft,
+                new Vector2(0.24f, 0.08f), new Vector2(0.60f, 0.92f));
+            CreateText("StockOwnedText", rowTpl, uiFont, "Trong túi: 0 • Còn lượt: 2/2", 16, ColDoPaper, TextAlignmentOptions.Center,
+                new Vector2(0.61f, 0.10f), new Vector2(0.81f, 0.90f));
+            CreateButton("BuyButton", rowTpl, ColVermilion, boldFont, "Chế tạo (15 HH)", 17, Color.white,
+                new Vector2(0.82f, 0.14f), new Vector2(0.98f, 0.86f));
+            rowTpl.gameObject.SetActive(false);
+
+            // Thanh thanh tẩy bằng Bùa Tịnh Quán
+            RectTransform tinhQuanBar = CreatePanel("TinhQuanBar", card, new Color(0.15f, 0.21f, 0.19f, 0.96f));
+            tinhQuanBar.anchorMin = new Vector2(0.02f, 0.12f);
+            tinhQuanBar.anchorMax = new Vector2(0.98f, 0.23f);
+            tinhQuanBar.offsetMin = Vector2.zero;
+            tinhQuanBar.offsetMax = Vector2.zero;
+
+            TMP_Text tqInfo = CreateText("TinhQuanInfoText", tinhQuanBar, uiFont, "Bùa Tịnh Quán hiện có: 0", 18, ColDoPaper,
+                TextAlignmentOptions.MidlineLeft, new Vector2(0.02f, 0.10f), new Vector2(0.68f, 0.90f));
+            Button useTqBtn = CreateButton("UseTinhQuanBtn", tinhQuanBar, new Color(0.82f, 0.63f, 0.22f, 1f), boldFont,
+                "Đốt Tịnh Quán (+1 Dương Khí)", 18, ColInkBlack, new Vector2(0.70f, 0.16f), new Vector2(0.98f, 0.84f));
+
+            // Nút sang đêm tiếp theo
+            Button continueBtn = CreateButton("ContinueNextNightBtn", card, ColVermilion, boldFont, "Hoàn Tất — Sang Đêm Tiếp Theo >>", 22, Color.white,
+                new Vector2(0.28f, 0.02f), new Vector2(0.72f, 0.10f));
+
+            SetPrivateField(shopUI, "talismanController", talismanCtrl);
+            SetPrivateField(shopUI, "rootPanel", overlay.gameObject);
+            SetPrivateField(shopUI, "titleText", title);
+            SetPrivateField(shopUI, "huongHoaText", hhText);
+            SetPrivateField(shopUI, "shopListContainer", listObj.transform);
+            SetPrivateField(shopUI, "shopRowTemplate", rowTpl.gameObject);
+            SetPrivateField(shopUI, "tinhQuanInfoText", tqInfo);
+            SetPrivateField(shopUI, "useTinhQuanButton", useTqBtn);
+            SetPrivateField(shopUI, "useTinhQuanButtonLabel", useTqBtn.GetComponentInChildren<TMP_Text>());
+            SetPrivateField(shopUI, "continueButton", continueBtn);
+            SetPrivateField(shopUI, "continueButtonLabel", continueBtn.GetComponentInChildren<TMP_Text>());
+
+            return shopUI;
         }
 
         private static DecisionPanelUI BuildDecisionPanelUI(Transform parent, TMP_FontAsset boldFont, TMP_FontAsset uiFont)

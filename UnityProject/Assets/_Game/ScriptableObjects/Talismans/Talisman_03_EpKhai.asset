@@ -17,8 +17,7 @@ MonoBehaviour:
   displayName: "B\xF9a \xC9p Khai"
   shortDescription: "H\u01B0\u01A1ng D\u1EABn H\u1ED3n: Bu\u1ED9c kh\xE1ch tr\u1EA3
     l\u1EDDi th\xE0nh th\u1EADt ho\u1EB7c ph\u01A1i b\xE0y l\u1EDDi n\xF3i d\u1ED1i."
-  tacticalNote: "M\u1EDF kh\xF3a \u0110\xEAm 1. L\u01AFU \xDD QUAN TR\u1ECCNG: C\u1EA7n
-    gi\u1EEF \xEDt nh\u1EA5t 1 l\xE1 cho \u0110\xEAm 4."
+  tacticalNote: "M\u1EDF kh\xF3a \u0110\xEAm 1."
   unlockNight: 1
   huongHoaCost: 25
   maxStockPerNight: 2

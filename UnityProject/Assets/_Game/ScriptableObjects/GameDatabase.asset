@@ -33,4 +33,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7a9d2b49dc8913f48a107196b1763d25, type: 2}
   - {fileID: 11400000, guid: cae5d4c20ae5fbc4bb60175e55fb5809, type: 2}
   - {fileID: 11400000, guid: 7b80cf963053ff8478f8e7cef686b0d8, type: 2}
-  endings: []
+  endings:
+  - {fileID: 11400000, guid: 5c93bc51eec0ca745a67a0c9a1d62d66, type: 2}
+  - {fileID: 11400000, guid: 8156b49f33c58824384c2a925002596c, type: 2}
+  - {fileID: 11400000, guid: 6396263b44b5a994c9491c5fd02762d8, type: 2}
+  - {fileID: 11400000, guid: b8d8350ea96117544b1ab7cbf134824b, type: 2}
+  - {fileID: 11400000, guid: 5143c65a043be5e498ac2fbc122c29c1, type: 2}

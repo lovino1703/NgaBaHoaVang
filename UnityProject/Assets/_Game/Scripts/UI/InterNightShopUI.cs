@@ -1,0 +1,369 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+using NgaBaHoaVang.Core;
+using NgaBaHoaVang.Data;
+using NgaBaHoaVang.Gameplay;
+
+namespace NgaBaHoaVang.UI
+{
+    /// <summary>
+    /// Giao diện Cửa hàng Hương Hỏa giữa hai đêm:
+    /// cho phép chế tạo/bổ sung các lá bùa (giới hạn tồn kho mỗi đêm) và đốt Bùa Tịnh Quán hồi +1 Dương Khí.
+    /// </summary>
+    public class InterNightShopUI : MonoBehaviour
+    {
+        [Header("Liên kết Gameplay")]
+        [SerializeField] private TalismanController talismanController;
+
+        [Header("Khung chính & Thông số tài nguyên")]
+        [SerializeField] private GameObject rootPanel;
+        [SerializeField] private TMP_Text titleText;
+        [SerializeField] private TMP_Text huongHoaText;
+
+        [Header("Danh sách bùa có thể chế tạo")]
+        [SerializeField] private Transform shopListContainer;
+        [SerializeField] private GameObject shopRowTemplate;
+
+        [Header("Khu vực thanh tẩy bằng Bùa Tịnh Quán")]
+        [SerializeField] private TMP_Text tinhQuanInfoText;
+        [SerializeField] private Button useTinhQuanButton;
+        [SerializeField] private TMP_Text useTinhQuanButtonLabel;
+
+        [Header("Nút sang đêm tiếp theo")]
+        [SerializeField] private Button continueButton;
+        [SerializeField] private TMP_Text continueButtonLabel;
+
+        private class ShopRowView
+        {
+            public TalismanDataSO Data;
+            public GameObject RowObject;
+            public TMP_Text NameText;
+            public TMP_Text DescText;
+            public TMP_Text StockAndOwnedText;
+            public Button BuyButton;
+            public TMP_Text BuyButtonLabel;
+        }
+
+        private readonly List<ShopRowView> _spawnedRows = new List<ShopRowView>();
+        private readonly Dictionary<TalismanType, int> _remainingStock = new Dictionary<TalismanType, int>();
+
+        private NightConfigSO _finishedNight;
+        private int _nextNightNumber;
+        private Action _onShopClosed;
+        private bool _isShowing;
+
+        private void Awake()
+        {
+            if (useTinhQuanButton != null)
+            {
+                useTinhQuanButton.onClick.AddListener(OnUseTinhQuanClicked);
+            }
+
+            if (continueButton != null)
+            {
+                continueButton.onClick.AddListener(OnContinueClicked);
+            }
+
+            if (!_isShowing)
+            {
+                Hide();
+            }
+        }
+
+        private void OnEnable()
+        {
+            GameEvents.OnHuongHoaChanged += HandleHuongHoaChanged;
+            GameEvents.OnDuongKhiChanged += HandleDuongKhiChanged;
+            GameEvents.OnTalismanCountChanged += HandleTalismanCountChanged;
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.OnHuongHoaChanged -= HandleHuongHoaChanged;
+            GameEvents.OnDuongKhiChanged -= HandleDuongKhiChanged;
+            GameEvents.OnTalismanCountChanged -= HandleTalismanCountChanged;
+        }
+
+        /// <summary>
+        /// Mở giao diện chế tạo bùa giữa hai đêm để chuẩn bị cho đêm kế tiếp.
+        /// </summary>
+        public void Show(NightConfigSO finishedNight, Action onShopClosed)
+        {
+            _finishedNight = finishedNight;
+            _onShopClosed = onShopClosed;
+            _nextNightNumber = finishedNight != null ? Mathf.Min(5, finishedNight.nightNumber + 1) : 2;
+            _isShowing = true;
+
+            if (rootPanel != null) rootPanel.SetActive(true);
+
+            if (titleText != null)
+            {
+                titleText.text = $"CHẾ TẠO BÙA • CHUẨN BỊ ĐÊM {_nextNightNumber}";
+            }
+
+            if (continueButtonLabel != null)
+            {
+                continueButtonLabel.text = $"Hoàn Tất — Sang Đêm {_nextNightNumber} >>";
+            }
+
+            BuildShopCatalog(finishedNight);
+            RefreshAll();
+        }
+
+        public void Hide()
+        {
+            _isShowing = false;
+            if (rootPanel != null) rootPanel.SetActive(false);
+        }
+
+        private void BuildShopCatalog(NightConfigSO finishedNight)
+        {
+            ClearRows();
+            _remainingStock.Clear();
+
+            if (shopListContainer == null || shopRowTemplate == null) return;
+            shopRowTemplate.SetActive(false);
+
+            List<TalismanDataSO> sourceList = null;
+            if (finishedNight != null && finishedNight.shopTalismans != null && finishedNight.shopTalismans.Count > 0)
+            {
+                sourceList = finishedNight.shopTalismans;
+            }
+            else if (GameManager.Instance != null && GameManager.Instance.Database != null)
+            {
+                sourceList = GameManager.Instance.Database.talismans;
+            }
+
+            if (sourceList == null) return;
+
+            foreach (TalismanDataSO data in sourceList)
+            {
+                if (data == null || data.maxStockPerNight <= 0) continue;
+
+                _remainingStock[data.talismanType] = data.maxStockPerNight;
+
+                GameObject rowObj = Instantiate(shopRowTemplate, shopListContainer);
+                rowObj.name = $"ShopRow_{data.talismanType}";
+                rowObj.SetActive(true);
+
+                TMP_Text nameText = FindChildText(rowObj.transform, "NameText");
+                TMP_Text descText = FindChildText(rowObj.transform, "DescText");
+                TMP_Text stockOwnedText = FindChildText(rowObj.transform, "StockOwnedText");
+                Button buyBtn = FindChildButton(rowObj.transform, "BuyButton");
+                TMP_Text buyLabel = buyBtn != null ? buyBtn.GetComponentInChildren<TMP_Text>(true) : null;
+
+                TalismanDataSO captured = data;
+                if (buyBtn != null)
+                {
+                    buyBtn.onClick.AddListener(() => OnBuyTalismanClicked(captured));
+                }
+
+                _spawnedRows.Add(new ShopRowView
+                {
+                    Data = data,
+                    RowObject = rowObj,
+                    NameText = nameText,
+                    DescText = descText,
+                    StockAndOwnedText = stockOwnedText,
+                    BuyButton = buyBtn,
+                    BuyButtonLabel = buyLabel
+                });
+            }
+        }
+
+        private void RefreshAll()
+        {
+            if (rootPanel == null || !rootPanel.activeSelf || GameManager.Instance == null) return;
+
+            int currentHuongHoa = GameManager.Instance.HuongHoa;
+            int currentDuongKhi = GameManager.Instance.DuongKhi;
+
+            if (huongHoaText != null)
+            {
+                huongHoaText.text = $"Hương Hỏa: <b>{currentHuongHoa}</b>";
+            }
+
+            foreach (ShopRowView row in _spawnedRows)
+            {
+                if (row.Data == null) continue;
+
+                TalismanType type = row.Data.talismanType;
+                int stock = _remainingStock.TryGetValue(type, out int s) ? s : 0;
+                int owned = GameManager.Instance.GetTalismanCount(type);
+                bool unlockedForNextNight = row.Data.unlockNight <= _nextNightNumber;
+                bool canAfford = currentHuongHoa >= row.Data.huongHoaCost;
+                bool canCraft = unlockedForNextNight && stock > 0 && canAfford;
+
+                if (row.NameText != null)
+                {
+                    row.NameText.text = row.Data.displayName;
+                }
+
+                if (row.DescText != null)
+                {
+                    row.DescText.text = row.Data.shortDescription;
+                }
+
+                if (row.StockAndOwnedText != null)
+                {
+                    row.StockAndOwnedText.text = unlockedForNextNight
+                        ? $"Trong túi: <b>{owned}</b>  •  Còn lượt: <b>{stock}/{row.Data.maxStockPerNight}</b>"
+                        : $"<color=#A89984>Mở từ chuẩn bị Đêm {row.Data.unlockNight}</color>";
+                }
+
+                if (row.BuyButton != null)
+                {
+                    row.BuyButton.interactable = canCraft;
+                }
+
+                if (row.BuyButtonLabel != null)
+                {
+                    if (!unlockedForNextNight)
+                    {
+                        row.BuyButtonLabel.text = $"Đêm {row.Data.unlockNight}";
+                    }
+                    else if (stock <= 0)
+                    {
+                        row.BuyButtonLabel.text = "Hết lượt";
+                    }
+                    else
+                    {
+                        row.BuyButtonLabel.text = $"Chế tạo ({row.Data.huongHoaCost} HH)";
+                    }
+                }
+            }
+
+            RefreshTinhQuanSection(currentDuongKhi);
+        }
+
+        private void RefreshTinhQuanSection(int currentDuongKhi)
+        {
+            int tinhQuanCount = GameManager.Instance.GetTalismanCount(TalismanType.TinhQuan);
+            bool needHeal = currentDuongKhi < GameManager.MaxDuongKhi;
+            bool canBurn = tinhQuanCount > 0 && needHeal;
+
+            if (tinhQuanInfoText != null)
+            {
+                tinhQuanInfoText.text =
+                    $"<b>Bùa Tịnh Quán hiện có: {tinhQuanCount}</b>  |  " +
+                    (needHeal
+                        ? "Đốt 1 lá để thanh tẩy gian tiệm và hồi phục +1 Dương Khí."
+                        : $"Dương Khí đang đầy ({GameManager.MaxDuongKhi}/{GameManager.MaxDuongKhi}).");
+            }
+
+            if (useTinhQuanButton != null)
+            {
+                useTinhQuanButton.interactable = canBurn;
+            }
+
+            if (useTinhQuanButtonLabel != null)
+            {
+                if (tinhQuanCount <= 0)
+                {
+                    useTinhQuanButtonLabel.text = "Chưa Có Tịnh Quán";
+                }
+                else if (!needHeal)
+                {
+                    useTinhQuanButtonLabel.text = "Dương Khí Đã Đầy";
+                }
+                else
+                {
+                    useTinhQuanButtonLabel.text = "Đốt Tịnh Quán (+1 Dương Khí)";
+                }
+            }
+        }
+
+        private void OnBuyTalismanClicked(TalismanDataSO talisman)
+        {
+            if (talisman == null || GameManager.Instance == null) return;
+
+            TalismanType type = talisman.talismanType;
+            if (talisman.unlockNight > _nextNightNumber)
+            {
+                GameEvents.RaiseNotificationToast($"{talisman.displayName} chưa thể chế tạo ở đêm này.");
+                return;
+            }
+
+            int stock = _remainingStock.TryGetValue(type, out int s) ? s : 0;
+            if (stock <= 0)
+            {
+                GameEvents.RaiseNotificationToast($"Đã hết lượt chế tạo {talisman.displayName} cho đêm nay.");
+                return;
+            }
+
+            if (GameManager.Instance.HuongHoa < talisman.huongHoaCost)
+            {
+                GameEvents.RaiseNotificationToast($"Không đủ Hương Hỏa (cần {talisman.huongHoaCost}).");
+                return;
+            }
+
+            GameManager.Instance.ModifyHuongHoa(-talisman.huongHoaCost);
+            GameManager.Instance.AddTalisman(type, 1);
+            _remainingStock[type] = stock - 1;
+
+            AudioManager.Instance?.PlaySfx("ui_click");
+            GameEvents.RaiseNotificationToast($"Đã chế tạo 1 {talisman.displayName} (-{talisman.huongHoaCost} Hương Hỏa).");
+            RefreshAll();
+        }
+
+        private void OnUseTinhQuanClicked()
+        {
+            if (talismanController != null)
+            {
+                if (!talismanController.TryUseTinhQuanInterNight(out string feedback) && !string.IsNullOrEmpty(feedback))
+                {
+                    GameEvents.RaiseNotificationToast(feedback);
+                }
+            }
+            else if (GameManager.Instance != null)
+            {
+                if (GameManager.Instance.DuongKhi < GameManager.MaxDuongKhi &&
+                    GameManager.Instance.ConsumeTalisman(TalismanType.TinhQuan))
+                {
+                    GameManager.Instance.ModifyDuongKhi(1);
+                    AudioManager.Instance?.PlaySfx("talisman_burn");
+                    GameEvents.RaiseNotificationToast("Đốt Bùa Tịnh Quán thanh tẩy gian tiệm! (+1 Dương Khí)");
+                }
+            }
+
+            RefreshAll();
+        }
+
+        private void OnContinueClicked()
+        {
+            AudioManager.Instance?.PlaySfx("ui_click");
+            Action callback = _onShopClosed;
+            _onShopClosed = null;
+            Hide();
+            callback?.Invoke();
+        }
+
+        private void ClearRows()
+        {
+            foreach (ShopRowView row in _spawnedRows)
+            {
+                if (row.RowObject != null) Destroy(row.RowObject);
+            }
+            _spawnedRows.Clear();
+        }
+
+        private void HandleHuongHoaChanged(int amount) => RefreshAll();
+        private void HandleDuongKhiChanged(int current, int max) => RefreshAll();
+        private void HandleTalismanCountChanged(TalismanType type, int newCount) => RefreshAll();
+
+        private static TMP_Text FindChildText(Transform root, string childName)
+        {
+            Transform child = root.Find(childName);
+            return child != null ? child.GetComponent<TMP_Text>() : null;
+        }
+
+        private static Button FindChildButton(Transform root, string childName)
+        {
+            Transform child = root.Find(childName);
+            return child != null ? child.GetComponent<Button>() : null;
+        }
+    }
+}

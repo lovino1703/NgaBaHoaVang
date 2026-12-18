@@ -300,6 +300,18 @@ namespace NgaBaHoaVang.Core
             LoadSceneSafely(EndingSceneName, $"Đã kích hoạt kết thúc: {endingType} (EndingScene sẽ dựng ở Bước 5).");
         }
 
+        /// <summary>
+        /// Xem lại một kết thúc đã mở khóa từ Bộ Sưu Tập Kết Thúc mà không làm mất lượt chơi đang dở (Continue).
+        /// </summary>
+        public void PreviewEndingFromGallery(EndingType endingType)
+        {
+            if (endingType == EndingType.None) return;
+
+            pendingEnding = endingType;
+            currentState = GameState.Ending;
+            LoadSceneSafely(EndingSceneName, $"Chưa tìm thấy {EndingSceneName} trong Build Settings.");
+        }
+
         public void ReturnToMainMenu()
         {
             currentState = GameState.MainMenu;

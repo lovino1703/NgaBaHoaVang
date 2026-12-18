@@ -53,9 +53,18 @@ namespace NgaBaHoaVang.UI
 
             if (nextNightButtonLabel != null)
             {
-                nextNightButtonLabel.text = night.nightNumber >= 5
-                    ? "Đón Bình Minh 16/7 >>"
-                    : $"Sang Đêm {night.nightNumber + 1} >>";
+                if (night.nightNumber >= 5)
+                {
+                    nextNightButtonLabel.text = "Đón Bình Minh 16/7 >>";
+                }
+                else if (night.hasInterNightShop)
+                {
+                    nextNightButtonLabel.text = "Chế Tạo Bùa Cho Đêm Sau >>";
+                }
+                else
+                {
+                    nextNightButtonLabel.text = $"Sang Đêm {night.nightNumber + 1} >>";
+                }
             }
         }
 
