@@ -285,9 +285,11 @@ namespace NgaBaHoaVang.Editor
             TMP_Text statusHint = CreateText("StatusHintText", innerFrame, uiFont, "", 18, new Color(0.85f, 0.80f, 0.68f, 0.88f),
                 TextAlignmentOptions.Center, new Vector2(0.10f, 0.03f), new Vector2(0.90f, 0.09f));
 
-            // Popup Chọn Đêm & Popup Bộ Sưu Tập Kết Thúc
+            // Popup Chọn Đêm, Popup Bộ Sưu Tập Kết Thúc & Hộp thoại xác nhận dùng chung (nằm trên cùng)
             NightSelectUI nightSelectUI = BuildNightSelectPopup(root, boldFont, uiFont);
             EndingGalleryUI endingGalleryUI = BuildEndingGalleryPopup(root, serifFont, boldFont, uiFont);
+            ConfirmDialogUI confirmDialogUI = BuildConfirmDialogPopup(root, serifFont, boldFont, uiFont);
+            SetPrivateField(nightSelectUI, "confirmDialogUI", confirmDialogUI);
 
             // Gắn MainMenuController
             MainMenuController menuCtrl = canvas.gameObject.AddComponent<MainMenuController>();
@@ -303,6 +305,7 @@ namespace NgaBaHoaVang.Editor
             SetPrivateField(menuCtrl, "statusHintText", statusHint);
             SetPrivateField(menuCtrl, "nightSelectUI", nightSelectUI);
             SetPrivateField(menuCtrl, "endingGalleryUI", endingGalleryUI);
+            SetPrivateField(menuCtrl, "confirmDialogUI", confirmDialogUI);
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, MainMenuScenePath);
@@ -360,7 +363,7 @@ namespace NgaBaHoaVang.Editor
                 new Vector2(0.02f, 0.48f), new Vector2(0.76f, 0.92f));
             CreateText("CheckpointStatusText", rowTpl, uiFont, "Checkpoint sẵn sàng", 17, ColDoPaper, TextAlignmentOptions.MidlineLeft,
                 new Vector2(0.02f, 0.08f), new Vector2(0.76f, 0.48f));
-            CreateButton("PlayNightButton", rowTpl, ColVermilion, boldFont, "Chơi Đêm Này", 19, Color.white,
+            CreateButton("PlayNightButton", rowTpl, ColVermilion, boldFont, "Chơi", 19, Color.white,
                 new Vector2(0.78f, 0.18f), new Vector2(0.98f, 0.82f));
             rowTpl.gameObject.SetActive(false);
 
@@ -518,6 +521,7 @@ namespace NgaBaHoaVang.Editor
                 TextAlignmentOptions.MidlineRight, new Vector2(0.73f, 0.18f), new Vector2(0.82f, 0.82f));
             Button menuBtn = CreateButton("ReturnMenuBtn", topBar, ColWoodDark, uiFont, "Về Menu Chính", 19, ColDoPaper,
                 new Vector2(0.84f, 0.18f), new Vector2(0.97f, 0.82f));
+            DisableButtonNavigation(menuBtn);
 
             // Khung tranh minh họa CG trung tâm
             RectTransform cgFrame = CreatePanel("CGFrame", root, ColWoodDark);
@@ -549,6 +553,7 @@ namespace NgaBaHoaVang.Editor
 
             Button nextBtn = CreateButton("NextSlideBtn", narrBox, ColVermilion, boldFont, "Tiếp Theo >>", 21, Color.white,
                 new Vector2(0.73f, 0.06f), new Vector2(0.97f, 0.28f));
+            DisableButtonNavigation(nextBtn);
 
             EndingSceneController ctrl = canvas.gameObject.AddComponent<EndingSceneController>();
             SetPrivateField(ctrl, "fallbackDatabase", db);
@@ -592,6 +597,56 @@ namespace NgaBaHoaVang.Editor
             {
                 Debug.LogWarning($"[Step5MenuAndEndingSetupTool] Không tìm thấy scene '{scenePath}' để thêm vào Build Settings.");
             }
+        }
+
+        // ============================================================
+        // HỘP THOẠI XÁC NHẬN DÙNG CHUNG & HÀM TIỆN ÍCH DỰNG UI
+        // ============================================================
+
+        private static ConfirmDialogUI BuildConfirmDialogPopup(
+            Transform parent, TMP_FontAsset serifFont, TMP_FontAsset boldFont, TMP_FontAsset uiFont)
+        {
+            RectTransform overlay = CreatePanel("ConfirmDialogOverlay", parent, new Color(0f, 0f, 0f, 0.78f));
+            StretchFull(overlay);
+            ConfirmDialogUI dialog = overlay.gameObject.AddComponent<ConfirmDialogUI>();
+
+            RectTransform card = CreatePanel("ConfirmCard", overlay, ColWoodDark);
+            card.anchorMin = new Vector2(0.28f, 0.32f);
+            card.anchorMax = new Vector2(0.72f, 0.68f);
+            card.offsetMin = Vector2.zero;
+            card.offsetMax = Vector2.zero;
+
+            TMP_Text title = CreateText("TitleText", card, boldFont, "Xác Nhận", 28, ColWarmGold, TextAlignmentOptions.Center,
+                new Vector2(0.06f, 0.74f), new Vector2(0.94f, 0.92f));
+            TMP_Text msg = CreateText("MessageText", card, serifFont, "", 22, ColDoPaper, TextAlignmentOptions.Center,
+                new Vector2(0.06f, 0.28f), new Vector2(0.94f, 0.72f));
+            msg.lineSpacing = 6f;
+
+            Button cancelBtn = CreateButton("CancelBtn", card, new Color(0.24f, 0.24f, 0.26f, 1f), uiFont, "Hủy", 20, Color.white,
+                new Vector2(0.10f, 0.08f), new Vector2(0.46f, 0.23f));
+            Button confirmBtn = CreateButton("ConfirmBtn", card, ColVermilion, boldFont, "Xác Nhận", 20, Color.white,
+                new Vector2(0.54f, 0.08f), new Vector2(0.90f, 0.23f));
+            DisableButtonNavigation(cancelBtn);
+            DisableButtonNavigation(confirmBtn);
+
+            SetPrivateField(dialog, "rootPanel", overlay.gameObject);
+            SetPrivateField(dialog, "titleText", title);
+            SetPrivateField(dialog, "messageText", msg);
+            SetPrivateField(dialog, "confirmButton", confirmBtn);
+            SetPrivateField(dialog, "confirmButtonLabel", confirmBtn.GetComponentInChildren<TMP_Text>());
+            SetPrivateField(dialog, "cancelButton", cancelBtn);
+            SetPrivateField(dialog, "cancelButtonLabel", cancelBtn.GetComponentInChildren<TMP_Text>());
+
+            overlay.gameObject.SetActive(false);
+            return dialog;
+        }
+
+        private static void DisableButtonNavigation(Button button)
+        {
+            if (button == null) return;
+            Navigation nav = button.navigation;
+            nav.mode = Navigation.Mode.None;
+            button.navigation = nav;
         }
 
         // ============================================================

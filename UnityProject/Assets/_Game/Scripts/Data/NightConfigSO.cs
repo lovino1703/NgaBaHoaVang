@@ -20,6 +20,10 @@ namespace NgaBaHoaVang.Data
 
         [Header("Mở đầu đêm & Danh sách khách")]
         public List<DialogueLineData> nightIntroDialogues = new List<DialogueLineData>();
+        [Tooltip("Lời dẫn đầu đêm bổ sung khi HasCraftedOffering == true (vd: Đêm 5 sau khi cải biến Chiếc Đò Siêu Thoát).")]
+        public List<DialogueLineData> craftedBoatIntroDialogues = new List<DialogueLineData>();
+        [Tooltip("Lời dẫn đầu đêm bổ sung khi DidScapegoatRitual == true (vd: Đêm 5 mang dấu ấn lễ thế mạng Đêm 4).")]
+        public List<DialogueLineData> scapegoatRitualIntroDialogues = new List<DialogueLineData>();
         public List<CustomerDataSO> customers = new List<CustomerDataSO>();
 
         [Header("Không khí, Ánh sáng URP 2D & Thời tiết")]

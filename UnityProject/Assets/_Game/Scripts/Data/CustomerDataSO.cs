@@ -74,6 +74,8 @@ namespace NgaBaHoaVang.Data
         public List<DialogueLineData> outcomeExorciseDialogues = new List<DialogueLineData>();
         public List<DialogueLineData> outcomeLiberateDialogues = new List<DialogueLineData>();
         public List<DialogueLineData> outcomeScapegoatAcceptDialogues = new List<DialogueLineData>();
+        [Tooltip("Thoại kết quả đặc biệt khi xử lý Khách Đặc Biệt Đêm 3 hoặc Thủ Phạm Đêm 4 ở trạng thái CHƯA vạch trần.")]
+        public List<DialogueLineData> outcomeUnexposedSpecialDialogues = new List<DialogueLineData>();
 
         [Header("7. Cờ sự kiện cốt truyện đặc biệt (Đêm 3, Đêm 4, Đêm 5)")]
         [Tooltip("Khách đặc biệt Đêm 3: Vạch trần và xử lý đúng sẽ nhận Trang Nhật Ký + Bùa Hộ Thân.")]

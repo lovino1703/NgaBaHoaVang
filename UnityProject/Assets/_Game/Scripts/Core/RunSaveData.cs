@@ -18,6 +18,10 @@ namespace NgaBaHoaVang.Core
         public List<TalismanCountEntry> talismanCounts = new List<TalismanCountEntry>();
         public StoryFlagSnapshot storyFlags = new StoryFlagSnapshot();
 
+        // Lưu tồn kho lượt chế tạo bùa đã roll giữa hai đêm để tránh thoát ra Menu vào lại roll mới
+        public int shopRollNight = -1;
+        public List<TalismanCountEntry> rolledInterNightStock = new List<TalismanCountEntry>();
+
         // Danh sách Checkpoint lưu tự động vào đầu mỗi đêm (1..5) để phục vụ tính năng Chọn Đêm
         public List<NightCheckpointSnapshot> nightCheckpoints = new List<NightCheckpointSnapshot>();
 
@@ -36,7 +40,7 @@ namespace NgaBaHoaVang.Core
             public bool hasEvidence;
             public bool hasCraftedOffering;
             public int liberatedFerrySpiritsCount;
-            public int totalFerrySpirits = 3;
+            public int totalFerrySpirits = 4;
             public List<string> unlockedLedgerIds = new List<string>();
 
             public StoryFlagSnapshot Clone()
@@ -49,7 +53,9 @@ namespace NgaBaHoaVang.Core
                     hasCraftedOffering = hasCraftedOffering,
                     liberatedFerrySpiritsCount = liberatedFerrySpiritsCount,
                     totalFerrySpirits = totalFerrySpirits,
-                    unlockedLedgerIds = new List<string>(unlockedLedgerIds)
+                    unlockedLedgerIds = unlockedLedgerIds != null
+                        ? new List<string>(unlockedLedgerIds)
+                        : new List<string>()
                 };
             }
         }

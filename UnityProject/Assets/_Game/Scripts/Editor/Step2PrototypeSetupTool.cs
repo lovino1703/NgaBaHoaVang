@@ -120,13 +120,13 @@ namespace NgaBaHoaVang.Editor
                 {
                     dialogueId = "n1_intro_01",
                     speakerName = "An",
-                    text = "Đêm 11 tháng Bảy âm lịch. Ông nội biệt tăm đã ba hôm, chỉ để lại cuốn <color=#E8C56E>Sổ Hóa Vàng</color> và hộp bùa cũ trên quầy."
+                    text = "Đêm 11 tháng Bảy âm lịch. Ông nội biệt tăm đã ba hôm, chỉ để lại cuốn Sổ Hóa Vàng và hộp bùa cũ trên quầy."
                 },
                 new DialogueLineData
                 {
                     dialogueId = "n1_intro_02",
                     speakerName = "Lời dặn mực đỏ của ông nội",
-                    text = "<i>\"Còn 5 đêm nữa đến Rằm tháng Bảy. Tiệm tuyệt đối không được đóng cửa. Hóa đúng lễ cho người cần, đuổi kẻ giả dạng, và sống chết không được giao <color=#B83227>Chiếc Đò Giấy Không Người</color> cho bất kỳ ai gõ cửa sau nửa đêm.\"</i>"
+                    text = "<i>\"Còn 5 đêm nữa đến Rằm tháng Bảy. Tiệm tuyệt đối không được đóng cửa. Hóa đúng lễ cho người cần, đuổi kẻ giả dạng, và sống chết không được giao Chiếc Đò Giấy Không Người cho bất kỳ ai gõ cửa sau nửa đêm.\"</i>"
                 }
             };
             EditorUtility.SetDirty(night1);
@@ -162,22 +162,22 @@ namespace NgaBaHoaVang.Editor
             {
                 CreateTalisman("Talisman_01_KinhChieu.asset", TalismanType.KinhChieu, TalismanCategory.Inspect,
                     "Bùa Kính Chiếu", "Soi trực tiếp vào 1 vùng bị che mờ trên người hoặc vật phẩm của khách để lộ dấu vết thật.",
-                    "Mở khóa Đêm 1. Hiệu quả nhất với vết bùn, sẹo hoặc vật giấu trong tay áo.", 1, 15, 2, false),
+                    "Mở khóa Đêm 1. Hiệu quả nhất với vết bùn, sẹo hoặc vật giấu trong tay áo.", 1, 35, 3, false),
                 CreateTalisman("Talisman_02_SoiBong.asset", TalismanType.SoiBong, TalismanCategory.Inspect,
                     "Bùa Soi Bóng", "Kích hoạt ánh đèn dầu soi bóng khách lên vách tiệm.",
-                    "Mở khóa Đêm 1. Bóng rõ = người thường, bóng mờ = vong thiện, bóng méo/không bóng = ác linh.", 1, 15, 2, false),
+                    "Mở khóa Đêm 1. Bóng rõ = người thường, bóng mờ = vong thiện, bóng méo/không bóng = ác linh.", 1, 20, 2, false),
                 CreateTalisman("Talisman_03_EpKhai.asset", TalismanType.EpKhai, TalismanCategory.Interrogate,
                     "Bùa Ép Khai", "Hương Dẫn Hồn: Buộc khách trả lời thành thật hoặc phơi bày lời nói dối.",
-                    "Mở khóa Đêm 1.", 1, 25, 2, false),
+                    "Mở khóa Đêm 1.", 1, 60, 2, false),
                 CreateTalisman("Talisman_04_TroGao.asset", TalismanType.TroGao, TalismanCategory.Interrogate,
                     "Bùa Tro Gạo", "Rắc ngang quầy thử phản ứng: ác linh/kẻ giả dạng giật mình lộ sơ hở.",
-                    "Mở khóa Đêm 2. Rắc nhầm lên khách thiện sẽ khiến họ hoảng sợ (giảm Hương hỏa).", 2, 20, 2, false),
+                    "Mở khóa Đêm 2. Rắc nhầm lên khách thiện sẽ khiến họ hoảng sợ (giảm Hương hỏa).", 2, 40, 2, false),
                 CreateTalisman("Talisman_05_HoThan.asset", TalismanType.HoThan, TalismanCategory.Defense,
                     "Bùa Hộ Thân", "Đặt sẵn dưới quầy; tự động cháy để chặn 1 lần mất Dương khí khi đoán sai.",
-                    "Nhận thưởng từ khách đặc biệt Đêm 3.", 3, 40, 1, false),
+                    "Tự động kích hoạt khi dán dưới mặt quầy.", 3, 80, 1, false),
                 CreateTalisman("Talisman_06_TinhQuan.asset", TalismanType.TinhQuan, TalismanCategory.Defense,
                     "Bùa Tịnh Quán", "Đốt thanh tẩy gian tiệm giữa hai đêm để hồi phục 1 điểm Dương khí.",
-                    "Chỉ chế tạo và sử dụng giữa hai đêm.", 2, 35, 1, true)
+                    "Chỉ chế tạo và sử dụng giữa hai đêm.", 2, 65, 1, true)
             };
         }
 
@@ -264,7 +264,7 @@ namespace NgaBaHoaVang.Editor
             benCuHint = CreateLedger("Ledger_05_LoiDonBenCu.asset", "journal_bencu_rumor", LedgerTabType.JournalAndEvidence,
                 "Lời kể của Chú Bảy về Bến Cũ",
                 "Chú Bảy đầu ngõ nhắc lại vụ chìm đò đêm bão 15 năm trước ngay sau lưng tiệm.\n\n" +
-                "Dân làng ai cũng nghĩ là tai nạn, nhưng từ dạo ấy ông nội đột ngột đóng cửa bến và ít khi cho An lại gần bờ sông.",
+                "Dân làng ai cũng nghĩ là tai nạn, nhưng từ dạo ấy ông nội đột ngột đóng cửa bến và ít khi cho tôi lại gần bờ sông.",
                 1, false);
 
             return new List<LedgerEntrySO> { e1, e2, e3, e4, benCuHint };
@@ -300,7 +300,7 @@ namespace NgaBaHoaVang.Editor
                 "Khăn tay vò nhàu", "Chỉ là chuyện cãi vã gia đình, không hề có âm khí.",
                 new[] {
                     ("n1_c1_01", "Bà Tư", "Tiệm còn mở đèn à cậu? May quá, đi khắp chợ đêm giờ mới thấy hàng vàng mã."),
-                    ("n1_c1_02", "Bà Tư", "Bán cho tôi một xấp <color=#E8C56E>Tiền Vàng & Nhang Đèn</color> về cúng ông bà đầu tháng Bảy. Trời sắp đổ mưa rồi...")
+                    ("n1_c1_02", "Bà Tư", "Bán cho tôi một xấp <color=#E8C56E><b>Tiền Vàng & Nhang Đèn</b></color> về cúng ông bà đầu tháng Bảy. Trời sắp đổ mưa rồi...")
                 },
                 "Thật ra tối nay tôi cãi nhau với con dâu nên lén chạy ra mua vàng mã cúng ông nhà tôi cho khuây khỏa, chứ có làm gì nên tội đâu!",
                 "Á! Cậu rắc tro gạo lên người tôi làm gì thế?! Mất vía quá đi mất!",
@@ -316,7 +316,7 @@ namespace NgaBaHoaVang.Editor
                 "Bùa bình an treo xe bị sờn", "Anh vừa suýt gặp tai nạn ở ngã tư nên vội đi mua lễ giải hạn.",
                 new[] {
                     ("n1_c2_01", "Anh Minh", "Chào chú em, tôi chạy chuyến hàng đêm ngang qua ngã ba thấy tiệm sáng đèn nên tạt vào."),
-                    ("n1_c2_02", "Anh Minh", "Hôm qua suýt đâm vào gốc đa đầu cầu, sợ quá. Bán tôi bộ <color=#E8C56E>Ngựa & Hình Nhân Giấy</color> về cúng giải hạn cầu bình an đường xa.")
+                    ("n1_c2_02", "Anh Minh", "Hôm qua suýt đâm vào gốc đa đầu cầu, sợ quá. Bán tôi bộ <color=#E8C56E><b>Ngựa & Hình Nhân Giấy</b></color> về cúng giải hạn cầu bình an đường xa.")
                 },
                 "Nói thật là lúc chiều tôi uống hơi quá chén nên lạc tay lái, sợ vợ mắng nên giấu. Tôi chỉ muốn mua bộ giải hạn thôi mà!",
                 "Này! Rắc tro gạo bẩn hết áo khoác của tôi rồi!",
@@ -332,7 +332,7 @@ namespace NgaBaHoaVang.Editor
                 "Thư tay cũ trong túi áo", "Chú thực sự lo ông nội An xảy ra chuyện trước ngày giỗ Bến Cũ.",
                 new[] {
                     ("n1_c3_01", "Chú Bảy", "An ơi, chú ghé gửi gói trà cho ông mày. Mấy hôm nay không thấy ông ra đầu ngõ uống nước, lòng chú cứ bất an."),
-                    ("n1_c3_02", "Chú Bảy", "Sắp tới <color=#E8C56E>Rằm tháng Bảy</color> rồi, cũng đúng tròn <color=#B83227>15 năm vụ chìm đò ở Bến Cũ</color> sau tiệm mình đấy. Chú không mua gì đâu, cháu tiễn chú về kẻo muộn nhé.")
+                    ("n1_c3_02", "Chú Bảy", "Sắp tới Rằm tháng Bảy rồi, cũng đúng tròn 15 năm vụ chìm đò ở Bến Cũ sau tiệm mình đấy. Chú không mua gì đâu, cháu tiễn chú về kẻo muộn nhé.")
                 },
                 "Khói hương gì khét thế cháu? Chú chỉ nhớ hồi 15 năm trước ông mày ốm liệt giường cả tháng ngay sau đêm lật đò ấy thôi.",
                 "Úi giời, cháu định đuổi cả chú Bảy à? Làm chú giật hết cả mình!",
@@ -348,13 +348,13 @@ namespace NgaBaHoaVang.Editor
                 "Đồng xu cổ rỉ xanh", "Đồng tiền cổ lạnh ngắt nhưng sạch sẽ, không có mùi bùn tanh hay oán khí.", sprItem,
                 "Ống tay áo sờn rách", "Vong linh hiền lành đi lạc mùa tháng Bảy, chỉ lạnh chứ không mang ác ý.",
                 new[] {
-                    ("n1_c4_01", "Cô Mây", "Cậu chủ nhỏ... gió tháng Bảy lạnh quá. Áo tôi rách cả rồi, cậu bán cho tôi một bộ <color=#E8C56E>Quần Áo Giấy</color> được không?"),
+                    ("n1_c4_01", "Cô Mây", "Cậu chủ nhỏ... gió tháng Bảy lạnh quá. Áo tôi rách cả rồi, cậu bán cho tôi một bộ <color=#E8C56E><b>Quần Áo Giấy</b></color> được không?"),
                     ("n1_c4_02", "Cô Mây", "Tôi chỉ có đồng xu cũ này thôi... Mấy năm trước ông cụ nhà cậu vẫn thường hóa giúp người qua đường.")
                 },
                 "Tôi mất vì bệnh từ lâu rồi, không phải người trên chuyến đò năm xưa đâu. Nhưng đêm nay ngoài bến sông có nhiều tiếng gọi đáng sợ lắm...",
                 "Ôi... tôi không làm hại ai đâu! Đừng xua đuổi tôi...",
                 new List<DecisionAction> { DecisionAction.ServeOffering }, offQuanAo, false, true, 20, 10, null,
-                "Cảm ơn cậu chủ nhỏ... Ấm quá. Đừng tin kẻ nào hỏi mượn <color=#B83227>chiếc đò giấy</color> sau nửa đêm nhé...",
+                "Cảm ơn cậu chủ nhỏ... Ấm quá. Đừng tin kẻ nào hỏi mượn chiếc đò giấy sau nửa đêm nhé...",
                 "Cậu không muốn giúp tôi sao... Lạnh quá...", null, null));
 
             // 5. Ông Lão Đánh Cá (Khách lạ người sống - mua Đèn Hoa Đăng & Thẻ Đò)
@@ -364,7 +364,7 @@ namespace NgaBaHoaVang.Editor
                 "Tờ tiền giấy vuốt phẳng", "Tiền thật còn ấm hơi người.", sprItem,
                 "Sợi chỉ đỏ buộc cổ tay", "Người đánh cá kiêng kỵ tháng Bảy, hay thả hoa đăng cầu bình an.",
                 new[] {
-                    ("n1_c5_01", "Ông Sáu", "Cậu bán cho lão mấy chiếc <color=#E8C56E>Đèn Hoa Đăng & Thẻ Đò</color>."),
+                    ("n1_c5_01", "Ông Sáu", "Cậu bán cho lão mấy chiếc <color=#E8C56E><b>Đèn Hoa Đăng & Thẻ Đò</b></color>."),
                     ("n1_c5_02", "Ông Sáu", "Thằng út nhà lão sắp đi thuyền xa, đầu tháng Cô Hồn lão ra bờ sông thả đèn cầu sóng yên biển lặng.")
                 },
                 "Lão sống ở xóm chài hạ lưu. Đêm nào chèo qua đoạn Bến Cũ này nước cũng xoáy lạnh sống lưng nên phải thả đèn cho yên tâm.",
@@ -381,7 +381,7 @@ namespace NgaBaHoaVang.Editor
                 "Bàn tay sưng trắng bệch", "Ngón tay trương nước sẫm màu như ngâm dưới đáy sông lâu ngày!",
                 new[] {
                     ("n1_c6_01", "Kẻ Trùm Khăn Mưa", "Này... trong góc bàn kia có cái thuyền giấy đẹp quá. Ông già tiệm này hẹn bán nó cho ta..."),
-                    ("n1_c6_02", "Kẻ Trùm Khăn Mưa", "Không cần tiền vàng gì hết, đưa ta cái <color=#B83227>thuyền giấy</color> kia đi, trời lạnh lắm rồi...")
+                    ("n1_c6_02", "Kẻ Trùm Khăn Mưa", "Không cần tiền vàng gì hết, đưa ta cái thuyền giấy kia đi, trời lạnh lắm rồi...")
                 },
                 "Khò khè...! Đốt hương gì mà bỏng rát cả mắt ta! Ta chỉ muốn kéo một kẻ thế chỗ dưới sông thôi!",
                 "Áaa! Tro gạo bỏng quá! Thằng nhóc ranh con!",
@@ -398,7 +398,7 @@ namespace NgaBaHoaVang.Editor
                 "Chiếc ví vải nhỏ", "Ví vải sạch sẽ thơm mùi dầu gió, hoàn toàn bình thường.", sprItem,
                 "Tấm ảnh cũ gấp nhỏ", "Chị lén đi cúng cho người yêu cũ đã mất nhiều năm nên ngại không muốn nói thật.",
                 new[] {
-                    ("n1_c7_01", "Chị Lan", "Em ơi, bán gấp cho chị một bộ lễ... à, loại <color=#E8C56E>Quần Áo Giấy</color> dành cho người đã khuất ấy."),
+                    ("n1_c7_01", "Chị Lan", "Em ơi, bán gấp cho chị một bộ lễ... à, loại <color=#E8C56E><b>Quần Áo Giấy</b></color> dành cho người đã khuất ấy."),
                     ("n1_c7_02", "Chị Lan", "Chị mua giùm hàng xóm thôi chứ nhà chị không có ai cần đâu, em gói nhanh giúp chị nhé.")
                 },
                 "Ừ thì... chị mua cúng cho một người bạn cũ mất sớm. Sợ chồng chị biết lại giận nên chị mới nói dối là mua giùm thôi.",
@@ -415,7 +415,7 @@ namespace NgaBaHoaVang.Editor
                 "Tờ giấy ghi danh sách đồ cúng", "Ghi rõ: Hoa cúc, trái cây, 1 bộ Tiền Vàng & Nhang Đèn.",
                 new[] {
                     ("n1_c8_01", "Cô Hạnh", "Hú hồn, tưởng tiệm đóng cửa rồi! Em đi chợ hoa về muộn quá."),
-                    ("n1_c8_02", "Cô Hạnh", "Bán em một bộ <color=#E8C56E>Tiền Vàng & Nhang Đèn</color> để sáng mai mẹ em bày mâm cúng sớm nhé!")
+                    ("n1_c8_02", "Cô Hạnh", "Bán em một bộ <color=#E8C56E><b>Tiền Vàng & Nhang Đèn</b></color> để sáng mai mẹ em bày mâm cúng sớm nhé!")
                 },
                 "Ủa mùi nhang gì thơm lạ vậy anh? Em chỉ mua đồ cúng cho mẹ thôi, có giấu gì đâu hì hì.",
                 "Á! Tro bay vào mắt em rồi! Anh làm gì kỳ cục vậy!",
@@ -431,7 +431,7 @@ namespace NgaBaHoaVang.Editor
                 "Khăn xếp cũ màu giấy dó", "Một vị vong linh hiền hòa lạc đường đêm sương cần ánh đèn xuôi bến.",
                 new[] {
                     ("n1_c9_01", "Cụ Đồ Già", "Lão chào cháu. Đêm nay sương bến sông dày quá, lão đi lạc mãi không tìm thấy đường xuôi về hạ lưu."),
-                    ("n1_c9_02", "Cụ Đồ Già", "Cháu làm ơn hóa giúp lão một chiếc <color=#E8C56E>Đèn Hoa Đăng & Thẻ Đò</color> để lão soi lối qua đoạn nước xoáy được không?")
+                    ("n1_c9_02", "Cụ Đồ Già", "Cháu làm ơn hóa giúp lão một chiếc <color=#E8C56E><b>Đèn Hoa Đăng & Thẻ Đò</b></color> để lão soi lối qua đoạn nước xoáy được không?")
                 },
                 "Lão chỉ là kẻ qua đường ghé xin ngọn đèn soi lối. Mấy đêm nữa tới Rằm, oán khí ngoài Bến Cũ sẽ còn nặng hơn nhiều, cháu hãy giữ gìn Dương khí.",
                 "Chao ôi... lão già này không làm hại cháu đâu, sao lại rắc tro gạo xua đuổi thế...",
@@ -446,10 +446,10 @@ namespace NgaBaHoaVang.Editor
                 "Mảnh dây thừng mục ướt", "Nước bùn đen rỉ ra làm ố mặt bàn gỗ, bốc mùi tanh lợm giọng.", sprItem,
                 "Hốc mắt đen dưới vành nón", "Dưới vành nón không phải mặt người mà là hai hốc mắt đen đặc bùn sông!",
                 new[] {
-                    ("n1_c10_01", "Gã Áo Tơi", "Khà khà... gần sang canh rồi mà đèn dầu tiệm này vẫn sáng quá nhỉ. Ta nghe nói ông già nhà ngươi có đóng một <color=#B83227>Chiếc Đò Giấy Không Người</color>."),
+                    ("n1_c10_01", "Gã Áo Tơi", "Khà khà... gần sang canh rồi mà đèn dầu tiệm này vẫn sáng quá nhỉ. Ta nghe nói ông già nhà ngươi có đóng một Chiếc Đò Giấy Không Người."),
                     ("n1_c10_02", "Gã Áo Tơi", "Giao nó ra đây cho ta. Ta trả hậu hĩnh, đừng làm ta mất kiên nhẫn...")
                 },
-                "Hự...! Khói hương chết tiệt! Có kẻ sai ta tới thăm dò <color=#B83227>Chiếc Đò</color> trước đêm Rằm! Giao ra mau không ta kéo ngươi xuống sông!",
+                "Hự...! Khói hương chết tiệt! Có kẻ sai ta tới thăm dò Chiếc Đò trước đêm Rằm! Giao ra mau không ta kéo ngươi xuống sông!",
                 "Gừ... tro gạo! Đừng hòng đuổi được ta dễ thế!",
                 new List<DecisionAction> { DecisionAction.Exorcise, DecisionAction.Refuse }, null, true, false, 25, 10, null,
                 "Áaa!! Khói bùa thiêu rụi áo tơi của ta rồi! Ngươi cứ chờ đấy, đêm sau sẽ không yên đâu!",
@@ -512,7 +512,7 @@ namespace NgaBaHoaVang.Editor
             c.huongHoaReward = reward;
             c.noTalismanBonus = bonus;
             c.wrongDecisionDuongKhiPenalty = 1;
-            c.troGaoPenaltyHuongHoa = 10;
+            c.troGaoPenaltyHuongHoa = 15;
             c.unlockedLedgerEntryOnSuccess = unlockLedger;
 
             c.outcomeCorrectDialogues = new List<DialogueLineData>
@@ -616,6 +616,10 @@ namespace NgaBaHoaVang.Editor
             // 9. HUDController (Đã bỏ bộ đếm số lượng khách; ToastPanel nằm trên cùng)
             HUDController hudCtrl = BuildHUD(canvasObj.transform, boldFont, uiFont, sprCandle, ledgerUI);
 
+            // 10. Hộp thoại xác nhận dùng chung khi bấm Menu giữa đêm (nằm trên cùng Canvas)
+            ConfirmDialogUI confirmDialogUI = BuildConfirmDialogUI(canvasObj.transform, serifFont, boldFont, uiFont);
+            SetPrivateField(hudCtrl, "confirmDialogUI", confirmDialogUI);
+
             // Kết nối tham chiếu
             SetPrivateField(encounterCtrl, "customerStageUI", stageUI);
             SetPrivateField(encounterCtrl, "dialogueUI", dialogueUI);
@@ -712,26 +716,29 @@ namespace NgaBaHoaVang.Editor
             Button portBtn = portraitObj.GetComponent<Button>();
             portBtn.targetGraphic = portImg;
 
-            // Bảng tên khách
+            // Bảng tên khách (tắt raycastTarget để không chặn click vào chân dung khách xem lại thoại)
             RectTransform namePlate = CreatePanel("NamePlate", custRt, new Color(0.09f, 0.09f, 0.10f, 0.88f));
             namePlate.anchorMin = new Vector2(0.10f, 0.92f);
             namePlate.anchorMax = new Vector2(0.90f, 1.03f);
             namePlate.offsetMin = Vector2.zero;
             namePlate.offsetMax = Vector2.zero;
             TMP_Text nameText = CreateText("NameText", namePlate, boldFont, "Vị khách", 24, ColDoPaper, TextAlignmentOptions.Center, Vector2.zero, Vector2.one);
+            DisableRaycastRecursive(namePlate.gameObject);
 
-            // Gợi ý bấm vào khách xem lại lời thoại
+            // Gợi ý bấm vào khách xem lại lời thoại (tắt raycastTarget để bấm trực tiếp vào dòng gợi ý vẫn mở popup)
             RectTransform reviewHint = CreatePanel("ReviewDialogueHint", custRt, new Color(0.09f, 0.09f, 0.10f, 0.82f));
             reviewHint.anchorMin = new Vector2(0.08f, 0.02f);
             reviewHint.anchorMax = new Vector2(0.92f, 0.11f);
             reviewHint.offsetMin = Vector2.zero;
             reviewHint.offsetMax = Vector2.zero;
             CreateText("HintText", reviewHint, uiFont, "[Nhấn vào khách để xem lại lời thoại]", 16, ColWarmGold, TextAlignmentOptions.Center, Vector2.zero, Vector2.one);
+            DisableRaycastRecursive(reviewHint.gameObject);
 
             TMP_Text statusBadge = CreateText("StatusBadge", custRt, boldFont, "ĐÃ VẠCH TRẦN", 22, ColVermilion, TextAlignmentOptions.Center,
                 new Vector2(0.12f, 0.81f), new Vector2(0.88f, 0.90f));
+            DisableRaycastRecursive(statusBadge.gameObject);
 
-            // Banner kết quả Bùa Soi Bóng
+            // Banner kết quả Bùa Soi Bóng (tắt raycastTarget để không che click phía dưới)
             RectTransform shadowBanner = CreatePanel("ShadowNoteBanner", parent, new Color(0.10f, 0.10f, 0.12f, 0.92f));
             shadowBanner.anchorMin = new Vector2(0.26f, 0.84f);
             shadowBanner.anchorMax = new Vector2(0.74f, 0.90f);
@@ -739,6 +746,7 @@ namespace NgaBaHoaVang.Editor
             shadowBanner.offsetMax = Vector2.zero;
             TMP_Text shadowNoteText = CreateText("ShadowNoteText", shadowBanner, uiFont, "", 19, ColWarmGold, TextAlignmentOptions.Center,
                 new Vector2(0.03f, 0.05f), new Vector2(0.97f, 0.95f));
+            DisableRaycastRecursive(shadowBanner.gameObject);
 
             // Vật phẩm trên mặt bàn
             Button itemBtn = CreateButton("CounterItemSlot", parent, new Color(0.18f, 0.13f, 0.09f, 0.92f), uiFont, "", 18, ColDoPaper,
@@ -782,7 +790,7 @@ namespace NgaBaHoaVang.Editor
                 spiritLights.Add(orb.gameObject);
             }
 
-            // Popup xem chi tiết vật phẩm / xem lại toàn bộ lời thoại khách
+            // Popup xem chi tiết vật phẩm / xem lại toàn bộ lời thoại khách (có ScrollRect + RectMask2D chống tràn chữ)
             RectTransform inspectPopup = CreatePanel("InspectPopup", parent, new Color(0.09f, 0.08f, 0.08f, 0.96f));
             inspectPopup.anchorMin = new Vector2(0.24f, 0.24f);
             inspectPopup.anchorMax = new Vector2(0.76f, 0.80f);
@@ -790,12 +798,20 @@ namespace NgaBaHoaVang.Editor
             inspectPopup.offsetMax = Vector2.zero;
 
             TMP_Text inspectTitle = CreateText("Title", inspectPopup, boldFont, "Chi tiết", 26, ColWarmGold, TextAlignmentOptions.Left,
-                new Vector2(0.05f, 0.84f), new Vector2(0.86f, 0.96f));
-            TMP_Text inspectBody = CreateText("Body", inspectPopup, serifFont, "", 22, ColDoPaper, TextAlignmentOptions.TopLeft,
-                new Vector2(0.05f, 0.06f), new Vector2(0.95f, 0.81f));
-            inspectBody.lineSpacing = 8f;
+                new Vector2(0.05f, 0.84f), new Vector2(0.83f, 0.96f));
+            ScrollRect inspectScroll = CreateScrollableTextArea(
+                "BodyScrollView",
+                inspectPopup,
+                serifFont,
+                22,
+                ColDoPaper,
+                8f,
+                new Vector2(0.05f, 0.06f),
+                new Vector2(0.95f, 0.81f),
+                out TMP_Text inspectBody);
             Button inspectClose = CreateButton("CloseBtn", inspectPopup, ColVermilion, uiFont, "Đóng (X)", 18, Color.white,
                 new Vector2(0.84f, 0.85f), new Vector2(0.96f, 0.95f));
+            DisableButtonNavigation(inspectClose);
 
             SetPrivateField(stageUI, "customerRoot", customerRoot);
             SetPrivateField(stageUI, "customerPortraitImage", portImg);
@@ -812,6 +828,7 @@ namespace NgaBaHoaVang.Editor
             SetPrivateField(stageUI, "inspectPopupPanel", inspectPopup.gameObject);
             SetPrivateField(stageUI, "inspectPopupTitle", inspectTitle);
             SetPrivateField(stageUI, "inspectPopupBody", inspectBody);
+            SetPrivateField(stageUI, "inspectPopupScrollRect", inspectScroll);
             SetPrivateField(stageUI, "inspectPopupCloseButton", inspectClose);
             SetPrivateField(stageUI, "ferryBoatImage", boatImg);
             SetPrivateField(stageUI, "ferryBoatStatusText", boatStatusText);
@@ -1079,6 +1096,7 @@ namespace NgaBaHoaVang.Editor
 
             Button advanceBtn = root.gameObject.AddComponent<Button>();
             advanceBtn.transition = Selectable.Transition.None;
+            DisableButtonNavigation(advanceBtn);
 
             DialogueUI ui = root.gameObject.AddComponent<DialogueUI>();
 
@@ -1098,6 +1116,7 @@ namespace NgaBaHoaVang.Editor
 
             Button skipBtn = CreateButton("SkipSeenButton", root, new Color(0.26f, 0.22f, 0.16f, 0.95f), uiFont, "Tua nhanh (Đã đọc) >>", 17, ColWarmGold,
                 new Vector2(0.76f, 0.90f), new Vector2(0.98f, 1.16f));
+            DisableButtonNavigation(skipBtn);
             TMP_Text skipLabel = skipBtn.GetComponentInChildren<TMP_Text>();
 
             SetPrivateField(ui, "rootPanel", root.gameObject);
@@ -1173,7 +1192,7 @@ namespace NgaBaHoaVang.Editor
             le.preferredHeight = 64f;
             entryTemplate.gameObject.SetActive(false);
 
-            // Trang phải: Nội dung chi tiết
+            // Trang phải: Nội dung chi tiết (có ScrollRect + RectMask2D cho các mục dài như Ledger_10, Ledger_12)
             RectTransform rightPage = CreatePanel("RightPage", book, new Color(0.94f, 0.89f, 0.74f, 1f));
             rightPage.anchorMin = new Vector2(0.39f, 0.04f);
             rightPage.anchorMax = new Vector2(0.98f, 0.85f);
@@ -1182,9 +1201,16 @@ namespace NgaBaHoaVang.Editor
 
             TMP_Text detailTitle = CreateText("DetailTitle", rightPage, boldFont, "", 30, ColVermilion, TextAlignmentOptions.Left,
                 new Vector2(0.05f, 0.83f), new Vector2(0.95f, 0.95f));
-            TMP_Text detailBody = CreateText("DetailBody", rightPage, serifFont, "", 23, ColInkBlack, TextAlignmentOptions.TopLeft,
-                new Vector2(0.05f, 0.06f), new Vector2(0.95f, 0.80f));
-            detailBody.lineSpacing = 8f;
+            ScrollRect detailScroll = CreateScrollableTextArea(
+                "DetailBodyScrollView",
+                rightPage,
+                serifFont,
+                23,
+                ColInkBlack,
+                8f,
+                new Vector2(0.05f, 0.06f),
+                new Vector2(0.95f, 0.80f),
+                out TMP_Text detailBody);
 
             SetPrivateField(ui, "rootPanel", overlay.gameObject);
             SetPrivateField(ui, "closeButton", closeBtn);
@@ -1195,6 +1221,7 @@ namespace NgaBaHoaVang.Editor
             SetPrivateField(ui, "entryButtonPrefab", entryTemplate);
             SetPrivateField(ui, "detailTitleText", detailTitle);
             SetPrivateField(ui, "detailBodyText", detailBody);
+            SetPrivateField(ui, "detailScrollRect", detailScroll);
 
             return ui;
         }
@@ -1289,7 +1316,7 @@ namespace NgaBaHoaVang.Editor
             Button menuBtn = CreateButton("MenuBtn", topBar, new Color(0.24f, 0.24f, 0.26f, 1f), uiFont, "Menu", 19, Color.white,
                 new Vector2(0.935f, 0.15f), new Vector2(0.988f, 0.85f));
 
-            // Thanh Toast thông báo ngắn dưới TopHUD
+            // Thanh Toast thông báo ngắn dưới TopHUD (tắt raycastTarget để không chặn tương tác phía dưới)
             RectTransform toastPanel = CreatePanel("ToastPanel", parent, new Color(0.12f, 0.08f, 0.07f, 0.94f));
             toastPanel.anchorMin = new Vector2(0.24f, 0.845f);
             toastPanel.anchorMax = new Vector2(0.76f, 0.905f);
@@ -1297,6 +1324,7 @@ namespace NgaBaHoaVang.Editor
             toastPanel.offsetMax = Vector2.zero;
             TMP_Text toastText = CreateText("ToastText", toastPanel, uiFont, "", 19, ColWarmGold, TextAlignmentOptions.Center,
                 new Vector2(0.03f, 0.05f), new Vector2(0.97f, 0.95f));
+            DisableRaycastRecursive(toastPanel.gameObject);
 
             SetPrivateField(hud, "candleIcons", candles);
             SetPrivateField(hud, "duongKhiValueText", dkText);
@@ -1312,6 +1340,129 @@ namespace NgaBaHoaVang.Editor
             SetPrivateField(hud, "ledgerUI", ledgerUI);
 
             return hud;
+        }
+
+        // ============================================================
+        // HỘP THOẠI XÁC NHẬN DÙNG CHUNG & HÀM TIỆN ÍCH DỰNG UI
+        // ============================================================
+
+        private static ConfirmDialogUI BuildConfirmDialogUI(
+            Transform parent, TMP_FontAsset serifFont, TMP_FontAsset boldFont, TMP_FontAsset uiFont)
+        {
+            RectTransform overlay = CreatePanel("ConfirmDialogOverlay", parent, new Color(0f, 0f, 0f, 0.78f));
+            StretchFull(overlay);
+            ConfirmDialogUI dialog = overlay.gameObject.AddComponent<ConfirmDialogUI>();
+
+            RectTransform card = CreatePanel("ConfirmCard", overlay, ColWoodDark);
+            card.anchorMin = new Vector2(0.28f, 0.32f);
+            card.anchorMax = new Vector2(0.72f, 0.68f);
+            card.offsetMin = Vector2.zero;
+            card.offsetMax = Vector2.zero;
+
+            TMP_Text title = CreateText("TitleText", card, boldFont, "Xác Nhận", 28, ColWarmGold, TextAlignmentOptions.Center,
+                new Vector2(0.06f, 0.74f), new Vector2(0.94f, 0.92f));
+            TMP_Text msg = CreateText("MessageText", card, serifFont, "", 22, ColDoPaper, TextAlignmentOptions.Center,
+                new Vector2(0.06f, 0.28f), new Vector2(0.94f, 0.72f));
+            msg.lineSpacing = 6f;
+
+            Button cancelBtn = CreateButton("CancelBtn", card, new Color(0.24f, 0.24f, 0.26f, 1f), uiFont, "Hủy", 20, Color.white,
+                new Vector2(0.10f, 0.08f), new Vector2(0.46f, 0.23f));
+            Button confirmBtn = CreateButton("ConfirmBtn", card, ColVermilion, boldFont, "Xác Nhận", 20, Color.white,
+                new Vector2(0.54f, 0.08f), new Vector2(0.90f, 0.23f));
+            DisableButtonNavigation(cancelBtn);
+            DisableButtonNavigation(confirmBtn);
+
+            SetPrivateField(dialog, "rootPanel", overlay.gameObject);
+            SetPrivateField(dialog, "titleText", title);
+            SetPrivateField(dialog, "messageText", msg);
+            SetPrivateField(dialog, "confirmButton", confirmBtn);
+            SetPrivateField(dialog, "confirmButtonLabel", confirmBtn.GetComponentInChildren<TMP_Text>());
+            SetPrivateField(dialog, "cancelButton", cancelBtn);
+            SetPrivateField(dialog, "cancelButtonLabel", cancelBtn.GetComponentInChildren<TMP_Text>());
+
+            overlay.gameObject.SetActive(false);
+            return dialog;
+        }
+
+        private static ScrollRect CreateScrollableTextArea(
+            string name,
+            Transform parent,
+            TMP_FontAsset font,
+            float fontSize,
+            Color color,
+            float lineSpacing,
+            Vector2 anchorMin,
+            Vector2 anchorMax,
+            out TMP_Text bodyText)
+        {
+            GameObject scrollObj = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(ScrollRect));
+            scrollObj.transform.SetParent(parent, false);
+            RectTransform scrollRt = scrollObj.GetComponent<RectTransform>();
+            scrollRt.anchorMin = anchorMin;
+            scrollRt.anchorMax = anchorMax;
+            scrollRt.offsetMin = Vector2.zero;
+            scrollRt.offsetMax = Vector2.zero;
+
+            Image scrollBg = scrollObj.GetComponent<Image>();
+            scrollBg.color = new Color(0f, 0f, 0f, 0.01f);
+
+            GameObject viewportObj = new GameObject("Viewport", typeof(RectTransform), typeof(RectMask2D));
+            viewportObj.transform.SetParent(scrollRt, false);
+            RectTransform viewportRt = viewportObj.GetComponent<RectTransform>();
+            StretchFull(viewportRt);
+
+            GameObject contentObj = new GameObject("Content", typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
+            contentObj.transform.SetParent(viewportRt, false);
+            RectTransform contentRt = contentObj.GetComponent<RectTransform>();
+            contentRt.anchorMin = new Vector2(0f, 1f);
+            contentRt.anchorMax = new Vector2(1f, 1f);
+            contentRt.pivot = new Vector2(0.5f, 1f);
+            contentRt.offsetMin = Vector2.zero;
+            contentRt.offsetMax = Vector2.zero;
+
+            VerticalLayoutGroup vlg = contentObj.GetComponent<VerticalLayoutGroup>();
+            vlg.padding = new RectOffset(4, 10, 4, 12);
+            vlg.childAlignment = TextAnchor.UpperLeft;
+            vlg.childControlWidth = true;
+            vlg.childControlHeight = true;
+            vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
+
+            ContentSizeFitter fitter = contentObj.GetComponent<ContentSizeFitter>();
+            fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            bodyText = CreateText("Body", contentRt, font, "", fontSize, color, TextAlignmentOptions.TopLeft,
+                Vector2.zero, Vector2.one);
+            bodyText.lineSpacing = lineSpacing;
+            bodyText.raycastTarget = false;
+
+            ScrollRect sr = scrollObj.GetComponent<ScrollRect>();
+            sr.content = contentRt;
+            sr.viewport = viewportRt;
+            sr.horizontal = false;
+            sr.vertical = true;
+            sr.movementType = ScrollRect.MovementType.Clamped;
+            sr.scrollSensitivity = 35f;
+
+            return sr;
+        }
+
+        private static void DisableRaycastRecursive(GameObject root)
+        {
+            if (root == null) return;
+            foreach (Graphic g in root.GetComponentsInChildren<Graphic>(true))
+            {
+                g.raycastTarget = false;
+            }
+        }
+
+        private static void DisableButtonNavigation(Button button)
+        {
+            if (button == null) return;
+            Navigation nav = button.navigation;
+            nav.mode = Navigation.Mode.None;
+            button.navigation = nav;
         }
 
         // ============================================================

@@ -26,6 +26,7 @@ MonoBehaviour:
     d\u1EB7n t\u1ED1i th\u01B0\u1EE3ng:</color> Kh\xF4ng \u0111\u01B0\u1EE3c giao
     Chi\u1EBFc \u0110\xF2 Gi\u1EA5y Kh\xF4ng Ng\u01B0\u1EDDi cho b\u1EA5t k\u1EF3
     ai sau n\u1EEDa \u0111\xEAm."
+  epKhaiBonusContent: 
   unlockNight: 1
   unlockedByDefault: 1
   illustration: {fileID: 0}

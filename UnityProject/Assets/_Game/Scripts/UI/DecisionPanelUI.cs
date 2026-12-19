@@ -85,8 +85,13 @@ namespace NgaBaHoaVang.UI
             bool showLiberate = customer.isNight5FerrySpirit && canLiberate;
             if (liberateButton != null) liberateButton.gameObject.SetActive(showLiberate);
 
-            // Ở Đêm 4 khi chưa vạch trần thủ phạm vẫn có thể mở Giao Món Lễ để chọn Chiếc Đò Không Người (nếu muốn)
+            // Ngay khi vạch trần Thủ phạm Đêm 4 bằng Bùa Ép Khai -> đóng bảng chọn lễ và ẩn hoàn toàn lựa chọn giao đò / giao lễ
             bool hideStandardServe = customer.isNight4Culprit && isExposed;
+            if (hideStandardServe)
+            {
+                CloseOfferingPicker();
+            }
+
             if (serveOfferingButton != null) serveOfferingButton.gameObject.SetActive(!hideStandardServe);
             if (exorciseButton != null) exorciseButton.gameObject.SetActive(!showScapegoat);
         }
@@ -111,12 +116,11 @@ namespace NgaBaHoaVang.UI
             }
             _spawnedOfferingButtons.Clear();
 
-            // Chiếc Đò Không Người CHỈ được phép xuất hiện trong danh sách giao vào Đêm 4 khi thủ phạm hỏi mượn (và chưa bị vạch trần)
+            // Chiếc Đò Không Người CHỈ được phép xuất hiện trong danh sách giao khi gặp Thủ phạm Đêm 4 lúc CHƯA bị vạch trần
             bool allowUnmannedBoatOption =
                 _currentCustomer != null &&
                 _currentCustomer.isNight4Culprit &&
-                !_currentIsExposed &&
-                GameManager.Instance.CurrentNight == 4;
+                !_currentIsExposed;
 
             foreach (var offering in GameManager.Instance.Database.offerings)
             {

@@ -15,58 +15,62 @@ MonoBehaviour:
   customerId: n1_03
   displayName: "Ch\xFA B\u1EA3y (H\xE0ng x\xF3m)"
   customerType: 1
-  appearanceNote: "Ng\u01B0\u1EDDi quen \u0111\u1EA7u ng\xF5, tay x\xE1ch g\xF3i
-    tr\xE0 c\u0169, \xE1nh m\u1EAFt ch\xE2n th\xE0nh lo l\u1EAFng cho \xF4ng n\u1ED9i."
+  appearanceNote: "B\xE1c h\xE0ng x\xF3m \u0111\u1EA7u ng\xF5 tr\u1EA1c ngo\xE0i
+    n\u0103m m\u01B0\u01A1i, d\xE1ng ng\u01B0\u1EDDi kh\u1EAFc kh\u1ED5 m\xE0 g\u1EA7n
+    g\u0169i, tay x\xE1ch g\xF3i gi\u1EA5y b\xE1o nh\u1ECF, \xE1nh m\u1EAFt \u0111\u1EA7y
+    v\u1EBB s\u1ED1t ru\u1ED9t h\u1ECFi th\u0103m \xF4ng n\u1ED9i."
   baseSprite: {fileID: 21300000, guid: d27458cc884766d47a049b96d5de0290, type: 3}
   revealedSprite: {fileID: 21300000, guid: d27458cc884766d47a049b96d5de0290, type: 3}
   shadowSprite: {fileID: 21300000, guid: 0d21095d423f1024ca64be4f06e74a89, type: 3}
   shadowType: 0
-  shadowDescription: "B\xF3ng ch\xFA B\u1EA3y r\xF5 n\xE9t, \u1EA5m \xE1p b\xECnh
-    th\u01B0\u1EDDng."
+  shadowDescription: "B\xF3ng ch\xFA B\u1EA3y r\xF5 n\xE9t, h\u01A1i khom l\u01B0ng
+    b\xEAn \xE1nh \u0111\xE8n d\u1EA7u \u1EA5m."
   counterItemName: "G\xF3i tr\xE0 m\u1EA1n kh\xF4"
-  counterItemDescription: "Ch\xFA B\u1EA3y mang bi\u1EBFu \xF4ng n\u1ED9i, kh\xF4ng
-    ph\u1EA3i kh\xE1ch t\u1EDBi mua v\xE0ng m\xE3."
+  counterItemDescription: "G\xF3i tr\xE0 c\u1ED9t d\xE2y l\u1EA1t mang sang g\u1EEDi
+    cho \xF4ng n\u1ED9i u\u1ED1ng n\u01B0\u1EDBc."
   counterItemSprite: {fileID: 21300000, guid: df8f11ed9c9f9f645bc40eb93caeb082, type: 3}
   revealedCounterItemSprite: {fileID: 0}
   hiddenClues:
   - clueId: n1_03_clue
-    clueTitle: "Th\u01B0 tay c\u0169 trong t\xFAi \xE1o"
-    clueDescription: "Ch\xFA th\u1EF1c s\u1EF1 lo \xF4ng n\u1ED9i An x\u1EA3y ra
-      chuy\u1EC7n tr\u01B0\u1EDBc ng\xE0y gi\u1ED7 B\u1EBFn C\u0169."
+    clueTitle: "T\u1EDD l\u1ECBch c\u0169 khoanh ng\xE0y R\u1EB1m"
+    clueDescription: "T\u1EDD l\u1ECBch x\xE9 c\u0169 khoanh tr\xF2n ng\xE0y R\u1EB1m
+      th\xE1ng B\u1EA3y \u2014 ch\xFA v\u1EABn nh\u1EDB ng\xE0y gi\u1ED7 v\u1EE5
+      ch\xECm \u0111\xF2 n\u0103m x\u01B0a v\xE0 lo cho \xF4ng n\u1ED9i."
     isOnCounterItem: 0
     normalizedPosition: {x: 0.5, y: 0.5}
     normalizedRadius: 0.16
   introDialogues:
   - dialogueId: n1_c3_01
     speakerName: "Ch\xFA B\u1EA3y"
-    text: "An \u01A1i, ch\xFA gh\xE9 g\u1EEDi g\xF3i tr\xE0 cho \xF4ng m\xE0y. M\u1EA5y
-      h\xF4m nay kh\xF4ng th\u1EA5y \xF4ng ra \u0111\u1EA7u ng\xF5 u\u1ED1ng n\u01B0\u1EDBc,
-      l\xF2ng ch\xFA c\u1EE9 b\u1EA5t an."
+    text: "An \u01A1i, ch\xFA mang g\xF3i tr\xE0 m\u1EA1n sang g\u1EEDi cho \xF4ng
+      m\xE0y. M\u1EA5y h\xF4m nay kh\xF4ng th\u1EA5y \xF4ng ra \u0111\u1EA7u ng\xF5
+      ng\u1ED3i ch\xE8 ch\xE9n, ch\u1EB3ng bi\u1EBFt \u0111i \u0111\xE2u m\xE0 kh\xF4ng
+      d\u1EB7n c\xE2u n\xE0o."
     useRevealedPortrait: 0
     sfxCueName: 
   - dialogueId: n1_c3_02
     speakerName: "Ch\xFA B\u1EA3y"
-    text: "S\u1EAFp t\u1EDBi <color=#E8C56E>R\u1EB1m th\xE1ng B\u1EA3y</color> r\u1ED3i,
-      c\u0169ng \u0111\xFAng tr\xF2n <color=#B83227>15 n\u0103m v\u1EE5 ch\xECm \u0111\xF2
-      \u1EDF B\u1EBFn C\u0169</color> sau ti\u1EC7m m\xECnh \u0111\u1EA5y. Ch\xFA
-      kh\xF4ng mua g\xEC \u0111\xE2u, ch\xE1u ti\u1EC5n ch\xFA v\u1EC1 k\u1EBBo mu\u1ED9n
-      nh\xE9."
+    text: "M\u1EA5y h\xF4m n\u1EEFa l\xE0 R\u1EB1m th\xE1ng B\u1EA3y, c\u0169ng v\u1EEBa
+      tr\xF2n m\u01B0\u1EDDi l\u0103m n\u0103m v\u1EE5 ch\xECm \u0111\xF2 ngo\xE0i
+      B\u1EBFn C\u0169 sau l\u01B0ng ti\u1EC7m m\xECnh. Th\xF4i khuya r\u1ED3i, ch\xFA
+      gh\xE9 ng\xF3 xem ch\xE1u xoay x\u1EDF th\u1EBF n\xE0o th\xF4i."
     useRevealedPortrait: 0
     sfxCueName: 
   epKhaiDialogues:
-  - dialogueId: n1_03_ep
+  - dialogueId: n1_c3_ep
     speakerName: "Ch\xFA B\u1EA3y"
-    text: "Kh\xF3i h\u01B0\u01A1ng g\xEC kh\xE9t th\u1EBF ch\xE1u? Ch\xFA ch\u1EC9
-      nh\u1EDB h\u1ED3i 15 n\u0103m tr\u01B0\u1EDBc \xF4ng m\xE0y \u1ED1m li\u1EC7t
-      gi\u01B0\u1EDDng c\u1EA3 th\xE1ng ngay sau \u0111\xEAm l\u1EADt \u0111\xF2
-      \u1EA5y th\xF4i."
+    text: "Kh\u1EE5... kh\xF3i h\u01B0\u01A1ng g\xEC kh\xE9t th\u1EBF ch\xE1u? Nh\u1EAFc
+      v\u1EE5 B\u1EBFn C\u0169 ch\xFA m\u1EDBi s\u1EF1c nh\u1EDB, h\u1ED3i m\u01B0\u1EDDi
+      l\u0103m n\u0103m tr\u01B0\u1EDBc ngay sau \u0111\xEAm l\u1EADt \u0111\xF2
+      \u1EA5y, \xF4ng m\xE0y t\u1EF1 d\u01B0ng \u1ED1m li\u1EC7t gi\u01B0\u1EDDng
+      c\u1EA3 th\xE1ng tr\u1EDDi, ch\u1EB3ng ch\u1ECBu g\u1EB7p ai."
     useRevealedPortrait: 0
     sfxCueName: 
   troGaoReactionDialogues:
-  - dialogueId: n1_03_tg
+  - dialogueId: n1_c3_tg
     speakerName: "Ch\xFA B\u1EA3y"
-    text: "\xDAi gi\u1EDDi, ch\xE1u \u0111\u1ECBnh \u0111u\u1ED5i c\u1EA3 ch\xFA
-      B\u1EA3y \xE0? L\xE0m ch\xFA gi\u1EADt h\u1EBFt c\u1EA3 m\xECnh!"
+    text: "\xDAi gi\u1EDDi, th\u1EB1ng An! Ch\xFA B\u1EA3y \u0111\u1EA7u ng\xF5 \u0111\xE2y
+      m\xE0 m\xE0y c\u0169ng r\u1EAFc tro g\u1EA1o \u0111u\u1ED5i v\xEDa \xE0?!"
     useRevealedPortrait: 0
     sfxCueName: 
   correctActions: 02000000
@@ -77,39 +81,40 @@ MonoBehaviour:
   huongHoaReward: 15
   noTalismanBonus: 5
   wrongDecisionDuongKhiPenalty: 1
-  troGaoPenaltyHuongHoa: 10
-  outcomeCorrectDialogues:
-  - dialogueId: n1_03_ok
-    speakerName: "Ch\xFA B\u1EA3y"
-    text: "\u1EEA, ch\xE1u tr\xF4ng ti\u1EC7m c\u1EA9n th\u1EADn. C\xF3 chuy\u1EC7n
-      g\xEC l\u1EA1 th\xEC ch\u1EA1y l\xEAn \u0111\u1EA7u ng\xF5 g\u1ECDi ch\xFA
-      nh\xE9."
-    useRevealedPortrait: 0
-    sfxCueName: 
+  troGaoPenaltyHuongHoa: 15
+  outcomeCorrectDialogues: []
   outcomeWrongDialogues:
-  - dialogueId: n1_03_fail
+  - dialogueId: n1_c3_fail
     speakerName: "Ch\xFA B\u1EA3y"
-    text: "\u01A0 ch\xFA c\xF3 mua \u0111\u1ED3 hay l\xE0m ma \u0111\xE2u m\xE0 ch\xE1u
-      \u0111\u1ED1i x\u1EED l\u1EA1 th\u1EBF? Th\xF4i ch\xFA v\u1EC1 \u0111\xE2y..."
+    text: "\u01A0 ch\xFA mang tr\xE0 sang g\u1EEDi \xF4ng m\xE0y ch\u1EE9 c\xF3 mua
+      v\xE0ng m\xE3 \u0111\xE2u? Ch\xE1u c\u1EA5t \u0111i, \u0111\u1EA7u \xF3c c\u1EE9
+      th\u1EABn th\u1EDD th\u1EBF n\xE0y ch\xFA c\xE0ng lo..."
     useRevealedPortrait: 0
     sfxCueName: 
   outcomeRefuseDialogues:
-  - dialogueId: n1_03_ref
+  - dialogueId: n1_c3_ref
     speakerName: "Ch\xFA B\u1EA3y"
-    text: "\u1EEA, ch\xE1u tr\xF4ng ti\u1EC7m c\u1EA9n th\u1EADn. C\xF3 chuy\u1EC7n
-      g\xEC l\u1EA1 th\xEC ch\u1EA1y l\xEAn \u0111\u1EA7u ng\xF5 g\u1ECDi ch\xFA
-      nh\xE9."
+    text: "\u1EEA, ch\xFA v\u1EC1 \u0111\xE2y k\u1EBBo m\u01B0a l\u1EDBn. Ch\xE1u
+      \u1EDF l\u1EA1i tr\xF4ng ti\u1EC7m c\u1EA9n th\u1EADn nh\xE9."
     useRevealedPortrait: 0
     sfxCueName: 
   outcomeExorciseDialogues:
-  - dialogueId: n1_03_fail
+  - dialogueId: n1_c3_exo_01
     speakerName: "Ch\xFA B\u1EA3y"
-    text: "\u01A0 ch\xFA c\xF3 mua \u0111\u1ED3 hay l\xE0m ma \u0111\xE2u m\xE0 ch\xE1u
-      \u0111\u1ED1i x\u1EED l\u1EA1 th\u1EBF? Th\xF4i ch\xFA v\u1EC1 \u0111\xE2y..."
+    text: "Tr\u1EDDi \u0111\u1EA5t \u01A1i An! Ch\xE1u \u0111\u1ED1t b\xF9a tr\u1EA5n
+      c\u1EA3 ch\xFA B\u1EA3y \xE0?! M\xE0y l\xE0m ch\xFA h\u1EBFt c\u1EA3 h\u1ED3n!"
+    useRevealedPortrait: 0
+    sfxCueName: 
+  - dialogueId: n1_c3_exo_02
+    speakerName: 
+    text: "<i>Ch\xFA B\u1EA3y v\u1ED9i l\xF9i ra b\u1EADc c\u1EEDa, c\xF2n l\xE1
+      b\xF9a ph\u1EA1m lu\u1EADt b\xF9ng ng\u01B0\u1EE3c m\u1ED9t lu\u1ED3ng gi\xF3
+      l\u1EA1nh l\xE0m t\xF4i cho\xE1ng v\xE1ng.</i>"
     useRevealedPortrait: 0
     sfxCueName: 
   outcomeLiberateDialogues: []
   outcomeScapegoatAcceptDialogues: []
+  outcomeUnexposedSpecialDialogues: []
   isNight3SpecialGuest: 0
   isNight4Culprit: 0
   isNight5FerrySpirit: 0

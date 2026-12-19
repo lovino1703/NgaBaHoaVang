@@ -21,7 +21,7 @@ MonoBehaviour:
     thi\u1EC7n s\u1EBD khi\u1EBFn h\u1ECD ho\u1EA3ng s\u1EE3 (gi\u1EA3m H\u01B0\u01A1ng
     h\u1ECFa)."
   unlockNight: 2
-  huongHoaCost: 20
+  huongHoaCost: 40
   maxStockPerNight: 2
   isInterNightOnly: 0
   icon: {fileID: 0}

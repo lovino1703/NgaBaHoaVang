@@ -14,6 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nights:
   - {fileID: 11400000, guid: 7fd9d80b09f532b41aecd62089ce454b, type: 2}
+  - {fileID: 11400000, guid: 45fdfbc278a9e824c8206059ddbf762a, type: 2}
+  - {fileID: 11400000, guid: d7b2665d3be0ecf4db5268fed9de1ef0, type: 2}
+  - {fileID: 11400000, guid: a23ca8ca92a6379469de3e8a4a722568, type: 2}
+  - {fileID: 11400000, guid: 0069e93beaa6c6146b45179153521611, type: 2}
   talismans:
   - {fileID: 11400000, guid: ebf3ba53e3b50e34498dd9ff50112969, type: 2}
   - {fileID: 11400000, guid: 025de6fd615f13841afa71b836c13267, type: 2}
@@ -33,6 +37,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7a9d2b49dc8913f48a107196b1763d25, type: 2}
   - {fileID: 11400000, guid: cae5d4c20ae5fbc4bb60175e55fb5809, type: 2}
   - {fileID: 11400000, guid: 7b80cf963053ff8478f8e7cef686b0d8, type: 2}
+  - {fileID: 11400000, guid: a1700774e7c143647b898898e052cfd5, type: 2}
+  - {fileID: 11400000, guid: 5307e25b4746441408f860087eb13c3c, type: 2}
+  - {fileID: 11400000, guid: 7895a4e612ad9c04cb9c2c39453db13a, type: 2}
+  - {fileID: 11400000, guid: 7b01bc31709f3ce4f88b47a02d886265, type: 2}
+  - {fileID: 11400000, guid: f4a16a6c757017c4586f781d9684110f, type: 2}
+  - {fileID: 11400000, guid: 398ba7cf35c9d3d48b958aae82a22814, type: 2}
+  - {fileID: 11400000, guid: 998f6206a2ffc2649bedb31c052aff31, type: 2}
+  - {fileID: 11400000, guid: 32dd0f1d50e81b7409e3a75ed6ac88f8, type: 2}
+  - {fileID: 11400000, guid: 75fde8a5d20a9c1439d12d49be39ff83, type: 2}
   endings:
   - {fileID: 11400000, guid: 5c93bc51eec0ca745a67a0c9a1d62d66, type: 2}
   - {fileID: 11400000, guid: 8156b49f33c58824384c2a925002596c, type: 2}

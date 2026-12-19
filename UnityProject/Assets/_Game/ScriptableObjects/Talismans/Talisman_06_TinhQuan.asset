@@ -20,7 +20,7 @@ MonoBehaviour:
   tacticalNote: "Ch\u1EC9 ch\u1EBF t\u1EA1o v\xE0 s\u1EED d\u1EE5ng gi\u1EEFa hai
     \u0111\xEAm."
   unlockNight: 2
-  huongHoaCost: 35
+  huongHoaCost: 65
   maxStockPerNight: 1
   isInterNightOnly: 1
   icon: {fileID: 0}

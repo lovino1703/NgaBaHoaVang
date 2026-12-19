@@ -19,7 +19,8 @@ MonoBehaviour:
     \u0111\xF2 \u0111\xEAm b\xE3o 15 n\u0103m tr\u01B0\u1EDBc ngay sau l\u01B0ng
     ti\u1EC7m.\n\nD\xE2n l\xE0ng ai c\u0169ng ngh\u0129 l\xE0 tai n\u1EA1n, nh\u01B0ng
     t\u1EEB d\u1EA1o \u1EA5y \xF4ng n\u1ED9i \u0111\u1ED9t ng\u1ED9t \u0111\xF3ng
-    c\u1EEDa b\u1EBFn v\xE0 \xEDt khi cho An l\u1EA1i g\u1EA7n b\u1EDD s\xF4ng."
+    c\u1EEDa b\u1EBFn v\xE0 \xEDt khi cho t\xF4i l\u1EA1i g\u1EA7n b\u1EDD s\xF4ng."
+  epKhaiBonusContent: 
   unlockNight: 1
   unlockedByDefault: 0
   illustration: {fileID: 0}

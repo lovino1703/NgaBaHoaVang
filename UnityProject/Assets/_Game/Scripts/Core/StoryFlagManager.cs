@@ -17,7 +17,7 @@ namespace NgaBaHoaVang.Core
         [SerializeField] private bool hasEvidence;
         [SerializeField] private bool hasCraftedOffering;
         [SerializeField] private int liberatedFerrySpiritsCount;
-        [SerializeField] private int totalFerrySpirits = 3;
+        [SerializeField] private int totalFerrySpirits = 4;
 
         private readonly HashSet<string> _unlockedLedgerIds = new HashSet<string>();
 
@@ -41,7 +41,7 @@ namespace NgaBaHoaVang.Core
         /// <summary>
         /// Đặt lại toàn bộ cờ khi bắt đầu lượt chơi mới (New Game).
         /// </summary>
-        public void ResetAllFlags(int totalNight5FerrySpirits = 3)
+        public void ResetAllFlags(int totalNight5FerrySpirits = 4)
         {
             hasDiaryPage = false;
             didScapegoatRitual = false;

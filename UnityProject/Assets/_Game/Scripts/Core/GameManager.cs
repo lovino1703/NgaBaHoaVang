@@ -53,6 +53,12 @@ namespace NgaBaHoaVang.Core
             DontDestroyOnLoad(gameObject);
             InitializeEmptyInventory();
             _activeRunData = SaveSystem.LoadRun();
+
+            // Áp dụng cấu hình toàn màn hình từ MetaSave trên bản Build
+            if (!Application.isEditor)
+            {
+                Screen.fullScreen = SaveSystem.LoadMeta().isFullscreen;
+            }
         }
 
         private void InitializeEmptyInventory()
@@ -166,6 +172,13 @@ namespace NgaBaHoaVang.Core
             _activeRunData = BuildCurrentRunSaveData(existingRun?.nightCheckpoints);
             _activeRunData.hasActiveRun = true;
 
+            // Giữ lại kết quả roll Shop của chính đêm này nếu người chơi thoát ra rồi Tiếp Tục lại cùng đêm (chống save-scum Shop)
+            if (existingRun != null && existingRun.shopRollNight == currentNight && existingRun.rolledInterNightStock != null)
+            {
+                _activeRunData.shopRollNight = existingRun.shopRollNight;
+                _activeRunData.rolledInterNightStock = new List<RunSaveData.TalismanCountEntry>(existingRun.rolledInterNightStock);
+            }
+
             var checkpoint = new RunSaveData.NightCheckpointSnapshot
             {
                 nightNumber = currentNight,
@@ -269,6 +282,8 @@ namespace NgaBaHoaVang.Core
         /// </summary>
         public void AdvanceToNextNight()
         {
+            SaveSystem.FlushMetaIfDirty();
+
             if (currentNight >= 5)
             {
                 EndingType ending = StoryFlagManager.Instance.EvaluateEnding(duongKhi, true);
@@ -277,7 +292,6 @@ namespace NgaBaHoaVang.Core
             }
 
             currentNight++;
-            SaveCurrentNightCheckpoint();
         }
 
         /// <summary>
@@ -290,6 +304,7 @@ namespace NgaBaHoaVang.Core
 
             // Lưu mở khóa kết thúc & mở Chọn Đêm
             SaveSystem.UnlockEnding(endingType);
+            SaveSystem.FlushMetaIfDirty();
 
             // Kết thúc lượt chơi hiện tại (vẫn giữ lại Night Checkpoints trong RunSave.json)
             RunSaveData run = SaveSystem.LoadRun();
@@ -314,6 +329,7 @@ namespace NgaBaHoaVang.Core
 
         public void ReturnToMainMenu()
         {
+            SaveSystem.FlushMetaIfDirty();
             currentState = GameState.MainMenu;
             LoadSceneSafely(MainMenuSceneName, "MainMenuScene sẽ được dựng ở Bước 5.");
         }
@@ -349,16 +365,16 @@ namespace NgaBaHoaVang.Core
 
         private int CountNight5FerrySpirits()
         {
-            if (database == null) return 3;
+            if (database == null) return 4;
             NightConfigSO night5 = database.GetNightConfig(5);
-            if (night5 == null) return 3;
+            if (night5 == null) return 4;
 
             int count = 0;
             foreach (var c in night5.customers)
             {
                 if (c != null && c.isNight5FerrySpirit) count++;
             }
-            return count > 0 ? count : 3;
+            return count > 0 ? count : 4;
         }
 
         private void ApplyRunSaveData(RunSaveData data)

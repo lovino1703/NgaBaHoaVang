@@ -33,6 +33,7 @@ namespace NgaBaHoaVang.Gameplay
 
             GameEvents.OnTalismanCountChanged += HandleTalismanCountChanged;
             GameEvents.OnHoThanArmedChanged += HandleHoThanArmedChanged;
+            GameEvents.OnStoryFlagsChanged += HandleStoryFlagsChanged;
             GameEvents.OnNightStarted += HandleNightStarted;
         }
 
@@ -45,15 +46,24 @@ namespace NgaBaHoaVang.Gameplay
 
             GameEvents.OnTalismanCountChanged -= HandleTalismanCountChanged;
             GameEvents.OnHoThanArmedChanged -= HandleHoThanArmedChanged;
+            GameEvents.OnStoryFlagsChanged -= HandleStoryFlagsChanged;
             GameEvents.OnNightStarted -= HandleNightStarted;
         }
 
         /// <summary>
-        /// Kiểm tra một lá bùa đã mở khóa ở đêm hiện tại (hoặc người chơi đã sở hữu sẵn) hay chưa.
+        /// Kiểm tra một lá bùa đã mở khóa hay chưa.
+        /// Riêng Bùa Hộ Thân CHỈ mở khóa sau khi vạch trần & xử lý đúng Khách Đặc Biệt Đêm 3 (HasDiaryPage == true).
         /// </summary>
         public bool IsTalismanUnlocked(TalismanDataSO data)
         {
             if (data == null || GameManager.Instance == null) return false;
+
+            if (data.talismanType == TalismanType.HoThan)
+            {
+                bool unlockedByNight3Special = StoryFlagManager.Instance != null && StoryFlagManager.Instance.HasDiaryPage;
+                return unlockedByNight3Special || GameManager.Instance.GetTalismanCount(TalismanType.HoThan) > 0;
+            }
+
             return GameManager.Instance.CurrentNight >= data.unlockNight ||
                    GameManager.Instance.GetTalismanCount(data.talismanType) > 0;
         }
@@ -115,7 +125,9 @@ namespace NgaBaHoaVang.Gameplay
 
             if (!IsTalismanUnlocked(data))
             {
-                blockReason = $"{data.displayName} sẽ mở khóa từ Đêm {data.unlockNight}.";
+                blockReason = type == TalismanType.HoThan
+                    ? $"{data.displayName} chưa được mở khóa."
+                    : $"{data.displayName} sẽ mở khóa từ Đêm {data.unlockNight}.";
                 return false;
             }
 
@@ -312,6 +324,11 @@ namespace NgaBaHoaVang.Gameplay
         }
 
         private void HandleHoThanArmedChanged(bool isArmed)
+        {
+            OnTalismanStateChanged?.Invoke();
+        }
+
+        private void HandleStoryFlagsChanged()
         {
             OnTalismanStateChanged?.Invoke();
         }

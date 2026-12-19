@@ -19,6 +19,7 @@ namespace NgaBaHoaVang.UI
         [SerializeField] private GameObject nightRowTemplate;
         [SerializeField] private TMP_Text hintText;
         [SerializeField] private Button closeButton;
+        [SerializeField] private ConfirmDialogUI confirmDialogUI;
 
         private readonly List<GameObject> _spawnedRows = new List<GameObject>();
         private bool _isShowing;
@@ -121,7 +122,7 @@ namespace NgaBaHoaVang.UI
                     }
                     else
                     {
-                        playLabel.text = "Chơi Đêm Này";
+                        playLabel.text = "Chơi";
                     }
                 }
             }
@@ -135,6 +136,23 @@ namespace NgaBaHoaVang.UI
         private void OnSelectNightClicked(int nightNumber)
         {
             AudioManager.Instance?.PlaySfx("ui_click");
+            if (SaveSystem.HasActiveRun() && confirmDialogUI != null)
+            {
+                confirmDialogUI.Show(
+                    $"Chơi Lại Từ Đêm {nightNumber}?",
+                    $"Bạn đang có một lượt chơi dang dở. Nạp Checkpoint đầu Đêm {nightNumber} sẽ thay thế lượt Tiếp Tục hiện tại. Bạn muốn tiếp tục?",
+                    () =>
+                    {
+                        if (GameManager.Instance != null && GameManager.Instance.StartFromNightCheckpoint(nightNumber))
+                        {
+                            Hide();
+                        }
+                    },
+                    "Bắt Đầu",
+                    "Hủy");
+                return;
+            }
+
             if (GameManager.Instance != null && GameManager.Instance.StartFromNightCheckpoint(nightNumber))
             {
                 Hide();

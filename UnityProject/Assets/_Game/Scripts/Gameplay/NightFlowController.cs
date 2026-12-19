@@ -70,7 +70,7 @@ namespace NgaBaHoaVang.Gameplay
 
         private void InitializeDirectNight1State(GameManager gm)
         {
-            StoryFlagManager.Instance.ResetAllFlags(3);
+            StoryFlagManager.Instance.ResetAllFlags(4);
             if (gm.Database != null)
             {
                 foreach (var entry in gm.Database.ledgerEntries)
@@ -117,10 +117,9 @@ namespace NgaBaHoaVang.Gameplay
             _huongHoaEarnedThisNight = 0;
 
             GameManager.Instance.SetGameState(GameState.NightIntro);
-            GameManager.Instance.SaveCurrentNightCheckpoint();
             GameEvents.RaiseNightStarted(_currentNightConfig.nightNumber);
 
-            // Mở khóa các ghi chép Sổ Hóa Vàng mặc định của đêm này
+            // Mở khóa các ghi chép Sổ Hóa Vàng mặc định của đêm này trước khi lưu Checkpoint
             if (StoryFlagManager.Instance != null && _currentNightConfig.autoUnlockLedgerEntries != null)
             {
                 foreach (var entry in _currentNightConfig.autoUnlockLedgerEntries)
@@ -132,14 +131,33 @@ namespace NgaBaHoaVang.Gameplay
                 }
             }
 
-            // Chuẩn bị đầu Đêm 5: Chế tạo Chiếc Đò Siêu Thoát nếu đủ manh mối & công thức Đêm 4
+            // Đồng bộ tổng số Oán linh Bến Cũ ở Đêm 5 (chưa bật HasCraftedOffering cho tới khi chạy xong thoại đầu đêm)
+            bool shouldCraftBoatAfterIntro = false;
             if (_currentNightConfig.nightNumber == 5 && StoryFlagManager.Instance != null)
             {
-                if (StoryFlagManager.Instance.CanCraftLiberationBoat())
+                int ferrySpiritCount = 0;
+                if (_currentNightConfig.customers != null)
                 {
-                    StoryFlagManager.Instance.SetHasCraftedOffering(true);
-                    GameEvents.RaiseNotificationToast("An đã hoàn thành Chiếc Đò Siêu Thoát đặt trang trọng trên góc bàn!");
+                    foreach (var c in _currentNightConfig.customers)
+                    {
+                        if (c != null && c.isNight5FerrySpirit) ferrySpiritCount++;
+                    }
                 }
+
+                if (ferrySpiritCount > 0)
+                {
+                    StoryFlagManager.Instance.SetTotalFerrySpirits(ferrySpiritCount);
+                }
+
+                shouldCraftBoatAfterIntro =
+                    StoryFlagManager.Instance.CanCraftLiberationBoat() &&
+                    !StoryFlagManager.Instance.HasCraftedOffering;
+            }
+
+            // Lưu Checkpoint đầu đêm sau khi đã mở Sổ tự động (nếu Đêm 5 chờ chế tạo Đò thì sẽ lưu ngay khi chế tạo xong)
+            if (!shouldCraftBoatAfterIntro)
+            {
+                GameManager.Instance.SaveCurrentNightCheckpoint();
             }
 
             // Cập nhật âm thanh, HUD và hình ảnh Chiếc Đò Giấy trên bàn
@@ -151,14 +169,94 @@ namespace NgaBaHoaVang.Gameplay
 
             if (StoryFlagManager.Instance != null)
             {
+                customerStageUI?.SetDelayHideBoatForScapegoat(false);
                 customerStageUI?.UpdateFerryBoatDisplay(
                     StoryFlagManager.Instance.HasCraftedOffering,
                     StoryFlagManager.Instance.LiberatedFerrySpiritsCount,
-                    StoryFlagManager.Instance.TotalFerrySpirits);
+                    StoryFlagManager.Instance.TotalFerrySpirits,
+                    StoryFlagManager.Instance.DidScapegoatRitual);
             }
 
-            // Chạy đoạn thoại mở đầu đêm rồi gọi vị khách đầu tiên
-            dialogueUI.ShowDialogues(_currentNightConfig.nightIntroDialogues, StartNextCustomer);
+            // Chạy đoạn thoại mở đầu đêm (kèm biến thể dẫn chuyện theo cờ nếu có) rồi chuyển sang chế tạo Đò (Đêm 5) hoặc gọi Khách #1
+            List<DialogueLineData> introLines = BuildNightIntroDialogues(_currentNightConfig);
+            dialogueUI.ShowDialogues(introLines, () => OnNightIntroFinished(shouldCraftBoatAfterIntro));
+        }
+
+        private void OnNightIntroFinished(bool shouldCraftBoatAfterIntro)
+        {
+            if (shouldCraftBoatAfterIntro &&
+                StoryFlagManager.Instance != null &&
+                StoryFlagManager.Instance.CanCraftLiberationBoat() &&
+                !StoryFlagManager.Instance.HasCraftedOffering)
+            {
+                StoryFlagManager.Instance.SetHasCraftedOffering(true);
+                AudioManager.Instance?.PlaySfx("liberate_chime");
+                GameManager.Instance?.SaveCurrentNightCheckpoint();
+
+                if (customerStageUI != null)
+                {
+                    customerStageUI.ShowInspectPopup(
+                        "CHẾ TẠO THÀNH CÔNG: CHIẾC ĐÒ SIÊU THOÁT",
+                        "Tôi đã gắn thêm Đèn Hoa Đăng, Thẻ Đò và điểm nét mực son lên mạn Chiếc Đò Giấy Không Người để hoàn thành Chiếc Đò Siêu Thoát đặt trang trọng trên góc bàn.\n\n" +
+                        "<b>Lưu ý Đêm Rằm:</b> Hãy dùng <b>Bùa Kính Chiếu</b>, <b>Bùa Ép Khai</b> hoặc <b>Bùa Tro Gạo</b> để vạch trần các Oán linh Bến Cũ, sau đó chọn <b>Mời Lên Đò Siêu Thoát</b> đưa họ qua sông.",
+                        StartNextCustomer);
+                    return;
+                }
+            }
+
+            StartNextCustomer();
+        }
+
+        /// <summary>
+        /// Ghép hội thoại mở đầu đêm với các đoạn dẫn chuyện điều kiện theo cờ cốt truyện (vd: Đêm 5).
+        /// </summary>
+        private static List<DialogueLineData> BuildNightIntroDialogues(NightConfigSO config)
+        {
+            var lines = new List<DialogueLineData>();
+            if (config == null) return lines;
+
+            if (config.nightIntroDialogues != null)
+            {
+                lines.AddRange(config.nightIntroDialogues);
+            }
+
+            if (StoryFlagManager.Instance != null)
+            {
+                if (StoryFlagManager.Instance.CanCraftLiberationBoat() &&
+                    config.craftedBoatIntroDialogues != null &&
+                    config.craftedBoatIntroDialogues.Count > 0)
+                {
+                    bool hasDiary = StoryFlagManager.Instance.HasDiaryPage;
+                    foreach (DialogueLineData line in config.craftedBoatIntroDialogues)
+                    {
+                        if (line == null) continue;
+                        if (!hasDiary && !string.IsNullOrEmpty(line.text))
+                        {
+                            // Chốt 1A: Nếu bỏ lỡ Trang Nhật Ký ở Đêm 3, lược bỏ cụm nhắc trang nhật ký để không mâu thuẫn lời kể
+                            string adjustedText = line.text.Replace("trang nhật ký ông nội, ", string.Empty);
+                            lines.Add(new DialogueLineData
+                            {
+                                dialogueId = line.dialogueId,
+                                speakerName = line.speakerName,
+                                text = adjustedText,
+                                useRevealedPortrait = line.useRevealedPortrait
+                            });
+                        }
+                        else
+                        {
+                            lines.Add(line);
+                        }
+                    }
+                }
+                else if (StoryFlagManager.Instance.DidScapegoatRitual &&
+                         config.scapegoatRitualIntroDialogues != null &&
+                         config.scapegoatRitualIntroDialogues.Count > 0)
+                {
+                    lines.AddRange(config.scapegoatRitualIntroDialogues);
+                }
+            }
+
+            return lines;
         }
 
         private void StartNextCustomer()

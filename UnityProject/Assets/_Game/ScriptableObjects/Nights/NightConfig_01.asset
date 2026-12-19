@@ -15,27 +15,29 @@ MonoBehaviour:
   nightNumber: 1
   lunarDateLabel: "11/7 \xC2m l\u1ECBch"
   nightTitle: "M\u1EDF C\u1EEDa Ti\u1EC7m"
-  nightObjectiveHint: "L\xE0m quen qu\u1EA7y h\xE0ng, S\u1ED5 H\xF3a V\xE0ng v\xE0
-    ti\u1EBFp \u0111\xF3n nh\u1EEFng v\u1ECB kh\xE1ch \u0111\xEAm \u0111\u1EA7u th\xE1ng
-    B\u1EA3y."
+  nightObjectiveHint: "L\xE0m quen qu\u1EA7y h\xE0ng, S\u1ED5 H\xF3a V\xE0ng, 4 m\xF3n
+    l\u1EC5 c\u01A1 b\u1EA3n v\xE0 3 l\xE1 b\xF9a kh\u1EDFi \u0111\u1EA7u (K\xEDnh
+    Chi\u1EBFu, Soi B\xF3ng, \xC9p Khai)."
   nightIntroDialogues:
   - dialogueId: n1_intro_01
     speakerName: An
-    text: "\u0110\xEAm 11 th\xE1ng B\u1EA3y \xE2m l\u1ECBch. \xD4ng n\u1ED9i bi\u1EC7t
-      t\u0103m \u0111\xE3 ba h\xF4m, ch\u1EC9 \u0111\u1EC3 l\u1EA1i cu\u1ED1n <color=#E8C56E>S\u1ED5
-      H\xF3a V\xE0ng</color> v\xE0 h\u1ED9p b\xF9a c\u0169 tr\xEAn qu\u1EA7y."
+    text: "\u0110\xEAm 11 th\xE1ng B\u1EA3y. \xD4ng n\u1ED9i bi\u1EC7t t\u0103m \u0111\xE3
+      ba h\xF4m, tr\xEAn qu\u1EA7y ch\u1EC9 c\xF2n cu\u1ED1n S\u1ED5 H\xF3a V\xE0ng
+      s\u1EDDn g\xE1y v\u1EDBi h\u1ED9p b\xF9a gi\u1EA5y c\u0169."
     useRevealedPortrait: 0
     sfxCueName: 
   - dialogueId: n1_intro_02
     speakerName: "L\u1EDDi d\u1EB7n m\u1EF1c \u0111\u1ECF c\u1EE7a \xF4ng n\u1ED9i"
-    text: "<i>\"C\xF2n 5 \u0111\xEAm n\u1EEFa \u0111\u1EBFn R\u1EB1m th\xE1ng B\u1EA3y.
+    text: "<i>C\xF2n 5 \u0111\xEAm n\u1EEFa \u0111\u1EBFn R\u1EB1m th\xE1ng B\u1EA3y.
       Ti\u1EC7m tuy\u1EC7t \u0111\u1ED1i kh\xF4ng \u0111\u01B0\u1EE3c \u0111\xF3ng
       c\u1EEDa. H\xF3a \u0111\xFAng l\u1EC5 cho ng\u01B0\u1EDDi c\u1EA7n, \u0111u\u1ED5i
       k\u1EBB gi\u1EA3 d\u1EA1ng, v\xE0 s\u1ED1ng ch\u1EBFt kh\xF4ng \u0111\u01B0\u1EE3c
-      giao <color=#B83227>Chi\u1EBFc \u0110\xF2 Gi\u1EA5y Kh\xF4ng Ng\u01B0\u1EDDi</color>
-      cho b\u1EA5t k\u1EF3 ai g\xF5 c\u1EEDa sau n\u1EEDa \u0111\xEAm.\"</i>"
+      giao Chi\u1EBFc \u0110\xF2 Gi\u1EA5y Kh\xF4ng Ng\u01B0\u1EDDi cho b\u1EA5t
+      k\u1EF3 ai g\xF5 c\u1EEDa sau n\u1EEDa \u0111\xEAm.</i>"
     useRevealedPortrait: 0
     sfxCueName: 
+  craftedBoatIntroDialogues: []
+  scapegoatRitualIntroDialogues: []
   customers:
   - {fileID: 11400000, guid: 8abe90201ea9e8c4997dbb4061863799, type: 2}
   - {fileID: 11400000, guid: d9c0d8e05c1c1244d9c4880bb55a42b9, type: 2}

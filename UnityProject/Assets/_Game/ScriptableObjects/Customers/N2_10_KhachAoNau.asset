@@ -1,0 +1,143 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf8dc032d32f381428ef0e6ad17aac47, type: 3}
+  m_Name: N2_10_KhachAoNau
+  m_EditorClassIdentifier: 
+  customerId: n2_10
+  displayName: "Kh\xE1ch \xC1o V\u1EA3i N\xE2u"
+  customerType: 4
+  appearanceNote: "D\xE1ng v\u1EBB \u0111i\u1EC1m \u0111\u1EA1m l\u1ECBch s\u1EF1
+    nh\u01B0 m\u1ED9t \xF4ng ch\xFA trung ni\xEAn m\u1EB7c \xE1o v\u1EA3i n\xE2u
+    c\xE0i c\xFAc k\xEDn c\u1ED5, \u0111\u1EE9ng khoanh tay ngay ng\u1EAFn ngo\xE0i
+    b\u1EADc c\u1EEDa, m\u1EC9m c\u01B0\u1EDDi nh\u1EB9 nh\u01B0ng \xE1nh m\u1EAFt
+    r\u1EA5t \xEDt ch\u1EDBp."
+  baseSprite: {fileID: 21300000, guid: 8efbfcc4572a6334a8231ae203079b8e, type: 3}
+  revealedSprite: {fileID: 21300000, guid: d9ed980d19eea414cb4d7eb36306f6f6, type: 3}
+  shadowSprite: {fileID: 21300000, guid: f42f676be80c6eb449633c835c8fd32b, type: 3}
+  shadowType: 2
+  shadowDescription: "Tr\xEAn v\xE1ch t\u01B0\u1EDDng hi\u1EC7n ra m\u1ED9t b\xF3ng
+    ng\u01B0\u1EDDi treo ng\u01B0\u1EE3c \u0111\u1EA7u, \u0111\xF4i c\xE1nh tay \u0111en
+    k\xE9o d\xE0i v\u01B0\u01A1n th\u1EB3ng qua khung c\u1EEDa!"
+  counterItemName: "T\u1EDD ti\u1EC1n c\u0169 \u1EA9m n\u01B0\u1EDBc m\u01B0a"
+  counterItemDescription: "T\u1EDD ti\u1EC1n h\u01A1i nh\u0103n \u1EA9m \u0111\u1EB7t
+    g\u1ECDn tr\xEAn m\u1EB7t b\xE0n, nh\xECn b\u1EB1ng m\u1EAFt th\u01B0\u1EDDng
+    kh\xF3 ph\xE2n bi\u1EC7t v\u1EDBi ti\u1EC1n \u01B0\u1EDBt m\u01B0a c\u1EE7a kh\xE1ch
+    s\u1ED1ng."
+  counterItemSprite: {fileID: 21300000, guid: df8f11ed9c9f9f645bc40eb93caeb082, type: 3}
+  revealedCounterItemSprite: {fileID: 0}
+  hiddenClues:
+  - clueId: n2_10_clue
+    clueTitle: "Ti\u1EC1n gi\u1EA3 h\xF3a l\xE1 b\xE8o m\u1EE5c & rong \u0111en"
+    clueDescription: "D\u01B0\u1EDBi \xE1nh K\xEDnh Chi\u1EBFu, t\u1EDD ti\u1EC1n
+      tr\xEAn qu\u1EA7y l\u1EADp t\u1EE9c hi\u1EC7n nguy\xEAn h\xECnh l\xE0 m\u1EA9u
+      l\xE1 b\xE8o m\u1EE5c b\u1ECDc rong s\xF4ng \u0111en k\u1ECBt! D\u1ECDc c\u1ED5
+      \xE1o c\xE0i k\xEDn c\u1EE7a h\u1EAFn c\xF2n r\u1EC9 ra d\xF2ng n\u01B0\u1EDBc
+      b\xF9n \u0111en ch\u1EA3y ng\u01B0\u1EE3c l\xEAn c\u1EB1m!"
+    isOnCounterItem: 1
+    normalizedPosition: {x: 0.5, y: 0.5}
+    normalizedRadius: 0.16
+  introDialogues:
+  - dialogueId: n2_c10_01
+    speakerName: "Kh\xE1ch \xC1o V\u1EA3i N\xE2u"
+    text: "Ch\xE0o ch\xE1u An. Ch\xFA l\xE0 b\u1EA1n \u0111\xE1nh c\u1EDD c\u0169
+      c\u1EE7a \xF4ng n\u1ED9i ch\xE1u, khuya \u0111i ngang th\u1EA5y \u0111\xE8n
+      c\xF2n s\xE1ng n\xEAn t\u1EA1t v\xE0o mua b\u1ED9 <color=#E8C56E><b>Ti\u1EC1n
+      V\xE0ng & Nhang \u0110\xE8n</b></color>."
+    useRevealedPortrait: 0
+    sfxCueName: 
+  - dialogueId: n2_c10_02
+    speakerName: "Kh\xE1ch \xC1o V\u1EA3i N\xE2u"
+    text: "\xD4ng c\u1EE5 \u0111i bi\u1EC7t l\xE2u th\u1EBF ch\u1EAFc ch\xE1u tr\xF4ng
+      ti\u1EC7m m\u1ED9t m\xECnh c\u0169ng m\u1ECFi l\u1EAFm nh\u1EC9? Th\xF4i r\xE1ng
+      th\xEAm h\xF4m n\u1EEFa, m\u1EA5y h\xF4m t\u1EDBi ti\u1EC7m v\u1EAFng ng\u01B0\u1EDDi
+      ch\u1EAFc y\xEAn t\u0129nh l\u1EAFm..."
+    useRevealedPortrait: 0
+    sfxCueName: 
+  epKhaiDialogues:
+  - dialogueId: n2_c10_ep
+    speakerName: "Kh\xE1ch \xC1o V\u1EA3i N\xE2u"
+    text: "Kh\xE0... kh\xE0... kh\xF3i h\u01B0\u01A1ng l\xE0m r\xE1ch c\u1EA3 l\u1EDBp
+      m\u1EB7t n\u1EA1 c\u1EE7a ta r\u1ED3i! H\u01A1i ng\u01B0\u1EDDi gi\xE0 gi\u1EEF
+      ti\u1EC7m \u0111\xE3 c\u1EA1n... \u0110\xEAm mai s\u1EBD c\xF3 k\u1EBB mang
+      m\u1EB7t 'ng\u01B0\u1EDDi nh\xE0' t\u1EDBi g\xF5 c\u1EEDa, \u0111\u1EC3 xem
+      ng\u01B0\u01A1i c\xF2n c\u1EE9ng c\u1ED5 \u0111\u01B0\u1EE3c kh\xF4ng!"
+    useRevealedPortrait: 1
+    sfxCueName: 
+  troGaoReactionDialogues:
+  - dialogueId: n2_c10_tg
+    speakerName: "Kh\xE1ch \xC1o V\u1EA3i N\xE2u"
+    text: "G\u1EEB... \xE1aa! Tro g\u1EA1o ch\xE1y r\xE1ch c\u1EA3 m\u1EB7t ta r\u1ED3i!
+      Th\u1EB1ng nh\xF3c ranh, ng\u01B0\u01A1i nh\u1EDB l\u1EA5y \u0111\xEAm mai!"
+    useRevealedPortrait: 1
+    sfxCueName: 
+  correctActions: 0300000002000000
+  requiredOffering: {fileID: 0}
+  requiresExposeToLiberate: 0
+  troGaoExposesCustomer: 1
+  troGaoScaresCustomer: 0
+  huongHoaReward: 30
+  noTalismanBonus: 10
+  wrongDecisionDuongKhiPenalty: 1
+  troGaoPenaltyHuongHoa: 15
+  outcomeCorrectDialogues: []
+  outcomeWrongDialogues:
+  - dialogueId: n2_c10_fail_01
+    speakerName: "Kh\xE1ch \xC1o V\u1EA3i N\xE2u"
+    text: "Kh\xE0 kh\xE0... c\u1EA7m t\u1EDD l\xE1 b\xE8o c\u1EE7a ta r\u1ED3i nh\xE9!
+      Ng\u1ECDn \u0111\xE8n ti\u1EC7m n\xE0y s\u1EAFp t\u1EAFt r\u1ED3i!"
+    useRevealedPortrait: 1
+    sfxCueName: 
+  - dialogueId: n2_c10_fail_02
+    speakerName: 
+    text: "<i>B\xE0n tay nh\u1EDBt l\u1EA1nh \u0111\u1EA7y b\xF9n ch\u1EE5p th\u1EB3ng
+      qua qu\u1EA7y k\xE9o lu\u1ED3ng \xE2m kh\xED bu\u1ED1t gi\xE1 \u1EADp v\xE0o
+      ng\u01B0\u1EDDi t\xF4i.</i>"
+    useRevealedPortrait: 1
+    sfxCueName: 
+  outcomeRefuseDialogues:
+  - dialogueId: n2_c10_ref_01
+    speakerName: "Kh\xE1ch \xC1o V\u1EA3i N\xE2u"
+    text: "Kh\xE0 kh\xE0... ch\u1EB3ng th\xE8m b\xE1n l\u1EC5 cho 'b\u1EA1n \xF4ng
+      n\u1ED9i' sao? Gi\u1EEF k\u1EF9 l\u1EA5y m\xECnh cho t\u1EDBi \u0111\xEAm 13
+      nh\xE9..."
+    useRevealedPortrait: 0
+    sfxCueName: 
+  - dialogueId: n2_c10_ref_02
+    speakerName: 
+    text: "<i>N\u1EE5 c\u01B0\u1EDDi c\u1EE9ng \u0111\u1EDD ch\xECm d\u1EA7n v\xE0o
+      b\xF3ng t\u1ED1i ngo\xE0i hi\xEAn, \u0111\u1EC3 l\u1EA1i m\xF9i b\xF9n s\xF4ng
+      tanh n\u1ED3ng v\u01B0\u01A1ng m\xE3i trong gian ti\u1EC7m.</i>"
+    useRevealedPortrait: 0
+    sfxCueName: 
+  outcomeExorciseDialogues:
+  - dialogueId: n2_c10_exo_01
+    speakerName: "Kh\xE1ch \xC1o V\u1EA3i N\xE2u"
+    text: "\xC1aa!! L\u1EEDa b\xF9a thi\xEAu s\u1EA1ch l\u1EDBp \xE1o gi\u1EA3 c\u1EE7a
+      ta r\u1ED3i! Nh\u01B0ng \u0111\xEAm 13 ng\u01B0\u01A1i s\u1EBD kh\xF4ng d\u1EC5
+      d\xE0ng \u0111u\u1ED5i \u0111\u01B0\u1EE3c v\u1ECB kh\xE1ch ti\u1EBFp theo
+      \u0111\xE2u!"
+    useRevealedPortrait: 1
+    sfxCueName: 
+  - dialogueId: n2_c10_exo_02
+    speakerName: 
+    text: "<i>Tia l\u1EEDa \u0111\u1ECF son b\xF9ng l\xEAn x\xE9 to\u1EA1c l\u1EDBp
+      ng\u1EE5y trang b\xF9n \u0111en; b\xF3ng ng\u01B0\u1EDDi r\xEDt l\xEAn m\u1ED9t
+      ti\u1EBFng d\xE0i r\u1ED3i tan bi\u1EBFn theo gi\xF3 m\u01B0a ngo\xE0i ng\xF5.</i>"
+    useRevealedPortrait: 1
+    sfxCueName: 
+  outcomeLiberateDialogues: []
+  outcomeScapegoatAcceptDialogues: []
+  outcomeUnexposedSpecialDialogues: []
+  isNight3SpecialGuest: 0
+  isNight4Culprit: 0
+  isNight5FerrySpirit: 0
+  unlockedLedgerEntryOnSuccess: {fileID: 0}

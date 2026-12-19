@@ -177,7 +177,9 @@ namespace NgaBaHoaVang.UI
                 {
                     if (!unlocked)
                     {
-                        view.StatusText.text = $"Đêm {view.Data.unlockNight}";
+                        view.StatusText.text = type == TalismanType.HoThan
+                            ? "Chưa mở"
+                            : $"Đêm {view.Data.unlockNight}";
                         view.StatusText.color = new Color(0.65f, 0.58f, 0.48f, 0.85f);
                     }
                     else if (view.Data.isInterNightOnly || type == TalismanType.TinhQuan)
@@ -277,7 +279,9 @@ namespace NgaBaHoaVang.UI
             {
                 if (!unlocked)
                 {
-                    useSelectedButtonLabel.text = $"Mở Khóa Đêm {_selectedTalisman.unlockNight}";
+                    useSelectedButtonLabel.text = type == TalismanType.HoThan
+                        ? "Chưa Mở Khóa"
+                        : $"Mở Khóa Đêm {_selectedTalisman.unlockNight}";
                 }
                 else if (_selectedTalisman.isInterNightOnly || type == TalismanType.TinhQuan)
                 {

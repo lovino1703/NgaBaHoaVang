@@ -28,6 +28,7 @@ namespace NgaBaHoaVang.UI
         [SerializeField] private Button entryButtonPrefab;
         [SerializeField] private TMP_Text detailTitleText;
         [SerializeField] private TMP_Text detailBodyText;
+        [SerializeField] private ScrollRect detailScrollRect;
         [SerializeField] private Image detailIllustration;
 
         private LedgerTabType _activeTab = LedgerTabType.CustomRules;
@@ -147,7 +148,29 @@ namespace NgaBaHoaVang.UI
             if (entry == null) return;
 
             if (detailTitleText != null) detailTitleText.text = entry.title;
-            if (detailBodyText != null) detailBodyText.text = entry.content;
+
+            string fullBody = entry.content ?? string.Empty;
+            if (!string.IsNullOrEmpty(entry.epKhaiBonusContent) &&
+                StoryFlagManager.Instance != null &&
+                StoryFlagManager.Instance.IsLedgerEntryUnlocked($"{entry.entryId}_epkhai"))
+            {
+                fullBody = string.IsNullOrEmpty(fullBody)
+                    ? entry.epKhaiBonusContent
+                    : $"{fullBody}\n\n{entry.epKhaiBonusContent}";
+            }
+
+            if (detailBodyText != null) detailBodyText.text = fullBody;
+
+            if (detailScrollRect == null && detailBodyText != null)
+            {
+                detailScrollRect = detailBodyText.GetComponentInParent<ScrollRect>(true);
+            }
+
+            if (detailScrollRect != null)
+            {
+                Canvas.ForceUpdateCanvases();
+                detailScrollRect.verticalNormalizedPosition = 1f;
+            }
 
             if (detailIllustration != null)
             {

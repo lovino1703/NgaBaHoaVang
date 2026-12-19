@@ -16,6 +16,7 @@ namespace NgaBaHoaVang.Core
 
         private static MetaSaveData _cachedMeta;
         private static HashSet<string> _seenDialogueLookup;
+        private static bool _isMetaDirty;
 
         private static string RunSavePath => Path.Combine(Application.persistentDataPath, RunSaveFileName);
         private static string MetaSavePath => Path.Combine(Application.persistentDataPath, MetaSaveFileName);
@@ -76,15 +77,33 @@ namespace NgaBaHoaVang.Core
 
         /// <summary>
         /// Lưu hoặc cập nhật Checkpoint vào đầu một đêm (giữ nguyên các checkpoint đêm khác).
+        /// Bảo vệ Checkpoint Đêm 5 nhánh tốt (HasEvidence && !DidScapegoatRitual) khỏi bị ghi đè khi người chơi thử nhánh Lễ Thế Mạng.
         /// </summary>
         public static void SaveNightCheckpoint(RunSaveData currentRun, RunSaveData.NightCheckpointSnapshot checkpoint)
         {
             if (currentRun == null || checkpoint == null) return;
+            if (currentRun.nightCheckpoints == null)
+            {
+                currentRun.nightCheckpoints = new List<RunSaveData.NightCheckpointSnapshot>();
+            }
 
-            int existingIndex = currentRun.nightCheckpoints.FindIndex(c => c.nightNumber == checkpoint.nightNumber);
+            int existingIndex = currentRun.nightCheckpoints.FindIndex(c => c != null && c.nightNumber == checkpoint.nightNumber);
             if (existingIndex >= 0)
             {
-                currentRun.nightCheckpoints[existingIndex] = checkpoint;
+                RunSaveData.NightCheckpointSnapshot existing = currentRun.nightCheckpoints[existingIndex];
+                bool preserveGoodNight5 =
+                    checkpoint.nightNumber == 5 &&
+                    checkpoint.storyFlags != null &&
+                    checkpoint.storyFlags.didScapegoatRitual &&
+                    existing != null &&
+                    existing.storyFlags != null &&
+                    existing.storyFlags.hasEvidence &&
+                    !existing.storyFlags.didScapegoatRitual;
+
+                if (!preserveGoodNight5)
+                {
+                    currentRun.nightCheckpoints[existingIndex] = checkpoint;
+                }
             }
             else
             {
@@ -92,6 +111,53 @@ namespace NgaBaHoaVang.Core
             }
 
             SaveRun(currentRun);
+        }
+
+        /// <summary>
+        /// Lưu tồn kho lượt chế tạo bùa đã roll sau một đêm vào RunSave.json để chống thoát ra vào lại roll mới.
+        /// </summary>
+        public static void SaveInterNightShopRoll(int finishedNightNumber, Dictionary<TalismanType, int> rolledStock)
+        {
+            RunSaveData run = LoadRun();
+            run.shopRollNight = finishedNightNumber;
+            run.rolledInterNightStock = new List<RunSaveData.TalismanCountEntry>();
+
+            if (rolledStock != null)
+            {
+                foreach (var kv in rolledStock)
+                {
+                    run.rolledInterNightStock.Add(new RunSaveData.TalismanCountEntry
+                    {
+                        talismanType = kv.Key,
+                        count = kv.Value
+                    });
+                }
+            }
+
+            SaveRun(run);
+        }
+
+        /// <summary>
+        /// Lấy lại tồn kho lượt chế tạo bùa đã roll của đêm vừa hoàn thành (nếu có).
+        /// </summary>
+        public static Dictionary<TalismanType, int> LoadInterNightShopRoll(int finishedNightNumber)
+        {
+            RunSaveData run = LoadRun();
+            if (run == null || run.shopRollNight != finishedNightNumber ||
+                run.rolledInterNightStock == null || run.rolledInterNightStock.Count == 0)
+            {
+                return null;
+            }
+
+            var result = new Dictionary<TalismanType, int>();
+            foreach (var entry in run.rolledInterNightStock)
+            {
+                if (entry != null)
+                {
+                    result[entry.talismanType] = Mathf.Max(0, entry.count);
+                }
+            }
+            return result.Count > 0 ? result : null;
         }
 
         /// <summary>
@@ -134,6 +200,16 @@ namespace NgaBaHoaVang.Core
                 _cachedMeta = new MetaSaveData();
             }
 
+            if (_cachedMeta.seenDialogueIds == null)
+            {
+                _cachedMeta.seenDialogueIds = new List<string>();
+            }
+
+            if (_cachedMeta.unlockedEndings == null)
+            {
+                _cachedMeta.unlockedEndings = new List<EndingType>();
+            }
+
             _seenDialogueLookup = new HashSet<string>(_cachedMeta.seenDialogueIds);
             return _cachedMeta;
         }
@@ -148,10 +224,22 @@ namespace NgaBaHoaVang.Core
             {
                 string json = JsonUtility.ToJson(meta, true);
                 File.WriteAllText(MetaSavePath, json);
+                _isMetaDirty = false;
             }
             catch (Exception ex)
             {
                 Debug.LogError($"[SaveSystem] Lỗi khi lưu MetaSave.json: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// Chỉ ghi MetaSave.json khi có thay đổi thoại đã đọc trên RAM (tránh ghi đĩa liên tục từng dòng thoại).
+        /// </summary>
+        public static void FlushMetaIfDirty()
+        {
+            if (_isMetaDirty)
+            {
+                SaveMeta();
             }
         }
 
@@ -166,7 +254,7 @@ namespace NgaBaHoaVang.Core
         }
 
         /// <summary>
-        /// Đánh dấu một đoạn thoại là đã đọc và lưu vào MetaSave.json.
+        /// Đánh dấu một đoạn thoại là đã đọc trên RAM; gọi FlushMetaIfDirty() khi hết lượt thoại hoặc chuyển đêm/scene.
         /// </summary>
         public static void MarkDialogueSeen(string dialogueId)
         {
@@ -176,7 +264,7 @@ namespace NgaBaHoaVang.Core
             if (_seenDialogueLookup.Add(dialogueId))
             {
                 meta.seenDialogueIds.Add(dialogueId);
-                SaveMeta();
+                _isMetaDirty = true;
             }
         }
 

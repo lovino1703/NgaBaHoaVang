@@ -18,10 +18,10 @@ MonoBehaviour:
   shortDescription: "\u0110\u1EB7t s\u1EB5n d\u01B0\u1EDBi qu\u1EA7y; t\u1EF1 \u0111\u1ED9ng
     ch\xE1y \u0111\u1EC3 ch\u1EB7n 1 l\u1EA7n m\u1EA5t D\u01B0\u01A1ng kh\xED khi
     \u0111o\xE1n sai."
-  tacticalNote: "Nh\u1EADn th\u01B0\u1EDFng t\u1EEB kh\xE1ch \u0111\u1EB7c bi\u1EC7t
-    \u0110\xEAm 3."
+  tacticalNote: "T\u1EF1 \u0111\u1ED9ng k\xEDch ho\u1EA1t khi d\xE1n d\u01B0\u1EDBi
+    m\u1EB7t qu\u1EA7y."
   unlockNight: 3
-  huongHoaCost: 40
+  huongHoaCost: 80
   maxStockPerNight: 1
   isInterNightOnly: 0
   icon: {fileID: 0}

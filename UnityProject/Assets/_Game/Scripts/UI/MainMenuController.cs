@@ -29,6 +29,7 @@ namespace NgaBaHoaVang.UI
         [SerializeField] private TMP_Text statusHintText;
         [SerializeField] private NightSelectUI nightSelectUI;
         [SerializeField] private EndingGalleryUI endingGalleryUI;
+        [SerializeField] private ConfirmDialogUI confirmDialogUI;
 
         private void Awake()
         {
@@ -126,7 +127,7 @@ namespace NgaBaHoaVang.UI
             if (statusHintText != null)
             {
                 statusHintText.text = nightSelectUnlocked
-                    ? "Đã mở khóa Chọn Đêm — Bạn có thể quay lại chơi từ các Checkpoint đầu đêm."
+                    ? "Đã mở khóa Chọn Đêm — Bạn có thể quay lại chơi từ đầu các đêm bạn đã từng đặt chân tới."
                     : "Hoàn thành ít nhất 1 Kết thúc bất kỳ để mở khóa tính năng Chọn Đêm.";
             }
         }
@@ -147,6 +148,17 @@ namespace NgaBaHoaVang.UI
         private void OnNewGameClicked()
         {
             AudioManager.Instance?.PlaySfx("ui_click");
+            if (SaveSystem.HasActiveRun() && confirmDialogUI != null)
+            {
+                confirmDialogUI.Show(
+                    "Bắt Đầu Lượt Chơi Mới?",
+                    "Bạn đang có một lượt chơi dang dở. Bắt đầu Chơi Mới sẽ thay thế lượt Tiếp Tục hiện tại (các Checkpoint Chọn Đêm và Bộ Sưu Tập Kết Thúc vẫn được giữ nguyên).",
+                    () => GameManager.Instance?.StartNewGame(),
+                    "Chơi Mới",
+                    "Hủy");
+                return;
+            }
+
             GameManager.Instance?.StartNewGame();
         }
 

@@ -24,6 +24,7 @@ MonoBehaviour:
     gi\u1EA3 d\u1EA1ng:</b> Quanh co \u0111\xF2i v\u1EADt l\u1EA1, s\u1EB7c m\xF9i
     b\xF9n s\xF4ng tanh n\u1ED3ng, b\xF3ng m\xE9o m\xF3 ho\u1EB7c kh\xF4ng c\xF3
     b\xF3ng."
+  epKhaiBonusContent: 
   unlockNight: 1
   unlockedByDefault: 1
   illustration: {fileID: 0}

@@ -105,7 +105,8 @@ namespace NgaBaHoaVang.Core
         {
             if (bgmSource != null) bgmSource.volume = _bgmVolume;
             if (ambienceSource != null) ambienceSource.volume = _ambienceVolume;
-            if (sfxSource != null) sfxSource.volume = _sfxVolume;
+            // Giữ sfxSource.volume = 1f vì PlayOneShot đã nhân trực tiếp với _sfxVolume (tránh suy giảm thành _sfxVolume²)
+            if (sfxSource != null) sfxSource.volume = 1f;
         }
 
         /// <summary>

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
 using NgaBaHoaVang.Core;
@@ -40,6 +41,9 @@ namespace NgaBaHoaVang.UI
 
         private void Awake()
         {
+            DisableButtonNavigation(advanceButton);
+            DisableButtonNavigation(skipSeenButton);
+
             if (advanceButton != null)
             {
                 advanceButton.onClick.AddListener(OnAdvanceClicked);
@@ -163,6 +167,7 @@ namespace NgaBaHoaVang.UI
 
         private void OnAdvanceClicked()
         {
+            EventSystem.current?.SetSelectedGameObject(null);
             if (!_isActive || _currentLines == null) return;
 
             if (_isTyping)
@@ -197,6 +202,7 @@ namespace NgaBaHoaVang.UI
         /// </summary>
         private void OnSkipSeenClicked()
         {
+            EventSystem.current?.SetSelectedGameObject(null);
             if (!_isActive || _currentLines == null) return;
 
             if (_typingCoroutine != null)
@@ -224,11 +230,20 @@ namespace NgaBaHoaVang.UI
 
         private void FinishAllDialogues()
         {
+            SaveSystem.FlushMetaIfDirty();
             Action callback = _onComplete;
             _onComplete = null;
             _onLineShown = null;
             Hide();
             callback?.Invoke();
+        }
+
+        private static void DisableButtonNavigation(Button button)
+        {
+            if (button == null) return;
+            Navigation nav = button.navigation;
+            nav.mode = Navigation.Mode.None;
+            button.navigation = nav;
         }
     }
 }

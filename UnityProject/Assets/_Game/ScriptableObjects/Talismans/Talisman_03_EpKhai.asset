@@ -19,7 +19,7 @@ MonoBehaviour:
     l\u1EDDi th\xE0nh th\u1EADt ho\u1EB7c ph\u01A1i b\xE0y l\u1EDDi n\xF3i d\u1ED1i."
   tacticalNote: "M\u1EDF kh\xF3a \u0110\xEAm 1."
   unlockNight: 1
-  huongHoaCost: 25
+  huongHoaCost: 60
   maxStockPerNight: 2
   isInterNightOnly: 0
   icon: {fileID: 0}

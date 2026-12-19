@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc47305e7ca42ed449d94ecbe559b576, type: 3}
+  m_Name: Ledger_11_LoiCanhBaoDemApRam
+  m_EditorClassIdentifier: 
+  entryId: journal_n4_culprit_approaching
+  tabType: 2
+  title: "\u0110\xEAm gi\xF4ng \xE1p R\u1EB1m"
+  content: "Ch\xFA B\u1EA3y mang ng\u1EA3i c\u1EE9u sang \u0111\u1EB7t c\u1EA1nh
+    c\u1EEDa cho t\xF4i tr\xE1nh gi\xF3 \u0111\u1ED9c, b\u1EA3o b\u1EA7u tr\u1EDDi
+    \u0111\xEAm 14 v\u1EA7n v\u0169 n\u1EB7ng n\u1EC1 y h\u1EC7t \u0111\xEAm b\xE3o
+    m\u01B0\u1EDDi l\u0103m n\u0103m tr\u01B0\u1EDBc."
+  epKhaiBonusContent: "Ng\u01B0\u1EDDi quen c\u0169 trong x\xF3m t\u1EEBng d\xEDnh
+    n\u1EE3 c\u1EDD b\u1EA1c r\u1ED3i bi\u1EC7t t\xEDch sau \u0111\xEAm l\u1EADt
+    \u0111\xF2 t\xEAn l\xE0 Ba H\xE0o."
+  unlockNight: 4
+  unlockedByDefault: 0
+  illustration: {fileID: 0}

@@ -49,6 +49,7 @@ namespace NgaBaHoaVang.UI
 
         private readonly List<ShopRowView> _spawnedRows = new List<ShopRowView>();
         private readonly Dictionary<TalismanType, int> _remainingStock = new Dictionary<TalismanType, int>();
+        private readonly Dictionary<TalismanType, int> _rolledMaxStock = new Dictionary<TalismanType, int>();
 
         private NightConfigSO _finishedNight;
         private int _nextNightNumber;
@@ -123,6 +124,7 @@ namespace NgaBaHoaVang.UI
         {
             ClearRows();
             _remainingStock.Clear();
+            _rolledMaxStock.Clear();
 
             if (shopListContainer == null || shopRowTemplate == null) return;
             shopRowTemplate.SetActive(false);
@@ -139,11 +141,20 @@ namespace NgaBaHoaVang.UI
 
             if (sourceList == null) return;
 
+            int finishedNightNumber = finishedNight != null ? finishedNight.nightNumber : Mathf.Max(1, _nextNightNumber - 1);
+            Dictionary<TalismanType, int> savedRoll = SaveSystem.LoadInterNightShopRoll(finishedNightNumber);
+            bool rolledFresh = savedRoll == null;
+
             foreach (TalismanDataSO data in sourceList)
             {
                 if (data == null || data.maxStockPerNight <= 0) continue;
 
-                _remainingStock[data.talismanType] = data.maxStockPerNight;
+                // Chốt 5A + chống save-scum Shop: nạp tồn kho đã roll của đêm này nếu có, ngược lại mới roll mới và lưu vào RunSave.json
+                int rolledStock = (savedRoll != null && savedRoll.TryGetValue(data.talismanType, out int savedCount))
+                    ? savedCount
+                    : RollInterNightCraftStock(data.talismanType);
+                _rolledMaxStock[data.talismanType] = rolledStock;
+                _remainingStock[data.talismanType] = rolledStock;
 
                 GameObject rowObj = Instantiate(shopRowTemplate, shopListContainer);
                 rowObj.name = $"ShopRow_{data.talismanType}";
@@ -172,6 +183,11 @@ namespace NgaBaHoaVang.UI
                     BuyButtonLabel = buyLabel
                 });
             }
+
+            if (rolledFresh && _rolledMaxStock.Count > 0)
+            {
+                SaveSystem.SaveInterNightShopRoll(finishedNightNumber, _rolledMaxStock);
+            }
         }
 
         private void RefreshAll()
@@ -192,8 +208,9 @@ namespace NgaBaHoaVang.UI
 
                 TalismanType type = row.Data.talismanType;
                 int stock = _remainingStock.TryGetValue(type, out int s) ? s : 0;
+                int rolledMax = _rolledMaxStock.TryGetValue(type, out int m) ? m : 0;
                 int owned = GameManager.Instance.GetTalismanCount(type);
-                bool unlockedForNextNight = row.Data.unlockNight <= _nextNightNumber;
+                bool unlockedForNextNight = IsUnlockedForCrafting(row.Data);
                 bool canAfford = currentHuongHoa >= row.Data.huongHoaCost;
                 bool canCraft = unlockedForNextNight && stock > 0 && canAfford;
 
@@ -209,9 +226,16 @@ namespace NgaBaHoaVang.UI
 
                 if (row.StockAndOwnedText != null)
                 {
-                    row.StockAndOwnedText.text = unlockedForNextNight
-                        ? $"Trong túi: <b>{owned}</b>  •  Còn lượt: <b>{stock}/{row.Data.maxStockPerNight}</b>"
-                        : $"<color=#A89984>Mở từ chuẩn bị Đêm {row.Data.unlockNight}</color>";
+                    if (!unlockedForNextNight)
+                    {
+                        row.StockAndOwnedText.text = type == TalismanType.HoThan
+                            ? "<color=#A89984>Chưa mở khóa</color>"
+                            : $"<color=#A89984>Mở từ chuẩn bị Đêm {row.Data.unlockNight}</color>";
+                    }
+                    else
+                    {
+                        row.StockAndOwnedText.text = $"Trong túi: <b>{owned}</b>  •  Còn lượt: <b>{stock}/{rolledMax}</b>";
+                    }
                 }
 
                 if (row.BuyButton != null)
@@ -223,7 +247,9 @@ namespace NgaBaHoaVang.UI
                 {
                     if (!unlockedForNextNight)
                     {
-                        row.BuyButtonLabel.text = $"Đêm {row.Data.unlockNight}";
+                        row.BuyButtonLabel.text = type == TalismanType.HoThan
+                            ? "Chưa mở"
+                            : $"Đêm {row.Data.unlockNight}";
                     }
                     else if (stock <= 0)
                     {
@@ -276,14 +302,62 @@ namespace NgaBaHoaVang.UI
             }
         }
 
+        private bool IsUnlockedForCrafting(TalismanDataSO data)
+        {
+            if (data == null) return false;
+
+            // Bùa Hộ Thân CHỈ mở khóa sau khi vạch trần & xử lý đúng Khách Đặc Biệt Đêm 3 (HasDiaryPage == true)
+            if (data.talismanType == TalismanType.HoThan)
+            {
+                return StoryFlagManager.Instance != null && StoryFlagManager.Instance.HasDiaryPage;
+            }
+
+            return data.unlockNight <= _nextNightNumber;
+        }
+
+        private int RollInterNightCraftStock(TalismanType type)
+        {
+            switch (type)
+            {
+                case TalismanType.KinhChieu:
+                    return UnityEngine.Random.Range(1, 4); // 1-3 lượt
+
+                case TalismanType.SoiBong:
+                case TalismanType.TroGao:
+                case TalismanType.EpKhai:
+                    return UnityEngine.Random.Range(1, 3); // 1-2 lượt mỗi đêm (chống thiếu bùa Đ3/Đ4/Đ5)
+
+                case TalismanType.TinhQuan:
+                    if (GameManager.Instance != null && GameManager.Instance.DuongKhi <= 2)
+                    {
+                        return 1; // Bảo hiểm khi Dương Khí thấp
+                    }
+                    return UnityEngine.Random.Range(0, 2); // 0-1 lượt
+
+                case TalismanType.HoThan:
+                    if (StoryFlagManager.Instance != null &&
+                        StoryFlagManager.Instance.HasDiaryPage &&
+                        GameManager.Instance != null &&
+                        GameManager.Instance.GetTalismanCount(TalismanType.HoThan) == 0 &&
+                        !GameManager.Instance.IsHoThanArmed)
+                    {
+                        return 1; // Đảm bảo 1 lượt nếu đã mở khóa mà chưa có sẵn
+                    }
+                    return UnityEngine.Random.Range(0, 2); // 0-1 lượt
+
+                default:
+                    return UnityEngine.Random.Range(1, 3);
+            }
+        }
+
         private void OnBuyTalismanClicked(TalismanDataSO talisman)
         {
             if (talisman == null || GameManager.Instance == null) return;
 
             TalismanType type = talisman.talismanType;
-            if (talisman.unlockNight > _nextNightNumber)
+            if (!IsUnlockedForCrafting(talisman))
             {
-                GameEvents.RaiseNotificationToast($"{talisman.displayName} chưa thể chế tạo ở đêm này.");
+                GameEvents.RaiseNotificationToast($"{talisman.displayName} chưa được mở khóa để chế tạo.");
                 return;
             }
 

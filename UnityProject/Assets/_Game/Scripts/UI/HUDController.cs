@@ -35,8 +35,9 @@ namespace NgaBaHoaVang.UI
         [SerializeField] private GameObject toastPanel;
         [SerializeField] private TMP_Text toastText;
 
-        [Header("Liên kết Sổ Hóa Vàng")]
+        [Header("Liên kết Sổ Hóa Vàng & Hộp thoại xác nhận")]
         [SerializeField] private LedgerUI ledgerUI;
+        [SerializeField] private ConfirmDialogUI confirmDialogUI;
 
         private Coroutine _toastCoroutine;
 
@@ -168,6 +169,17 @@ namespace NgaBaHoaVang.UI
         private void OnMenuClicked()
         {
             AudioManager.Instance?.PlaySfx("ui_click");
+            if (confirmDialogUI != null)
+            {
+                confirmDialogUI.Show(
+                    "Quay Về Menu Chính?",
+                    "Tiến trình chưa lưu của đêm hiện tại sẽ không được giữ lại (lượt Tiếp Tục sẽ bắt đầu lại từ Checkpoint đầu đêm). Bạn có chắc muốn thoát ra Menu?",
+                    () => GameManager.Instance?.ReturnToMainMenu(),
+                    "Về Menu",
+                    "Ở Lại");
+                return;
+            }
+
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.ReturnToMainMenu();

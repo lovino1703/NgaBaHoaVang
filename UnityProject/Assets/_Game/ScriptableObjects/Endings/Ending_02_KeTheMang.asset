@@ -17,26 +17,30 @@ MonoBehaviour:
   categoryLabel: Bad Ending 2
   lockedGalleryHint: "L\u1EDDi d\u1EB7n m\u1EF1c \u0111\u1ECF \u1EDF trang cu\u1ED1i
     S\u1ED5 H\xF3a V\xE0ng tuy\u1EC7t \u0111\u1ED1i kh\xF4ng ph\u1EA3i \u0111\u1EC3
-    \u0111\u1ECDc cho vui v\xE0o \u0110\xEAm 4."
+    xem nh\u1EB9 v\xE0o \u0110\xEAm 4."
   unlockedSummary: "V\xEC \u0111\u1ED3ng \xFD giao Chi\u1EBFc \u0110\xF2 Gi\u1EA5y
-    Kh\xF4ng Ng\u01B0\u1EDDi l\xE0m l\u1EC5 th\u1EBF m\u1EA1ng \u1EDF \u0110\xEAm
-    4, s\xE1t kh\xED n\u0103m x\u01B0a b\xE1m l\u1EA5y An. Cu\u1ED1i \u0110\xEAm
-    R\u1EB1m, c\xE1c o\xE1n linh B\u1EBFn C\u0169 \u0111\u1ED3ng lo\u1EA1t \u1EADp
-    t\u1EDBi."
+    Kh\xF4ng Ng\u01B0\u1EDDi cho \xD4ng Ba H\xE0o l\xE0m l\u1EC5 th\u1EBF m\u1EA1ng
+    \u1EDF \u0110\xEAm 4, s\xE1t kh\xED v\u1EE5 ch\xECm \u0111\xF2 15 n\u0103m tr\u01B0\u1EDBc
+    b\xE1m ch\u1EB7t l\u1EA5y t\xF4i. Cu\u1ED1i \u0110\xEAm R\u1EB1m, c\xE1c o\xE1n
+    linh B\u1EBFn C\u0169 \u0111\u1ED3ng lo\u1EA1t \u1EADp t\u1EDBi."
   galleryThumbnail: {fileID: 21300000, guid: 978cc5cffe068f4499371e3c636c0ac4, type: 3}
   endingBgm: {fileID: 0}
   slides:
   - cgSprite: {fileID: 21300000, guid: 978cc5cffe068f4499371e3c636c0ac4, type: 3}
     narrationText: "Khi ti\u1EBFng tr\u1ED1ng canh cu\u1ED1i \u0110\xEAm R\u1EB1m
-      vang l\xEAn, m\xF9i b\xF9n s\xF4ng tanh n\u1ED3ng b\u1EA5t ng\u1EDD b\u1EE7a
-      v\xE2y kh\u1EAFp b\u1ED1n v\xE1ch ti\u1EC7m."
+      v\u1EEBa d\u1EE9t, v\u1EC7t \u1EA5n \u0111\u1ECF \u0111en tr\xEAn c\u1ED5 tay
+      t\xF4i b\u1ED7ng n\xF3ng r\xE1t nh\u01B0 l\u1EEDa \u0111\u1ED1t. M\xF9i b\xF9n
+      s\xF4ng tanh n\u1ED3ng b\u1EA5t ng\u1EDD b\u1EE7a v\xE2y k\xEDn b\u1ED1n v\xE1ch
+      ti\u1EC7m."
   - cgSprite: {fileID: 21300000, guid: 978cc5cffe068f4499371e3c636c0ac4, type: 3}
-    narrationText: "S\xE1t kh\xED t\u1EEB l\u1EC5 th\u1EBF m\u1EA1ng \u0110\xEAm
-      4 \u0111\xE3 tr\xF3i ch\u1EB7t nghi\u1EC7p qu\u1EA3 v\u1EE5 ch\xECm \u0111\xF2
-      15 n\u0103m tr\u01B0\u1EDBc l\xEAn ng\u01B0\u1EDDi An. Nh\u1EEFng o\xE1n linh
-      B\u1EBFn C\u0169 kh\xF4ng c\xF2n nh\u1EADn ra An l\xE0 n\u1EA1n nh\xE2n n\u0103m
-      x\u01B0a n\u1EEFa."
+    narrationText: "L\u1EC5 th\u1EBF m\u1EA1ng c\u1EE7a \xD4ng Ba H\xE0o \u0111\xE3
+      chuy\u1EC3n tr\u1ECDn nghi\u1EC7p qu\u1EA3 m\u01B0\u1EDDi l\u0103m n\u0103m
+      tr\u01B0\u1EDBc sang vai t\xF4i. Gi\u1EEFa c\u01A1n gi\u1EADn d\u1EEF c\u1EE7a
+      d\xF2ng xo\xE1y n\u0103m x\u01B0a, c\xE1c o\xE1n linh B\u1EBFn C\u0169 kh\xF4ng
+      c\xF2n nh\u1EADn ra t\xF4i l\xE0 \u0111\u1EE9a tr\u1EBB n\u0103m n\xE0o n\u1EEFa."
   - cgSprite: {fileID: 21300000, guid: 978cc5cffe068f4499371e3c636c0ac4, type: 3}
-    narrationText: "C\xE1nh c\u1EEDa g\u1ED7 b\u1EADt tung trong c\u01A1n gi\xF3
-      l\u1EA1nh. \xC1nh \u0111\xE8n d\u1EA7u t\u1EAFt l\u1ECBm gi\u1EEFa ti\u1EBFng
-      g\xE0o kh\xF3c v\u1ECDng l\xEAn t\u1EEB \u0111\xE1y s\xF4ng."
+    narrationText: "Then c\u1EEDa g\u1ED7 g\xE3y v\u1EE5n trong c\u01A1n gi\xF3 l\u1EA1nh
+      bu\u1ED1t. Ng\u1ECDn \u0111\xE8n d\u1EA7u v\u1EE5t t\u1EAFt gi\u1EEFa ti\u1EBFng
+      g\xE0o kh\xF3c v\u1ECDng l\xEAn t\u1EEB \u0111\xE1y s\xF4ng \u2014 c\xF2n k\u1EBB
+      th\u1EE7 ph\u1EA1m n\u0103m x\u01B0a \u0111\xE3 ung dung r\u1EDDi kh\u1ECFi
+      l\xE0ng t\u1EEB l\xFAc n\xE0o."

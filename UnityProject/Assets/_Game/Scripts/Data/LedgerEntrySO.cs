@@ -15,6 +15,10 @@ namespace NgaBaHoaVang.Data
         [TextArea(4, 10)]
         public string content;
 
+        [TextArea(2, 6)]
+        [Tooltip("Nội dung bổ sung chỉ hiển thị trong Sổ Hóa Vàng khi người chơi đã dùng Bùa Ép Khai lên vị khách mở khóa mục này.")]
+        public string epKhaiBonusContent;
+
         [Tooltip("Đêm tự động mở khóa ghi chép này (nếu không phải ghi chép thưởng từ khách).")]
         [Range(1, 5)]
         public int unlockNight = 1;

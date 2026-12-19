@@ -20,7 +20,7 @@ MonoBehaviour:
   tacticalNote: "M\u1EDF kh\xF3a \u0110\xEAm 1. B\xF3ng r\xF5 = ng\u01B0\u1EDDi th\u01B0\u1EDDng,
     b\xF3ng m\u1EDD = vong thi\u1EC7n, b\xF3ng m\xE9o/kh\xF4ng b\xF3ng = \xE1c linh."
   unlockNight: 1
-  huongHoaCost: 15
+  huongHoaCost: 20
   maxStockPerNight: 2
   isInterNightOnly: 0
   icon: {fileID: 0}

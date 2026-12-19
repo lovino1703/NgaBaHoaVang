@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc47305e7ca42ed449d94ecbe559b576, type: 3}
+  m_Name: Ledger_12_ChungCuVaCongThuc
+  m_EditorClassIdentifier: 
+  entryId: journal_n4_evidence_and_recipe
+  tabType: 2
+  title: "V\u1EADt ch\u1EE9ng T\u1ED9i \xE1c & T\u1EDD ghi ch\xE9p c\u1EE7a \xF4ng
+    n\u1ED9i"
+  content: "Thu \u0111\u01B0\u1EE3c con dao b\u1EA5m g\u1EC9 kh\u1EAFc t\xEAn \"H\xE0o\",
+    chi\u1EBFc m\u1EB7t d\xE2y chuy\u1EC1n b\u1EA1c c\u0169 c\u1EE7a m\u1EB9 t\xF4i
+    (h\u1EAFn c\u01B0\u1EDBp c\xF9ng t\xFAi ti\u1EC1n h\xE0ng phi\xEAn ch\u1EE3 R\u1EB1m
+    15 n\u0103m tr\u01B0\u1EDBc v\xE0 gi\u1EEF l\xE0m v\u1EADt d\u1EABn cho l\u1EC5
+    th\u1EBF m\u1EA1ng) c\xF9ng t\u1EADp gi\u1EA5y ghi ch\xE9p t\u1ED9i l\u1ED7i
+    \u0111\u1EE7 l\xE0m b\u1EB1ng ch\u1EE9ng b\xE1o c\xF4ng an. K\u1EB9p b\xEAn trong
+    l\xE0 t\u1EDD gi\u1EA5y ch\xE9p d\u1EDF n\xE9t ch\u1EEF \xF4ng n\u1ED9i vi\u1EBFt
+    v\u1EC1 c\xF4ng th\u1EE9c c\u1EA3i bi\u1EBFn Chi\u1EBFc \u0110\xF2 Gi\u1EA5y
+    Kh\xF4ng Ng\u01B0\u1EDDi \u2014 k\u1EBFt h\u1EE3p \u0110\xE8n Hoa \u0110\u0103ng,
+    Th\u1EBB \u0110\xF2 v\xE0 n\xE9t m\u1EF1c son c\u1EE7a ch\xEDnh t\xF4i, n\u1EA1n
+    nh\xE2n s\u1ED1ng s\xF3t n\u0103m x\u01B0a."
+  epKhaiBonusContent: 
+  unlockNight: 4
+  unlockedByDefault: 0
+  illustration: {fileID: 0}

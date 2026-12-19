@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
 using NgaBaHoaVang.Core;
@@ -40,6 +41,9 @@ namespace NgaBaHoaVang.UI
 
         private void Awake()
         {
+            DisableButtonNavigation(nextSlideButton);
+            DisableButtonNavigation(returnMenuButton);
+
             if (nextSlideButton != null)
             {
                 nextSlideButton.onClick.AddListener(OnNextOrFinishClicked);
@@ -227,6 +231,7 @@ namespace NgaBaHoaVang.UI
 
         private void OnNextOrFinishClicked()
         {
+            EventSystem.current?.SetSelectedGameObject(null);
             AudioManager.Instance?.PlaySfx("ui_click", 0.75f);
 
             if (_isTyping)
@@ -247,8 +252,17 @@ namespace NgaBaHoaVang.UI
 
         private void OnReturnMenuClicked()
         {
+            EventSystem.current?.SetSelectedGameObject(null);
             AudioManager.Instance?.PlaySfx("ui_click");
             GameManager.Instance?.ReturnToMainMenu();
+        }
+
+        private static void DisableButtonNavigation(Button button)
+        {
+            if (button == null) return;
+            Navigation nav = button.navigation;
+            nav.mode = Navigation.Mode.None;
+            button.navigation = nav;
         }
     }
 }

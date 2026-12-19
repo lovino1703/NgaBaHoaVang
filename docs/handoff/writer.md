@@ -1,74 +1,86 @@
 # WRITER HANDOFF — NGÃ BA HÓA VÀNG
 
-> Tài liệu ghi nhớ nguyên tắc cốt lõi cho **Narrative & Puzzle Designer**, dùng làm chuẩn xuyên suốt toàn bộ **Đêm 1 – Đêm 5** và **5 Kết thúc (Ending)**.  
-> *Lưu ý phạm vi:* Writer chỉ tạo/sửa file trong `docs/story/` và `docs/handoff/writer.md`; **không sửa code C# trong `UnityProject/Assets/_Game/`**.
+> **Vai trò:** Narrative & Puzzle Designer  
+> **Phạm vi làm việc:** Chỉ tạo/sửa tài liệu trong `docs/story/` và `docs/handoff/writer.md`. **Không tự sửa code C# hay asset trong `UnityProject/Assets/_Game/`.**  
+> **Tài liệu đã đối chiếu:** `docs/GDD.md`, `RULES.md`, `docs/handoff/coder.md` (bản mới nhất đã xong Bước 1–5), `Step4StoryImportTool.cs`, và toàn bộ `docs/story/Night1..5_Customers.md` + `docs/story/Endings.md`.
 
 ---
 
-## 1. QUY TẮC LORE BẤT BIẾN (ÁP DỤNG XUYÊN SUỐT ĐÊM 1–5)
+## (1) Tiến độ & Danh mục tài sản kịch bản (HOÀN THÀNH 100%)
 
-1. **Bí mật về "Chiếc Đò Giấy Không Người" (QUY TẮC BẮT BUỘC):**
-   - **Các vong lành (`BenevolentSpirit`), ác linh (`EvilSpirit`) và oán linh Bến Cũ (`FerrySpirit`) KHÔNG ĐƯỢC BIẾT rõ chi tiết về "Chiếc Đò Giấy Không Người" là gì hay công dụng cụ thể của nó.**
-   - Họ chỉ có thể **cảm nhận mơ hồ** một nguồn năng lượng / âm khí / vía rất mạnh hoặc lạ thường phát ra từ món đồ đặt trong góc bàn tối (ví dụ: *"góc bàn có thứ gì nặng vía lạ lắm"*, *"hơi lạnh tỏa ra từ góc kia hút người quá"*).
-   - **Ai được biết?** Chỉ có **Ông nội** (người tự tay dán và để lại dòng dặn mực đỏ), **An** (qua dòng mực đỏ của ông nội), và **Kẻ Thủ Phạm sống sót năm xưa ở Đêm 4** (từng chứng kiến ông nội làm Lễ Thế Mạng 15 năm trước). Kể cả tay sai người sống do thủ phạm thuê dò la ở Đêm 2 (**Ông Cả Lân**) cũng chỉ được dặn qua loa đi xem *"món đồ giấy cổ ông cụ hay cất góc bàn"* còn không — tuyệt đối không làm lộ tên hay công dụng của Chiếc Đò trước Đêm 4.
-2. **Chiếc Đò Giấy Không Người trong Gameplay:**
-   - Ẩn hoàn toàn khỏi danh sách **Giao Món Lễ** ở Đêm 1, 2, 3 và 5.
-   - Chỉ hiện lựa chọn giao/mượn vào **Đêm 4** khi Kẻ Thủ Phạm hỏi mượn (và chưa bị vạch trần bằng `Bùa Ép Khai`). Không ghi chữ `(CẤM GIAO)` lên nút chọn.
-3. **Chân tướng 15 năm trước (Core Lore):**
-   - Chuyến đò đêm bão Rằm tháng Bảy 15 năm trước bị lật tại **Bến Cũ** do **kẻ thủ phạm** cố tình dùng dao cứa đứt dây neo / xô người khác xuống sông để tự thoát thân (bị dây quật để lại **vết sẹo rách dài trên cổ tay**).
-   - **An** là đứa bé sống sót duy nhất được ông nội cứu lên (bố/mẹ An là nạn nhân tử nạn trên chuyến đò ấy). Ông nội đã thắp 7 ngọn nến đỏ thực hiện **Lễ Thế Mạng** kéo An khỏi cửa tử -> hậu quả là An **mất sạch ký ức** về vụ việc, còn ông nội phải gánh nợ âm dương và biến mất khi hạn sắp cạn.
-   - Chỉ **nạn nhân trực tiếp của bi kịch năm xưa (An)** mới đủ tư cách làm **Lễ Siêu Thoát** (cải biến Chiếc Đò Không Người thành **Chiếc Đò Siêu Thoát** ở đầu Đêm 5 sau khi thu được công thức ở Đêm 4).
-   - Không để ác linh Đêm 1–2 biết trước hay nói toạc về *"Lễ Thế Mạng"* trước khi người chơi tìm thấy **Trang Nhật Ký Bị Xé của ông nội** ở Đêm 3.
+Toàn bộ bộ kịch bản **5 Đêm (50 khách, 14 trang Sổ Hóa Vàng)** và **5 Kết thúc (16 khung tranh CG + Art Brief)** đã hoàn thiện, rà soát playtest và đồng bộ 100% với Importer của Coder:
+
+| File | Trạng thái | Quy mô & Nội dung chính đã chốt |
+| :--- | :--- | :--- |
+| `docs/story/Night1_Customers.md` | **Hoàn tất & đồng bộ** | 10 khách (`n1_01`–`n1_10`): Chú Bảy thật (`n1_03`, mang trà -> `Refuse`), 5 người sống, 2 vong thiện, 2 ác linh (đã nâng độ khó `n1_06`, `n1_10`). Chỉ `n1_10` nhắc thoáng khí lạ góc bàn. Đồng bộ thuật ngữ *Chế tạo bùa giữa hai đêm*, ngôi thứ nhất (`tôi`), điều kiện mở `HoThan` và thưởng Trấn yểm `+10 HH`. |
+| `docs/story/Night2_Customers.md` | **Hoàn tất & đồng bộ** | 10 khách (`n2_01`–`n2_10`): cú twist **Ác linh giả dạng Chú Bảy (`n2_04`)**, `GuiltyLiar` (`n2_05` Ông Cả Lân), 3 người sống Red Herring, 2 vong thiện, 4 ác linh (nâng độ khó `n2_02`, `n2_04`, `n2_07`, `n2_10`). Đã gỡ bỏ `Ledger_07_DayNeoBiCat` (Anh Thiện `n2_03` kể miệng), tên hiển thị `n2_10` là `Khách Áo Vải Nâu`, giữ mẫu `epKhaiBonusContent` ở `Ledger_08`, chỉ `n2_09` nhắc thoáng hơi vía góc tiệm. |
+| `docs/story/Night3_Customers.md` | **Hoàn tất & đồng bộ** | 10 khách (`n3_01`–`n3_10`): **Chú Bảy thật (`n3_03`) mua `Tiền Vàng & Nhang Đèn`** (chốt twist Đêm 2, mở `Ledger_09`), 1 `GuiltyLiar` (`n3_02`), 3 người sống, 2 vong thiện, 3 ác linh. **Khách Đặc Biệt #8 (`n3_08` – "Ông Nội")** là linh hồn duy nhất Đ3 nhắc khí lạ góc bàn; vạch trần (`Ép Khai`/`Tro Gạo`) + xử lý đúng -> thưởng **Trang Nhật Ký (`HasDiaryPage = true`, `Ledger_10`) + 1 Bùa Hộ Thân (`HoThan`)**. Đã dọn meta text trong `clueDescription`. |
+| `docs/story/Night4_Customers.md` | **Hoàn tất & sửa theo Playtest** | 10 khách (`n4_01`–`n4_10`): Chú Bảy (`n4_04`, gửi bó ngải cứu -> `Refuse`, mở `Ledger_11`), `n4_03` Ông Hai Phán làm mồi nhử đốt `Ép Khai`, chỉ `n4_07` Cụ Bà Lạc Cháu nhắc thoáng hơi vía góc bàn. **Đã gỡ hoàn toàn mọi thoại rào trước về "người quấn băng cổ tay" ở các khách trước #10.** **Thủ phạm #10 (`n4_10` – `Ông Ba Hào (Người quen cũ)`)** giữ động cơ **Hướng 1**, đã bỏ chi tiết đối chiếu vết sẹo Ông Năm Chèo & bỏ meta text khỏi `Kính Chiếu`, chuẩn hóa ngôi thứ nhất (`tôi` / `mẹ tôi`), bỏ cụm *"cho Đêm Rằm ngày mai"* để An chỉ kết nối sự thật và quyết định cải biến chiếc đò sau khi đuổi thủ phạm đi. |
+| `docs/story/Night5_Customers.md` | **Hoàn tất & rà soát** | 10 khách Đêm Rằm (`n5_01`–`n5_10`), gồm **4 Oán linh Bến Cũ** (`isNight5FerrySpirit = true`, `requiresExposeToLiberate = true`: `n5_02` Cô Ba Hàng Vải, `n5_05` Ông Tư Lái Đò, `n5_08` Bố An, `n5_10` Mẹ An), 2 Ác linh (`n5_07`, `n5_09` bẫy giả khóc), 1 Vong thiện (`n5_04`), 1 Người quen (Chú Bảy `n5_03` mua `Đèn Hoa Đăng & Thẻ Đò`), 2 Người sống (`n5_01`, `n5_06`). Chỉ `n5_10` thoáng nhắc hơi ấm góc bàn. Có 2 đoạn dẫn đầu đêm theo cờ (`HasCraftedOffering` / `DidScapegoatRitual`). Đã bỏ số thứ tự đốm sáng cứng & tan sương sớm (tránh lệch Normal Ending 2), sửa `Ledger_15`, bỏ câu Chú Bảy tự nhắc "chú Bảy giả", trung tính hóa thoại `Từ chối` của `n5_02`/`n5_05`. |
+| `docs/story/Endings.md` | **Hoàn tất & rà soát** | Đủ **5 Kết thúc** (`DoKhongNguoi`, `KeTheMang`, `VongLapChuaTron`, `CongLyChuaDu`, `ChuyenDoBinhYen`) khớp `EndingDataSO` / `EndingSlideData` và `StoryFlagManager.EvaluateEnding()`: 3 slide CG cho Ending 1–4 và **4 slide CG cho True Ending** (kết bằng cảnh chuyến đò bình yên sum vầy trên sông nắng mai). Toàn bộ `narrationText` và `unlockedSummary` dùng **ngôi thứ nhất (`tôi`)**; Slide 2 Ending 3 mô tả An ôm cuốn Sổ Hóa Vàng cho khớp mọi nhánh. |
 
 ---
 
-## 2. QUY ƯỚC THIẾT KẾ CẤU TRÚC & CƠ CHẾ
+## (2) Toàn bộ quy tắc Lore, Độ khó, Ngôi kể & Format đã chốt
 
-- **Quy mô mỗi đêm:** **10 vị khách/đêm**, không hiển thị bộ đếm số khách còn lại trên HUD.
-- **Tỷ lệ khách:** Phần lớn là **khách lạ / khách vãng lai / vong thiện / kẻ nói dối / ác linh**; **người quen đầu ngõ (`RegularCustomer`) chỉ chiếm số ít** (1/10 mỗi đêm, nhân vật neo chính là **Chú Bảy**).
-- **4 Món Lễ thường ngày (`OfferingDataSO`):**
-  1. `tien_vang` — **Tiền Vàng & Nhang Đèn**: cúng gia tiên, cúng rằm, cúng cô hồn thông thường.
-  2. `quan_ao_giay` — **Quần Áo Giấy (Áo Binh)**: dành cho vong thiện thiếu áo hoặc lễ Vu Lan / cúng người khuất.
-  3. `ngua_nha_giay` — **Ngựa & Hình Nhân Giấy**: cúng tạ lễ, cúng giải hạn, cầu bình an đi đường xa.
-  4. `hoa_dang_the_do` — **Đèn Hoa Đăng & Thẻ Đò**: thả bến sông cầu siêu, soi đường cho người/vong đi sông nước.
-- **6 Lá Bùa (`TalismanType`) & Lịch mở khóa:**
-  1. `KinhChieu` (Đêm 1): Soi vùng mờ trên người hoặc vật phẩm trên quầy (`HiddenClueData`).
-  2. `SoiBong` (Đêm 1): Soi bóng lên vách (`Normal` / `FaintSpirit` / `DistortedOrNone`).
-  3. `EpKhai` (Đêm 1): Đốt hương dẫn hồn buộc khai thật (`IsExposed = true`; bắt buộc giữ ít nhất 1 lá cho Thủ phạm Đêm 4).
-  4. `TroGao` (Đêm 2): Rắc ngang quầy thử phản ứng — làm lộ sơ hở Ác linh/Oán linh (`troGaoExposesCustomer = true`, `IsExposed = true`), nhưng phạt **-10 Hương Hỏa** nếu dùng nhầm lên Người sống (kể cả `GuiltyLiar`) hoặc Vong thiện (`troGaoScaresCustomer = true`).
-  5. `HoThan` (Đêm 3 — thưởng Khách Đặc Biệt): Dán sẵn dưới quầy, không dùng trực tiếp lên khách; tự cháy chặn 1 lần mất `-1 Dương Khí` khi đoán sai.
-  6. `TinhQuan` (Cửa hàng cuối đêm từ Đêm 2): `isInterNightOnly = true`, chỉ dùng giữa 2 đêm để hồi `+1 Dương Khí`, không dùng lên khách.
-- **Phân biệt hành động đúng giữa `GuiltyLiar` vs `EvilSpirit`:**
-  - `GuiltyLiar` (Người sống mang tội / nói dối): Bóng `Normal`, không bị `TroGao` đốt bỏng -> **chỉ được `Refuse` (Từ chối)**, **CẤM `Exorcise` (Trấn yểm)** vì đánh bùa lên người sống bị phản phệ `-1 Dương Khí`.
-  - `EvilSpirit` (Ác linh / Kẻ giả dạng): Bóng `DistortedOrNone`, lộ sơ hở với `TroGao` -> xử lý đúng bằng **`Exorcise` hoặc `Refuse`**.
+### 2.1. Quy tắc Lore bất biến (Xuyên suốt Đêm 1–5)
+1. **Bí mật về "Chiếc Đò Giấy Không Người" & Tần suất nhắc tới:**
+   - **Các vong lành (`BenevolentSpirit`), ác linh (`EvilSpirit`) và oán linh Bến Cũ (`FerrySpirit`) KHÔNG ĐƯỢC BIẾT rõ chi tiết về "Chiếc Đò Giấy Không Người" là gì hay công dụng cụ thể của nó.** Họ chỉ cảm nhận mơ hồ luồng khí/vía nặng hoặc hơi ấm lạ thường tỏa ra từ góc bàn.
+   - **Tần suất kiểm soát chặt (~1 linh hồn/đêm):**
+     - Đêm 1: `n1_10` (Gã Áo Tơi)
+     - Đêm 2: `n2_09` (Ông Năm Chèo — thoáng 1 câu sau khi giao đúng lễ)
+     - Đêm 3: `n3_08` ("Ông Nội" — Khách Đặc Biệt)
+     - Đêm 4: `n4_07` (Cụ Bà Lạc Cháu — thoáng 1 câu sau khi giao đúng lễ)
+     - Đêm 5: `n5_10` (Người Phụ Nữ Tìm Con / Mẹ An — thoáng 1 câu sau khi được mời lên đò)
+   - **Ai biết tên thật?** Chỉ **Ông nội**, **An** (qua dòng mực đỏ & sau khi xâu chuỗi sự thật cuối Đêm 4) và **Ông Ba Hào (Thủ phạm Đêm 4)**. Kể cả tay thầy cúng thuê **Ông Cả Lân** (`n2_05`) cũng chỉ biết đi dò *"món đồ giấy cổ góc bàn"*.
+2. **Chiếc Đò Giấy Không Người trong Gameplay & Mạch nhận thức Đêm 4 → Đêm 5:**
+   - Ẩn hoàn toàn ở Đêm 1, 2, 3, 5; **CHỈ xuất hiện vào Đêm 4** khi **Ông Ba Hào (`n4_10`)** hỏi mượn lúc chưa bị vạch trần bằng `Bùa Ép Khai` (không ghi `(CẤM GIAO)`).
+   - Cuối Đêm 4, khi đuổi Ba Hào đi, An mới chỉ thu được vật chứng + tờ giấy chép dở; **đến khoảng giữa Đêm 4 và Đêm 5**, sau khi tự xâu chuỗi trang nhật ký ông nội, lời thú tội của Ba Hào và tờ ghi chép, An mới nhận ra ý nghĩa thật sự và quyết định tự tay cải biến thành **Chiếc Đò Siêu Thoát**.
+3. **Chân tướng 15 năm trước & Động cơ Thủ phạm (Hướng 1 đã chốt):**
+   - **Ông Ba Hào** từng là **người quen cùng xóm** với bố mẹ An. Năm đó ngập **nợ cờ bạc**, biết bố mẹ An cùng mấy tiểu thương mang tiền hàng sang sông cho kịp **phiên chợ sớm Rằm tháng Bảy**, hắn bám theo chuyến đò đêm bão hòng cướp tiền.
+   - Khi bị bố mẹ An giằng lại và nhận mặt ngay mũi đò sát cọc neo Bến Cũ, hắn sợ lộ tội nên **rút dao bấm khắc tên "Hào" cứa đứt phựt dây neo, xô bố mẹ An xuống dòng xoáy** (bị dây quật để lại **vết sẹo rách dài trên cổ tay**), cố tình để đò lật dựng hiện trường giả tai nạn bão, rồi ôm tiền lẫn **chiếc mặt dây chuyền bạc cũ của mẹ An** bỏ biệt xứ suốt 15 năm.
+   - Đêm 4, hắn mang **bọc vật dẫn (dao bấm gỉ khắc tên "Hào" + mặt dây chuyền mẹ An)** để làm Lễ Thế Mạng đẩy nghiệp sang An -> khi bị `Bùa Ép Khai` làm rơi ra, đây là **chứng cứ sắt đá báo công an** ở Ending 4 & 5.
+4. **Không giả định thông tin chưa chắc người chơi đã mở:**
+   - Không để manh mối hay thoại của khách đêm sau phụ thuộc vào việc người chơi đã `Ép Khai` một khách tùy chọn ở đêm trước (không nhắc vết sẹo khớp lời Ông Năm Chèo Đêm 2, không để Chú Bảy Đêm 5 tự nhắc "chú Bảy giả", không đánh số cứng đốm sáng hay cho tan sương trước khi vào Ending).
+
+### 2.2. Tuyến Chú Bảy, 6 Lá Bùa & Phân loại khách
+- **10 khách / đêm**, không hiện bộ đếm khách còn lại trên HUD; người quen đầu ngõ tối đa 1/10 mỗi đêm.
+- **Tuyến Chú Bảy (không cầm tay chỉ việc & phá vỡ thói quen):**
+  - Đêm 1 (`n1_03`): Chú Bảy thật mang trà (không mua -> `Refuse`).
+  - Đêm 2 (`n2_04`): **Ác linh giả dạng Chú Bảy** (`EvilSpirit` -> `Exorcise`/`Refuse`), giả mua lễ & lỡ lời nhầm *"quán trà ngoài Bến Cũ"*.
+  - Đêm 3 (`n3_03`): **Chú Bảy thật sang MUA `Tiền Vàng & Nhang Đèn`** (`ServeOffering`), xác nhận đêm 2 đau khớp nằm nhà.
+  - Đêm 4 (`n4_04`): Chú Bảy thật ghé gửi bó ngải cứu (`Refuse`), không tiết lộ trước chuyện thủ phạm.
+  - Đêm 5 (`n5_03`): **Chú Bảy thật sang MUA `Đèn Hoa Đăng & Thẻ Đò`** (`ServeOffering`) để thả sáng Rằm tưởng niệm bố mẹ An & bà con 15 năm trước.
+- **6 Lá Bùa (`TalismanType`) & Phân loại:**
+  - `KinhChieu` (30 HH, Đ1), `SoiBong` (30 HH, Đ1), `EpKhai` (50 HH, Đ1), `TroGao` (40 HH, Đ2), `HoThan` (80 HH, **chỉ mở khóa** khi `HasDiaryPage == true` sau `n3_08`), `TinhQuan` (70 HH, chế tạo & dùng giữa hai đêm hồi `+1 Dương Khí`).
+  - `GuiltyLiar`: bóng `Normal`, rắc `TroGao` phạt `-10 HH` -> **chỉ `Refuse`, CẤM `Exorcise`**.
+  - `EvilSpirit`: bóng `DistortedOrNone`, lộ sơ hở với `TroGao` -> `Exorcise` (`+10 HH` thêm so với `Refuse`) hoặc `Refuse`.
+  - `FerrySpirit` (Đêm 5 — `4/10` khách: `n5_02`, `n5_05`, `n5_08`, `n5_10`): `isNight5FerrySpirit = true`, `requiresExposeToLiberate = true`. Vạch trần bằng `KinhChieu` / `EpKhai` / `TroGao` -> bật khóc -> `Siêu thoát` (`Liberate`) nếu `HasCraftedOffering == true`, hoặc `Từ chối` (`Refuse`) để rời đi êm ái không mất Dương Khí nếu chưa có Đò.
+
+### 2.3. Quy tắc Ngôi kể & Format Markdown (Tương thích `Step4StoryImportTool.cs`)
+1. **Ngôi kể thứ nhất nhất quán (`tôi`):** Toàn bộ lời dẫn chuyện (`*(Lời dẫn chuyện)*`), `appearanceNote`, `clueTitle`, `clueDescription`, nội dung Sổ Hóa Vàng, `narrationText` và `unlockedSummary` của cả 5 Ending đều viết ở **ngôi thứ nhất (`tôi` / `bố tôi` / `mẹ tôi` / `ông nội`)**. Chỉ giữ tên `"An"` khi nhân vật khác gọi trực tiếp hoặc trong mô tả tranh CG cho Artist.
+2. **Highlight trong lời thoại:** Không tô đỏ (`#B83227`) hay in đậm manh mối trong lời thoại/ngoại hình; **chỉ in đậm vàng** `<b><color=#E8C56E>...</color></b>` đúng tên 4 món lễ mua bán (và ngoại lệ duy nhất `Chiếc Đò Giấy Không Người` trên lời thoại `n4_10`).
+3. **Không chèn ghi chú meta vào văn bản hiển thị trong game:** Không đặt `*(useRevealedPortrait = true)*` cuối câu thoại hay `*(Bắt buộc dùng...)*`, `*(IsExposed = true)*` trong `clueDescription`.
+4. **Cú pháp Importer bắt buộc giữ nguyên nếu chỉnh sửa sau này:**
+   - Tiêu đề mục giữ từ khóa `nightIntroDialogues` và `LedgerEntrySO`; ghi chú phụ Ledger giữ đúng mẫu `*(Nếu đã dùng Bùa Ép Khai ..., biết thêm <chi tiết>).*` cuối ô bảng để tách sang `epKhaiBonusContent`.
+   - Tách rõ nhánh `- **Giao đúng...**`, `- **Giao sai...**`, `- **Từ chối...**`, `- **Trấn yểm...**`, `- **Siêu thoát...**` (Đ5), `- **Đồng ý...**` (Đ4), và chữ `CHƯA VẠCH TRẦN` chỉ đặt ở nhánh `Từ chối` chưa vạch trần (không đặt trong tiêu đề `- **Đồng ý...**`).
+   - Tách lời dẫn chuyện thành dòng riêng ``- `id` — *(Lời dẫn chuyện)*: *...*``.
+   - Giữ đúng 2 gạch đầu dòng ghi chú đầu Đêm 5 (`HasCraftedOffering == true` và `DidScapegoatRitual == true`) để Importer nạp vào `craftedBoatIntroDialogues` và `scapegoatRitualIntroDialogues`.
 
 ---
 
-## 3. CHUẨN FORMAT KỊCH BẢN & VĂN PHONG TIẾNG VIỆT
+## (3) Đối chiếu với phía Coder — 0 mâu thuẫn
 
-Mỗi file `docs/story/NightX_Customers.md` bắt buộc có đủ:
-1. **Tổng quan đêm:** `NightConfig` metadata, cơ cấu 10 khách, trạng thái 6 lá bùa, `nightIntroDialogues`, danh sách `LedgerEntrySO` mới.
-2. **Bảng tổng hợp nhanh 10 khách.**
-3. **Hồ sơ chi tiết từng vị khách** gồm đủ:
-   - Định danh, ngoại hình, vật phẩm trên quầy, **Suy luận không cần bùa**, **Manh mối ẩn (`HiddenClueData`)**, và **Xem lại thoại (Điểm nhấn đối chiếu)**.
-   - Bảng phản ứng đầy đủ với **tất cả 6 lá bùa**.
-   - Lời thoại có sẵn `dialogueId` và Rich Text màu TMP (`#E8C56E` vàng ấm cho món lễ/gợi ý, `#B83227` đỏ son cho nguy hiểm/manh mối chính), đủ **mọi nhánh**: `Intro`, `Ép Khai`, `Tro Gạo`, và **4 nhánh Kết quả riêng biệt** (`Giao đúng`, `Giao sai món lễ`, `Từ chối / Tiễn khách`, `Trấn yểm` — thêm `Siêu thoát` ở Đêm 5 và `Đồng ý làm lễ thế mạng` ở Thủ phạm Đêm 4).
-4. **Chuẩn văn phong:**
-   - Tiếng Việt tự nhiên, mộc mạc, đúng khẩu khí nhân vật dân gian/đời thường (xưng hô theo tuổi tác/nghề nghiệp: *bác/cháu, chú/mày, lão/cháu, chú em*...); không dùng từ khóa chỉ số game trong lời nhân vật (*không* để nhân vật nói chữ *"Dương khí"*), bỏ lối dịch máy hay thoại sáo rỗng.
-   - **Tách hoàn toàn lời dẫn chuyện** (mô tả hành động, hiệu ứng, biến cố ngôi thứ 3) thành dòng `DialogueLineData` riêng với `speakerName = ""` (*in nghiêng*), tuyệt đối không nhét chung vào câu thoại nhân vật nói ra.
+Đã đối chiếu trực tiếp với `docs/handoff/coder.md` bản mới nhất: **toàn bộ 6 hạng mục đồng bộ trước đây đều đã được Coder triển khai hoàn tất**, không còn xung đột nào giữa kịch bản và code:
+- Importer `Step4StoryImportTool.cs` đã nạp đủ 50 `CustomerDataSO`, 14 `LedgerEntrySO` (đã bỏ hẳn `Ledger_07`), 5 `NightConfigSO` (kèm dẫn chuyện theo cờ Đêm 5) và 5 `EndingDataSO` (**16 slide CG**, gồm 4 slide cho True Ending).
+- Đã có ngoại lệ highlight vàng cho `Chiếc Đò Giấy Không Người` riêng trên `n4_10`, mở khóa ngay `Ledger_12` khi `EpKhai` lên `n4_10`, phát `outcomeUnexposedSpecialDialogues` khi `Refuse` lúc `!IsExposed`, chống soft-lock RNG `EpKhai` trước Đêm 4, tự set `requiresExposeToLiberate = true` và bỏ bộ đếm `(X/4)` trên nhãn `"Đò Siêu Thoát"` Đêm 5.
+- Đã đồng bộ ngôi thứ nhất (`tôi`) trên cả `Ledger_05`, toast đầu Đêm 5 và toàn bộ `Endings.md`.
 
 ---
 
-## 4. TIẾN ĐỘ & CHUỖI MANH MỐI ĐÃ DUYỆT
+## (4) Trạng thái đóng giai đoạn & Bước tiếp theo cho phiên sau
 
-- **Đêm 1 (`docs/story/Night1_Customers.md`) — ĐÃ DUYỆT:**
-  - `Ledger_01..04` (mở sẵn) + `Ledger_05_LoiDonBenCu.asset` (Chú Bảy `n1_03` nhắc vụ chìm đò 15 năm trước & ông nội đóng bến).
-  - Các vong/ác linh (`n1_04`, `n1_06`, `n1_09`, `n1_10`) chỉ cảm nhận mơ hồ khí lạ/nặng vía từ góc bàn.
-- **Đêm 2 (`docs/story/Night2_Customers.md`) — ĐÃ DUYỆT:**
-  - `Ledger_06_BuaTroGao.asset` (mở đầu Đêm 2: mẹo Tro Gạo & phân biệt `GuiltyLiar`).
-  - `Ledger_07_DayNeoBiCat.asset` (Chú Bảy `n2_04`: đoạn dây neo bị cứa phẳng như vết dao; có kẻ sống sót bỏ trốn ngay đêm bão; `EpKhai`: đêm sau ông nội cãi nhau với gã mặc áo mưa tối màu trước cổng tiệm).
-  - `Ledger_08_KyUcDemBao.asset` (Ông Năm Chèo `n2_09`: nghe tiếng *"Đừng xô tôi!"*, thấy ông nội ôm **đứa bé bất tỉnh** chạy về tiệm thắp **7 ngọn nến đỏ**; `EpKhai`: kẻ cắt dây có **vết sẹo dài trên cổ tay**).
-  - Gieo móc nối sang Đêm 3: Ông Cả Lân (`n2_05`) khai có gã giấu mặt thuê dò xem món đồ giấy cổ góc bàn còn không; Khách Áo Vải Nâu (`n2_10`) đe dọa đêm 13 sẽ có kẻ mang mặt *"người nhà"* tới gõ cửa.
-- **Đêm 3 (`docs/story/Night3_Customers.md`) — ĐANG VIẾT / CHỜ DUYỆT:**
-  - Trọng tâm: Khách Đặc Biệt (`n3_08` – Bóng Giả Ông Nội) vạch trần bằng `EpKhai`/`TroGao` + xử lý đúng -> thưởng **Trang Nhật Ký Bị Xé của ông nội (`HasDiaryPage = true`)** + **1 Bùa Hộ Thân (`HoThan`)**.
-- **Đêm 4 & Đêm 5 + 5 Ending:** Chờ duyệt xong Đêm 3 mới triển khai tiếp.
+- **Giai đoạn Narrative & Puzzle Design cốt lõi đã khép lại 100%.**
+- **Các đầu việc hỗ trợ tiếp theo (khi cần):**
+  1. **Sau khi playtest thực tế trọn luồng Đêm 1–5 & 5 Ending** (sau khi Coder chạy menu `NgaBaHoaVang -> 4. Nap Kich Ban Dem 1-5 & 5 Ending`): tinh chỉnh cục bộ lời thoại/nhịp độ/độ khó nếu phát sinh phản hồi mới — lưu ý giữ đúng các quy tắc Importer ở mục (2.3).
+  2. **Hỗ trợ Bước 6–8 (Art 2D & Âm thanh):** Cung cấp/tinh chỉnh chi tiết mô tả ngoại hình (`appearanceNote`), biểu cảm chân dung thường vs `RevealedPortrait` của 50 khách và Art Brief 16 khung tranh CG + âm thanh đề xuất (`endingBgm`) trong `docs/story/Endings.md`.

@@ -33,6 +33,7 @@ namespace NgaBaHoaVang.Gameplay
         public bool UsedAnyTalisman { get; private set; }
         public bool IsExposed { get; private set; }
         public bool HasUsedSoiBong { get; private set; }
+        public bool HasUsedEpKhai { get; private set; }
 
         /// <summary>
         /// Sự kiện phát ra mỗi khi lượt khách đổi pha (giúp TalismanController & TalismanTrayUI đồng bộ không cần polling).
@@ -41,6 +42,7 @@ namespace NgaBaHoaVang.Gameplay
 
         private Action<bool, int> _onEncounterCompleted;
         private readonly List<DialogueLineData> _heardLinesForCurrentCustomer = new List<DialogueLineData>();
+        private bool _waitingToHideBoatOnScapegoatLine;
 
         private void OnEnable()
         {
@@ -68,6 +70,8 @@ namespace NgaBaHoaVang.Gameplay
             UsedAnyTalisman = false;
             IsExposed = false;
             HasUsedSoiBong = false;
+            HasUsedEpKhai = false;
+            _waitingToHideBoatOnScapegoatLine = false;
             _heardLinesForCurrentCustomer.Clear();
 
             if (customer == null)
@@ -100,6 +104,14 @@ namespace NgaBaHoaVang.Gameplay
             if (line.useRevealedPortrait)
             {
                 customerStageUI?.SetRevealedVisuals(true);
+            }
+
+            // Ẩn Chiếc Đò trên góc bàn đúng nhịp câu dẫn n4_c10_scape_03 khi thủ phạm ôm đò bước vào màn mưa
+            if (_waitingToHideBoatOnScapegoatLine &&
+                string.Equals(line.dialogueId, "n4_c10_scape_03", StringComparison.OrdinalIgnoreCase))
+            {
+                _waitingToHideBoatOnScapegoatLine = false;
+                customerStageUI?.RevealBoatTakenByCulprit();
             }
         }
 
@@ -152,16 +164,34 @@ namespace NgaBaHoaVang.Gameplay
             if (CurrentPhase != EncounterPhase.InspectAndDecide || CurrentCustomer == null) return;
 
             UsedAnyTalisman = true;
-            customerStageUI?.SetRevealedVisuals(true, "ĐÃ SOI KÍNH CHIẾU");
+            customerStageUI?.MarkKinhChieuInspected();
 
-            if (discoveredClue != null)
+            // Chốt 2A: Với Khách Đặc Biệt Đêm 3 & Thủ phạm Đêm 4, Kính Chiếu chỉ soi vật giấu — không đổi sprite nguyên hình gây nhầm đã vạch trần
+            bool keepDisguisedOnKinhChieu = CurrentCustomer.isNight3SpecialGuest || CurrentCustomer.isNight4Culprit;
+            if (!keepDisguisedOnKinhChieu)
             {
-                customerStageUI?.ShowInspectPopup($"Kính Chiếu: {discoveredClue.clueTitle}", discoveredClue.clueDescription);
+                customerStageUI?.SetRevealedVisuals(true, "ĐÃ SOI KÍNH CHIẾU");
             }
-            else if (CurrentCustomer.hiddenClues != null && CurrentCustomer.hiddenClues.Count > 0)
+
+            HiddenClueData clueToShow = discoveredClue;
+            if (clueToShow == null && CurrentCustomer.hiddenClues != null && CurrentCustomer.hiddenClues.Count > 0)
             {
-                HiddenClueData clue = CurrentCustomer.hiddenClues[0];
-                customerStageUI?.ShowInspectPopup($"Kính Chiếu: {clue.clueTitle}", clue.clueDescription);
+                clueToShow = CurrentCustomer.hiddenClues[0];
+            }
+
+            if (clueToShow != null)
+            {
+                string popupBody = clueToShow.clueDescription ?? string.Empty;
+                if (CurrentCustomer.isNight3SpecialGuest && !IsExposed)
+                {
+                    popupBody += "\n\n<color=#E8C56E>Gợi ý: Kẻ giả dạng vẫn khoác chặt áo ông nội — hãy dùng Bùa Ép Khai hoặc Bùa Tro Gạo phá lớp ngụy trang mới thu lại được vật trong áo!</color>";
+                }
+                else if (CurrentCustomer.isNight4Culprit && !IsExposed)
+                {
+                    popupBody += "\n\n<color=#E8C56E>Gợi ý: Hắn vẫn giữ khư khư bọc vải — hãy dùng Bùa Ép Khai ép hắn hoảng loạn thú tội mới thu giữ được vật chứng!</color>";
+                }
+
+                customerStageUI?.ShowInspectPopup($"Kính Chiếu: {clueToShow.clueTitle}", popupBody);
             }
             else
             {
@@ -189,6 +219,7 @@ namespace NgaBaHoaVang.Gameplay
             if (CurrentPhase != EncounterPhase.InspectAndDecide || CurrentCustomer == null) return;
 
             UsedAnyTalisman = true;
+            HasUsedEpKhai = true;
             IsExposed = true;
             customerStageUI?.SetRevealedVisuals(true, "ĐÃ ÉP KHAI");
             customerStageUI?.SetReviewHintVisible(false);
@@ -197,7 +228,10 @@ namespace NgaBaHoaVang.Gameplay
             if (CurrentCustomer.isNight4Culprit && StoryFlagManager.Instance != null)
             {
                 StoryFlagManager.Instance.SetHasEvidence(true);
-                GameEvents.RaiseNotificationToast("Đã vạch trần thủ phạm! Thu được Chứng cứ tội phạm & Công thức Đò Siêu Thoát.");
+                // Mở khóa ngay trang Sổ chứng cứ & ghi chép khi vạch trần (tránh bị thiếu nếu người chơi lỡ bấm Trấn yểm)
+                UnlockCustomerLedgerEntry(CurrentCustomer, showToast: false);
+                decisionPanelUI?.RefreshOptions(CurrentCustomer, IsExposed, CanOfferLiberationOption());
+                GameEvents.RaiseNotificationToast("Đã vạch trần thủ phạm! Thu được vật chứng tội ác và tờ ghi chép dở của ông nội.");
             }
 
             SetPhase(EncounterPhase.TalismanReactionDialogue);
@@ -222,8 +256,16 @@ namespace NgaBaHoaVang.Gameplay
             if (CurrentCustomer.troGaoExposesCustomer)
             {
                 IsExposed = true;
-                customerStageUI?.SetRevealedVisuals(true, "LỘ SƠ HỞ (TRO GẠO)");
-                GameEvents.RaiseNotificationToast($"{CurrentCustomer.displayName} giật mình lùi lại trước vạch tro gạo!");
+                if (CurrentCustomer.isNight5FerrySpirit)
+                {
+                    customerStageUI?.SetRevealedVisuals(true, "HIỆN NGUYÊN HÌNH");
+                    GameEvents.RaiseNotificationToast($"Lớp sương lạnh quanh {CurrentCustomer.displayName} tan đi trước vạch tro gạo!");
+                }
+                else
+                {
+                    customerStageUI?.SetRevealedVisuals(true, "LỘ SƠ HỞ (TRO GẠO)");
+                    GameEvents.RaiseNotificationToast($"{CurrentCustomer.displayName} giật mình lùi lại trước vạch tro gạo!");
+                }
             }
             else if (CurrentCustomer.troGaoScaresCustomer)
             {
@@ -262,9 +304,20 @@ namespace NgaBaHoaVang.Gameplay
             if (action == DecisionAction.AcceptScapegoatRitual && CurrentCustomer.isNight4Culprit)
             {
                 isCorrect = false;
+                // Trì hoãn việc ẩn hình chiếc đò trên góc bàn tới đúng câu dẫn n4_c10_scape_03
+                _waitingToHideBoatOnScapegoatLine = true;
+                customerStageUI?.SetDelayHideBoatForScapegoat(true);
                 StoryFlagManager.Instance?.SetDidScapegoatRitual(true);
                 outcomeLines = CurrentCustomer.outcomeScapegoatAcceptDialogues;
                 GameEvents.RaiseNotificationToast("Bạn đã trao Chiếc Đò Không Người để làm lễ...");
+            }
+            // Đêm 4 từ chối thủ phạm khi chưa vạch trần (không bị trừ Dương Khí, nhưng không có chứng cứ)
+            else if (action == DecisionAction.Refuse && CurrentCustomer.isNight4Culprit && !IsExposed)
+            {
+                isCorrect = true;
+                outcomeLines = HasLines(CurrentCustomer.outcomeUnexposedSpecialDialogues)
+                    ? CurrentCustomer.outcomeUnexposedSpecialDialogues
+                    : PickOutcomeDialoguesForAction(action, true);
             }
             // Đêm 5 siêu thoát Oán linh Bến Cũ
             else if (action == DecisionAction.Liberate && CurrentCustomer.isNight5FerrySpirit)
@@ -275,6 +328,7 @@ namespace NgaBaHoaVang.Gameplay
 
                 huongHoaGained = CurrentCustomer.huongHoaReward;
                 GameManager.Instance?.ModifyHuongHoa(huongHoaGained);
+                GrantSpecialStoryRewardsIfApplicable();
                 outcomeLines = CurrentCustomer.outcomeLiberateDialogues;
 
                 if (StoryFlagManager.Instance != null)
@@ -293,11 +347,27 @@ namespace NgaBaHoaVang.Gameplay
                 if (isCorrect)
                 {
                     huongHoaGained = CurrentCustomer.huongHoaReward;
-                    if (!UsedAnyTalisman && CurrentCustomer.noTalismanBonus > 0)
+                    int exorciseBonus = action == DecisionAction.Exorcise ? 10 : 0;
+                    int noTalismanBonus = (!UsedAnyTalisman && CurrentCustomer.noTalismanBonus > 0)
+                        ? CurrentCustomer.noTalismanBonus
+                        : 0;
+
+                    huongHoaGained += exorciseBonus + noTalismanBonus;
+
+                    if (exorciseBonus > 0 && noTalismanBonus > 0)
                     {
-                        huongHoaGained += CurrentCustomer.noTalismanBonus;
                         GameEvents.RaiseNotificationToast(
-                            $"Phán đoán chuẩn không tốn bùa! (+{CurrentCustomer.huongHoaReward} + {CurrentCustomer.noTalismanBonus} thưởng Hương Hỏa)");
+                            $"Trấn yểm chính xác không tốn bùa! (+{CurrentCustomer.huongHoaReward} + {exorciseBonus} trấn yểm + {noTalismanBonus} thưởng Hương Hỏa)");
+                    }
+                    else if (exorciseBonus > 0)
+                    {
+                        GameEvents.RaiseNotificationToast(
+                            $"Trấn yểm chính xác! (+{CurrentCustomer.huongHoaReward} + {exorciseBonus} thưởng trấn yểm Hương Hỏa)");
+                    }
+                    else if (noTalismanBonus > 0)
+                    {
+                        GameEvents.RaiseNotificationToast(
+                            $"Phán đoán chuẩn không tốn bùa! (+{CurrentCustomer.huongHoaReward} + {noTalismanBonus} thưởng Hương Hỏa)");
                     }
                     else if (huongHoaGained > 0)
                     {
@@ -310,10 +380,11 @@ namespace NgaBaHoaVang.Gameplay
                 }
                 else
                 {
+                    // Chốt 4A: Miễn -1 Dương Khí khi Từ chối Oán linh Đêm 5 nếu chưa có Đò Siêu Thoát HOẶC chưa vạch trần (cạn bùa)
                     bool gentleDeparture = CurrentCustomer.isNight5FerrySpirit &&
                                            action == DecisionAction.Refuse &&
                                            StoryFlagManager.Instance != null &&
-                                           !StoryFlagManager.Instance.HasCraftedOffering;
+                                           (!StoryFlagManager.Instance.HasCraftedOffering || !IsExposed);
 
                     if (!gentleDeparture && CurrentCustomer.wrongDecisionDuongKhiPenalty > 0)
                     {
@@ -338,6 +409,12 @@ namespace NgaBaHoaVang.Gameplay
 
             dialogueUI.ShowDialogues(outcomeLines, () =>
             {
+                if (_waitingToHideBoatOnScapegoatLine)
+                {
+                    _waitingToHideBoatOnScapegoatLine = false;
+                    customerStageUI?.RevealBoatTakenByCulprit();
+                }
+
                 customerStageUI?.HideCustomer();
                 SetPhase(EncounterPhase.Finished);
                 Action<bool, int> callback = _onEncounterCompleted;
@@ -350,13 +427,11 @@ namespace NgaBaHoaVang.Gameplay
         {
             if (CurrentCustomer == null) return;
 
-            if (CurrentCustomer.unlockedLedgerEntryOnSuccess != null && StoryFlagManager.Instance != null)
+            // Với Khách Đặc Biệt Đêm 3: CHỈ mở Trang Nhật Ký và thưởng Bùa Hộ Thân khi đã vạch trần (IsExposed == true)
+            bool allowLedgerUnlock = !CurrentCustomer.isNight3SpecialGuest || IsExposed;
+            if (allowLedgerUnlock)
             {
-                bool newlyUnlocked = StoryFlagManager.Instance.UnlockLedgerEntry(CurrentCustomer.unlockedLedgerEntryOnSuccess.entryId);
-                if (newlyUnlocked)
-                {
-                    GameEvents.RaiseNotificationToast($"Đã ghi thêm vào Sổ Hóa Vàng: {CurrentCustomer.unlockedLedgerEntryOnSuccess.title}");
-                }
+                UnlockCustomerLedgerEntry(CurrentCustomer, showToast: true);
             }
 
             if (CurrentCustomer.isNight3SpecialGuest && IsExposed)
@@ -367,23 +442,73 @@ namespace NgaBaHoaVang.Gameplay
             }
         }
 
+        /// <summary>
+        /// Mở khóa mục Sổ Hóa Vàng đi kèm khách (nếu chưa mở); tự gắn thêm chi tiết phụ khi đã dùng Bùa Ép Khai.
+        /// </summary>
+        private void UnlockCustomerLedgerEntry(CustomerDataSO customer, bool showToast)
+        {
+            if (customer == null || customer.unlockedLedgerEntryOnSuccess == null || StoryFlagManager.Instance == null)
+            {
+                return;
+            }
+
+            LedgerEntrySO ledger = customer.unlockedLedgerEntryOnSuccess;
+            bool newlyUnlocked = StoryFlagManager.Instance.UnlockLedgerEntry(ledger.entryId);
+
+            // Nếu ghi chép có chi tiết phụ từ Bùa Ép Khai và người chơi đã dùng Ép Khai -> mở thêm chi tiết này
+            if (HasUsedEpKhai && !string.IsNullOrEmpty(ledger.epKhaiBonusContent))
+            {
+                StoryFlagManager.Instance.UnlockLedgerEntry($"{ledger.entryId}_epkhai");
+            }
+
+            if (showToast && newlyUnlocked)
+            {
+                GameEvents.RaiseNotificationToast($"Đã ghi thêm vào Sổ Hóa Vàng: {ledger.title}");
+            }
+        }
+
         private List<DialogueLineData> PickOutcomeDialoguesForAction(DecisionAction action, bool isCorrect)
         {
-            if (!isCorrect && CurrentCustomer.outcomeWrongDialogues != null && CurrentCustomer.outcomeWrongDialogues.Count > 0)
+            if (isCorrect &&
+                CurrentCustomer.isNight3SpecialGuest &&
+                !IsExposed &&
+                HasLines(CurrentCustomer.outcomeUnexposedSpecialDialogues))
+            {
+                return CurrentCustomer.outcomeUnexposedSpecialDialogues;
+            }
+
+            // Ưu tiên khớp đúng nhánh thoại của hành động (Refuse / Exorcise / Liberate) cho cả Đúng lẫn Sai
+            switch (action)
+            {
+                case DecisionAction.Refuse:
+                    if (HasLines(CurrentCustomer.outcomeRefuseDialogues)) return CurrentCustomer.outcomeRefuseDialogues;
+                    break;
+
+                case DecisionAction.Exorcise:
+                    if (HasLines(CurrentCustomer.outcomeExorciseDialogues)) return CurrentCustomer.outcomeExorciseDialogues;
+                    break;
+
+                case DecisionAction.Liberate:
+                    if (HasLines(CurrentCustomer.outcomeLiberateDialogues)) return CurrentCustomer.outcomeLiberateDialogues;
+                    break;
+
+                case DecisionAction.ServeOffering:
+                    if (isCorrect && HasLines(CurrentCustomer.outcomeCorrectDialogues)) return CurrentCustomer.outcomeCorrectDialogues;
+                    if (!isCorrect && HasLines(CurrentCustomer.outcomeWrongDialogues)) return CurrentCustomer.outcomeWrongDialogues;
+                    break;
+            }
+
+            if (!isCorrect && HasLines(CurrentCustomer.outcomeWrongDialogues))
             {
                 return CurrentCustomer.outcomeWrongDialogues;
             }
 
-            return action switch
-            {
-                DecisionAction.Refuse when CurrentCustomer.outcomeRefuseDialogues != null && CurrentCustomer.outcomeRefuseDialogues.Count > 0
-                    => CurrentCustomer.outcomeRefuseDialogues,
-                DecisionAction.Exorcise when CurrentCustomer.outcomeExorciseDialogues != null && CurrentCustomer.outcomeExorciseDialogues.Count > 0
-                    => CurrentCustomer.outcomeExorciseDialogues,
-                DecisionAction.Liberate when CurrentCustomer.outcomeLiberateDialogues != null && CurrentCustomer.outcomeLiberateDialogues.Count > 0
-                    => CurrentCustomer.outcomeLiberateDialogues,
-                _ => CurrentCustomer.outcomeCorrectDialogues
-            };
+            return CurrentCustomer.outcomeCorrectDialogues;
+        }
+
+        private static bool HasLines(List<DialogueLineData> lines)
+        {
+            return lines != null && lines.Count > 0;
         }
     }
 }

@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e5bfc03472b25e4a9c86a275d990eb9, type: 3}
+  m_Name: NightConfig_03
+  m_EditorClassIdentifier: 
+  nightNumber: 3
+  lunarDateLabel: "13/7 \xC2m l\u1ECBch"
+  nightTitle: "K\u1EBB Gi\u1EA3 D\u1EA1ng & M\u1EA3nh Nh\u1EADt K\xFD"
+  nightObjectiveHint: "B\u01B0\u1EDBc ngo\u1EB7t c\u1ED1t truy\u1EC7n. \u0110\u1ED9
+    ng\u1EE5y trang c\u1EE7a \xE1c linh t\u0103ng m\u1EA1nh; <b>Ch\xFA B\u1EA3y th\u1EADt
+    (n3_03) gh\xE9 mua l\u1EC5</b> (ph\xE1 th\xF3i quen lu\xF4n T\u1EEB ch\u1ED1i
+    v\xE0 x\xE1c nh\u1EADn \"Ch\xFA B\u1EA3y\" \u0110\xEAm 2 l\xE0 gi\u1EA3!); xu\u1EA5t
+    hi\u1EC7n <b>V\u1ECB Kh\xE1ch \u0110\u1EB7c Bi\u1EC7t (n3_08 \u2013 B\xF3ng Gi\u1EA3
+    \xD4ng N\u1ED9i)</b> mang theo v\u1EADt \xF4ng n\u1ED9i \u0111\u1EC3 l\u1EA1i
+    \u2014 khi <b>v\u1EA1ch tr\u1EA7n th\xE0nh c\xF4ng</b> (\xC9p Khai ho\u1EB7c
+    Tro G\u1EA1o) v\xE0 x\u1EED l\xFD \u0111\xFAng, An thu \u0111\u01B0\u1EE3c <b>Trang
+    Nh\u1EADt K\xFD B\u1ECB X\xE9 c\u1EE7a \xF4ng n\u1ED9i</b> c\xF9ng <b>1 B\xF9a
+    H\u1ED9 Th\xE2n</b>."
+  nightIntroDialogues:
+  - dialogueId: n3_intro_01
+    speakerName: An
+    text: "\u0110\xEAm 13 th\xE1ng B\u1EA3y. M\u01B0a l\u1EA1nh kh\xF4ng ng\u1EDBt,
+      s\u01B0\u01A1ng ngo\xE0i B\u1EBFn C\u0169 tr\u01B0\u1EDDn qua b\u1EADc c\u1EEDa
+      d\xE0y \u0111\u1EB7c nh\u01B0 kh\xF3i."
+    useRevealedPortrait: 0
+    sfxCueName: 
+  - dialogueId: n3_intro_02
+    speakerName: An
+    text: "L\u1EDDi \u0111e d\u1ECDa \u0111\xEAm qua c\u1EE9 v\u0103ng v\u1EB3ng
+      trong \u0111\u1EA7u... N\u1EBFu g\u1EB7p k\u1EBB gi\u1EA3 d\u1EA1ng mang theo
+      \u0111\u1ED3 li\xEAn quan \u0111\u1EBFn \xF4ng n\u1ED9i, ph\u1EA3i d\xF9ng
+      b\xF9a v\u1EA1ch tr\u1EA7n nguy\xEAn h\xECnh tr\u01B0\u1EDBc khi \u0111u\u1ED5i
+      m\u1EDBi mong gi\u1EEF l\u1EA1i \u0111\u01B0\u1EE3c manh m\u1ED1i."
+    useRevealedPortrait: 0
+    sfxCueName: 
+  craftedBoatIntroDialogues: []
+  scapegoatRitualIntroDialogues: []
+  customers:
+  - {fileID: 11400000, guid: 5d8f87ddcfd1e9f4489d8679d72a5d67, type: 2}
+  - {fileID: 11400000, guid: 286bb08e05e2baa479efd52353420e68, type: 2}
+  - {fileID: 11400000, guid: c20befa37b0fc4d4583c2c3ebfaeb919, type: 2}
+  - {fileID: 11400000, guid: a3d5b442e486e69499a6111575a2c918, type: 2}
+  - {fileID: 11400000, guid: bdd9dde7ba760e14482f6355f3af321e, type: 2}
+  - {fileID: 11400000, guid: 3983fc3ff710130498a64b57d4db9f71, type: 2}
+  - {fileID: 11400000, guid: 33ceda0b08a7c6d468250045a6b3e36f, type: 2}
+  - {fileID: 11400000, guid: e446e73cdc5cf864d810c24712d11ee6, type: 2}
+  - {fileID: 11400000, guid: 581d9cc3b1fc1fa41adf4f8d6493e005, type: 2}
+  - {fileID: 11400000, guid: 5a85f9a666dfa4a45ab7088a19974a29, type: 2}
+  ambientLightColor: {r: 0.24, g: 0.29, b: 0.3, a: 1}
+  ambientLightIntensity: 0.465
+  oilLampIntensity: 1.25
+  rainIntensity: 0.6
+  bgmClip: {fileID: 0}
+  ambienceClip: {fileID: 0}
+  hasInterNightShop: 1
+  shopTalismans:
+  - {fileID: 11400000, guid: ebf3ba53e3b50e34498dd9ff50112969, type: 2}
+  - {fileID: 11400000, guid: 025de6fd615f13841afa71b836c13267, type: 2}
+  - {fileID: 11400000, guid: 23b4949c38b1832478d9837f0174e12b, type: 2}
+  - {fileID: 11400000, guid: 996bd34d630b9d14cac4439f7ba8bd3d, type: 2}
+  - {fileID: 11400000, guid: 5b60953f8ba00694f9dd6fa20570af84, type: 2}
+  - {fileID: 11400000, guid: 0fa53190e93784d409ec04758bd80518, type: 2}
+  autoUnlockLedgerEntries: []

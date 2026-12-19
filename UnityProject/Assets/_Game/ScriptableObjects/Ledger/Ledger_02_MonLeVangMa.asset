@@ -23,6 +23,7 @@ MonoBehaviour:
     gi\u1EA3i h\u1EA1n, c\u1EA7u b\xECnh an \u0111\u01B0\u1EDDng xa.\n\n\u2022 <b>\u0110\xE8n
     Hoa \u0110\u0103ng & Th\u1EBB \u0110\xF2:</b> Th\u1EA3 b\u1EBFn s\xF4ng c\u1EA7u
     si\xEAu, soi \u0111\u01B0\u1EDDng cho ng\u01B0\u1EDDi \u0111i s\xF4ng n\u01B0\u1EDBc."
+  epKhaiBonusContent: 
   unlockNight: 1
   unlockedByDefault: 1
   illustration: {fileID: 0}

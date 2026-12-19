@@ -37,6 +37,7 @@ namespace NgaBaHoaVang.UI
         [SerializeField] private GameObject inspectPopupPanel;
         [SerializeField] private TMP_Text inspectPopupTitle;
         [SerializeField] private TMP_Text inspectPopupBody;
+        [SerializeField] private ScrollRect inspectPopupScrollRect;
         [SerializeField] private Button inspectPopupCloseButton;
 
         [Header("Chiếc Đò Giấy ở góc phải quầy")]
@@ -48,6 +49,9 @@ namespace NgaBaHoaVang.UI
 
         private CustomerDataSO _currentCustomer;
         private bool _isRevealed;
+        private bool _hasUsedKinhChieu;
+        private bool _delayHideBoatForScapegoat;
+        private Action _onInspectPopupClosed;
 
         private void Awake()
         {
@@ -63,11 +67,62 @@ namespace NgaBaHoaVang.UI
 
             if (inspectPopupCloseButton != null)
             {
-                inspectPopupCloseButton.onClick.AddListener(HideInspectPopup);
+                inspectPopupCloseButton.onClick.AddListener(OnInspectPopupCloseClicked);
+            }
+
+            if (inspectPopupScrollRect == null && inspectPopupPanel != null)
+            {
+                inspectPopupScrollRect = inspectPopupPanel.GetComponentInChildren<ScrollRect>(true);
             }
 
             HideCustomer();
             HideInspectPopup();
+        }
+
+        private void OnEnable()
+        {
+            GameEvents.OnStoryFlagsChanged += SyncFerryBoatFromStoryFlags;
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.OnStoryFlagsChanged -= SyncFerryBoatFromStoryFlags;
+        }
+
+        private void SyncFerryBoatFromStoryFlags()
+        {
+            if (StoryFlagManager.Instance == null) return;
+            bool boatTaken = !_delayHideBoatForScapegoat && StoryFlagManager.Instance.DidScapegoatRitual;
+            UpdateFerryBoatDisplay(
+                StoryFlagManager.Instance.HasCraftedOffering,
+                StoryFlagManager.Instance.LiberatedFerrySpiritsCount,
+                StoryFlagManager.Instance.TotalFerrySpirits,
+                boatTaken);
+        }
+
+        /// <summary>
+        /// Đánh dấu đã dùng Bùa Kính Chiếu lên khách hiện tại (chỉ khi đó mới cho phép hiển thị dòng [Đã soi rõ] trên vật phẩm quầy).
+        /// </summary>
+        public void MarkKinhChieuInspected()
+        {
+            _hasUsedKinhChieu = true;
+        }
+
+        /// <summary>
+        /// Tạm giữ nguyên hình chiếc đò trên bàn trong lúc phát các dòng đầu của Lễ Thế Mạng Đêm 4, chờ đúng câu n4_c10_scape_03 mới ẩn.
+        /// </summary>
+        public void SetDelayHideBoatForScapegoat(bool delay)
+        {
+            _delayHideBoatForScapegoat = delay;
+        }
+
+        /// <summary>
+        /// Ẩn Chiếc Đò Giấy trên góc bàn khi Thủ phạm Đêm 4 ôm đò bước vào màn mưa.
+        /// </summary>
+        public void RevealBoatTakenByCulprit()
+        {
+            _delayHideBoatForScapegoat = false;
+            SyncFerryBoatFromStoryFlags();
         }
 
         /// <summary>
@@ -77,6 +132,7 @@ namespace NgaBaHoaVang.UI
         {
             _currentCustomer = customer;
             _isRevealed = false;
+            _hasUsedKinhChieu = false;
 
             if (customer == null)
             {
@@ -227,34 +283,82 @@ namespace NgaBaHoaVang.UI
             }
         }
 
-        public void ShowInspectPopup(string title, string description)
+        public void ShowInspectPopup(string title, string description, Action onClosed = null)
         {
-            if (inspectPopupPanel == null) return;
+            if (inspectPopupPanel == null)
+            {
+                onClosed?.Invoke();
+                return;
+            }
+
+            _onInspectPopupClosed = onClosed;
             if (inspectPopupTitle != null) inspectPopupTitle.text = title;
             if (inspectPopupBody != null) inspectPopupBody.text = description;
             inspectPopupPanel.SetActive(true);
+
+            if (inspectPopupScrollRect == null)
+            {
+                inspectPopupScrollRect = inspectPopupPanel.GetComponentInChildren<ScrollRect>(true);
+            }
+
+            if (inspectPopupScrollRect != null)
+            {
+                Canvas.ForceUpdateCanvases();
+                inspectPopupScrollRect.verticalNormalizedPosition = 1f;
+            }
         }
 
         public void HideInspectPopup()
         {
+            _onInspectPopupClosed = null;
             if (inspectPopupPanel != null) inspectPopupPanel.SetActive(false);
         }
 
-        public void UpdateFerryBoatDisplay(bool hasCraftedLiberationBoat, int liberatedCount, int totalFerrySpirits)
+        private void OnInspectPopupCloseClicked()
         {
-            if (ferryBoatStatusText != null)
+            Action callback = _onInspectPopupClosed;
+            _onInspectPopupClosed = null;
+            if (inspectPopupPanel != null) inspectPopupPanel.SetActive(false);
+            callback?.Invoke();
+        }
+
+        public void UpdateFerryBoatDisplay(
+            bool hasCraftedLiberationBoat,
+            int liberatedCount,
+            int totalFerrySpirits,
+            bool boatTakenByCulprit = false)
+        {
+            if (boatTakenByCulprit)
             {
-                ferryBoatStatusText.text = hasCraftedLiberationBoat
-                    ? $"Đò Siêu Thoát ({liberatedCount}/{totalFerrySpirits})"
-                    : "Đò Giấy Không Người";
+                if (ferryBoatImage != null) ferryBoatImage.gameObject.SetActive(false);
+                if (ferryBoatStatusText != null) ferryBoatStatusText.text = "Góc bàn trống (Đã giao Đò)";
+
+                for (int i = 0; i < liberatedSpiritLights.Count; i++)
+                {
+                    if (liberatedSpiritLights[i] != null)
+                    {
+                        liberatedSpiritLights[i].SetActive(false);
+                    }
+                }
+                return;
             }
 
             if (ferryBoatImage != null)
             {
+                ferryBoatImage.gameObject.SetActive(true);
                 ferryBoatImage.color = hasCraftedLiberationBoat
                     ? new Color(0.96f, 0.86f, 0.56f, 1f)
                     : new Color(0.75f, 0.72f, 0.65f, 0.92f);
             }
+
+            if (ferryBoatStatusText != null)
+            {
+                ferryBoatStatusText.text = hasCraftedLiberationBoat
+                    ? "Đò Siêu Thoát"
+                    : "Đò Giấy Không Người";
+            }
+
+            EnsureSpiritLightCapacity(totalFerrySpirits);
 
             for (int i = 0; i < liberatedSpiritLights.Count; i++)
             {
@@ -262,6 +366,43 @@ namespace NgaBaHoaVang.UI
                 {
                     liberatedSpiritLights[i].SetActive(hasCraftedLiberationBoat && i < liberatedCount);
                 }
+            }
+        }
+
+        /// <summary>
+        /// Tự mở rộng số đốm sáng trên Chiếc Đò Siêu Thoát nếu Đêm 5 có nhiều hơn 3 Oán linh Bến Cũ.
+        /// </summary>
+        private void EnsureSpiritLightCapacity(int requiredCount)
+        {
+            if (requiredCount <= liberatedSpiritLights.Count || liberatedSpiritLights.Count == 0) return;
+
+            GameObject template = liberatedSpiritLights[0];
+            if (template == null || template.transform.parent == null) return;
+
+            while (liberatedSpiritLights.Count < requiredCount)
+            {
+                GameObject clone = Instantiate(template, template.transform.parent);
+                clone.name = $"SpiritOrb_{liberatedSpiritLights.Count + 1}";
+                clone.SetActive(false);
+                liberatedSpiritLights.Add(clone);
+            }
+
+            // Sắp xếp đều các đốm sáng dọc thân Chiếc Đò Siêu Thoát
+            int count = liberatedSpiritLights.Count;
+            float spanStart = 0.14f;
+            float spanEnd = 0.86f;
+            float step = count > 1 ? (spanEnd - spanStart) / (count - 1) : 0f;
+            float orbWidth = Mathf.Min(0.08f, 0.56f / count);
+
+            for (int i = 0; i < count; i++)
+            {
+                RectTransform rt = liberatedSpiritLights[i]?.GetComponent<RectTransform>();
+                if (rt == null) continue;
+                float centerX = count > 1 ? spanStart + i * step : 0.5f;
+                rt.anchorMin = new Vector2(centerX - orbWidth * 0.5f, 0.55f);
+                rt.anchorMax = new Vector2(centerX + orbWidth * 0.5f, 0.75f);
+                rt.offsetMin = Vector2.zero;
+                rt.offsetMax = Vector2.zero;
             }
         }
 
@@ -277,7 +418,8 @@ namespace NgaBaHoaVang.UI
             AudioManager.Instance?.PlaySfx("ui_click", 0.7f);
 
             string desc = _currentCustomer.counterItemDescription;
-            if (_isRevealed && _currentCustomer.hiddenClues != null && _currentCustomer.hiddenClues.Count > 0)
+            // Chỉ hiển thị chi tiết [Đã soi rõ] khi người chơi THỰC SỰ đã dùng Bùa Kính Chiếu
+            if (_hasUsedKinhChieu && _currentCustomer.hiddenClues != null && _currentCustomer.hiddenClues.Count > 0)
             {
                 desc += $"\n\n<color=#B83227>[Đã soi rõ] {_currentCustomer.hiddenClues[0].clueDescription}</color>";
             }
