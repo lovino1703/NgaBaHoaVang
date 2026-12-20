@@ -687,16 +687,25 @@ namespace NgaBaHoaVang.Editor
         {
             CustomerStageUI stageUI = parent.gameObject.AddComponent<CustomerStageUI>();
 
-            // Bóng trên vách
+            // Bóng sau lưng bên phải nhân vật (bọc RectMask2D trùng lòng cửa sổ, đứng TRƯỚC CustomerRoot để nhân vật che phần lớn thân bóng)
+            GameObject shadowMaskObj = new GameObject("WallShadowMask", typeof(RectTransform), typeof(RectMask2D));
+            shadowMaskObj.transform.SetParent(parent, false);
+            RectTransform shadowMaskRt = shadowMaskObj.GetComponent<RectTransform>();
+            shadowMaskRt.anchorMin = new Vector2(0.345f, 0.442f);
+            shadowMaskRt.anchorMax = new Vector2(0.654f, 0.794f);
+            shadowMaskRt.offsetMin = Vector2.zero;
+            shadowMaskRt.offsetMax = Vector2.zero;
+
             GameObject shadowObj = new GameObject("WallShadow", typeof(RectTransform), typeof(Image));
-            shadowObj.transform.SetParent(parent, false);
+            shadowObj.transform.SetParent(shadowMaskRt, false);
             RectTransform shadowRt = shadowObj.GetComponent<RectTransform>();
-            shadowRt.anchorMin = new Vector2(0.56f, 0.38f);
-            shadowRt.anchorMax = new Vector2(0.72f, 0.84f);
+            shadowRt.anchorMin = new Vector2(0.453f, 0.00f);
+            shadowRt.anchorMax = new Vector2(0.948f, 1.00f);
             shadowRt.offsetMin = Vector2.zero;
             shadowRt.offsetMax = Vector2.zero;
             Image shadowImg = shadowObj.GetComponent<Image>();
             shadowImg.preserveAspect = true;
+            shadowImg.raycastTarget = false;
 
             // Khung chân dung khách (có Button để bấm vào xem lại lời thoại)
             GameObject customerRoot = new GameObject("CustomerRoot", typeof(RectTransform));
@@ -749,25 +758,35 @@ namespace NgaBaHoaVang.Editor
             DisableRaycastRecursive(shadowBanner.gameObject);
 
             // Vật phẩm trên mặt bàn
-            Button itemBtn = CreateButton("CounterItemSlot", parent, new Color(0.18f, 0.13f, 0.09f, 0.92f), uiFont, "", 18, ColDoPaper,
-                new Vector2(0.41f, 0.22f), new Vector2(0.59f, 0.35f));
+            Button itemBtn = CreateButton("CounterItemSlot", parent, new Color(0.14f, 0.10f, 0.08f, 0.90f), uiFont, "", 17, ColDoPaper,
+                new Vector2(0.395f, 0.280f), new Vector2(0.605f, 0.382f));
             Image itemImg = itemBtn.GetComponent<Image>();
+            itemImg.preserveAspect = false;
             TMP_Text itemLabel = itemBtn.GetComponentInChildren<TMP_Text>();
-            itemLabel.alignment = TextAlignmentOptions.Bottom;
-            itemLabel.margin = new Vector4(6, 6, 6, 8);
+            RectTransform itemLblRt = itemLabel.GetComponent<RectTransform>();
+            itemLblRt.anchorMin = new Vector2(0.05f, 0.10f);
+            itemLblRt.anchorMax = new Vector2(0.95f, 0.90f);
+            itemLblRt.offsetMin = Vector2.zero;
+            itemLblRt.offsetMax = Vector2.zero;
+            itemLabel.alignment = TextAlignmentOptions.Center;
+            itemLabel.enableWordWrapping = true;
+            itemLabel.enableAutoSizing = true;
+            itemLabel.fontSizeMin = 13f;
+            itemLabel.fontSizeMax = 18f;
+            itemLabel.margin = new Vector4(6, 4, 6, 4);
 
             // Chiếc Đò Giấy ở góc phải mặt bàn
             RectTransform boatSlot = CreatePanel("FerryBoatSlot", parent, new Color(0.16f, 0.13f, 0.10f, 0.88f));
-            boatSlot.anchorMin = new Vector2(0.78f, 0.22f);
-            boatSlot.anchorMax = new Vector2(0.96f, 0.35f);
+            boatSlot.anchorMin = new Vector2(0.77f, 0.275f);
+            boatSlot.anchorMax = new Vector2(0.96f, 0.415f);
             boatSlot.offsetMin = Vector2.zero;
             boatSlot.offsetMax = Vector2.zero;
 
             GameObject boatImgObj = new GameObject("BoatImage", typeof(RectTransform), typeof(Image));
             boatImgObj.transform.SetParent(boatSlot, false);
             RectTransform boatImgRt = boatImgObj.GetComponent<RectTransform>();
-            boatImgRt.anchorMin = new Vector2(0.10f, 0.28f);
-            boatImgRt.anchorMax = new Vector2(0.90f, 0.94f);
+            boatImgRt.anchorMin = new Vector2(0.08f, 0.22f);
+            boatImgRt.anchorMax = new Vector2(0.92f, 0.98f);
             boatImgRt.offsetMin = Vector2.zero;
             boatImgRt.offsetMax = Vector2.zero;
             Image boatImg = boatImgObj.GetComponent<Image>();
@@ -775,30 +794,56 @@ namespace NgaBaHoaVang.Editor
             boatImg.preserveAspect = true;
 
             TMP_Text boatStatusText = CreateText("BoatStatusText", boatSlot, uiFont, "Đò Giấy Không Người", 17, ColDoPaper, TextAlignmentOptions.Center,
-                new Vector2(0.02f, 0.02f), new Vector2(0.98f, 0.28f));
+                new Vector2(0.02f, 0.00f), new Vector2(0.98f, 0.22f));
 
+            Vector2[] fourOrbCenters =
+            {
+                new Vector2(0.375f, 0.61f),
+                new Vector2(0.465f, 0.67f),
+                new Vector2(0.555f, 0.76f),
+                new Vector2(0.640f, 0.71f)
+            };
+            const float orbW = 0.080f;
+            const float orbH = 0.200f;
             var spiritLights = new List<GameObject>();
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < fourOrbCenters.Length; i++)
             {
                 RectTransform orb = CreatePanel($"SpiritOrb_{i + 1}", boatSlot, ColWarmGold);
-                float x = 0.25f + i * 0.22f;
-                orb.anchorMin = new Vector2(x, 0.55f);
-                orb.anchorMax = new Vector2(x + 0.08f, 0.75f);
+                Vector2 c = fourOrbCenters[i];
+                orb.anchorMin = new Vector2(c.x - orbW * 0.5f, c.y - orbH * 0.5f);
+                orb.anchorMax = new Vector2(c.x + orbW * 0.5f, c.y + orbH * 0.5f);
                 orb.offsetMin = Vector2.zero;
                 orb.offsetMax = Vector2.zero;
                 orb.gameObject.SetActive(false);
                 spiritLights.Add(orb.gameObject);
             }
 
-            // Popup xem chi tiết vật phẩm / xem lại toàn bộ lời thoại khách (có ScrollRect + RectMask2D chống tràn chữ)
-            RectTransform inspectPopup = CreatePanel("InspectPopup", parent, new Color(0.09f, 0.08f, 0.08f, 0.96f));
-            inspectPopup.anchorMin = new Vector2(0.24f, 0.24f);
-            inspectPopup.anchorMax = new Vector2(0.76f, 0.80f);
+            // Popup xem chi tiết vật phẩm / xem lại toàn bộ lời thoại khách (có nền mờ chặn bấm xuyên + ảnh minh họa tùy chọn + ScrollRect)
+            Transform canvasRoot = parent.parent != null ? parent.parent : parent;
+            RectTransform inspectOverlay = CreatePanel("InspectPopupOverlay", canvasRoot, new Color(0f, 0f, 0f, 0.65f));
+            StretchFull(inspectOverlay);
+            RectTransform inspectPopup = CreatePanel("InspectPopup", inspectOverlay, new Color(0.09f, 0.08f, 0.08f, 0.96f));
+            inspectPopup.anchorMin = new Vector2(0.24f, 0.20f);
+            inspectPopup.anchorMax = new Vector2(0.76f, 0.84f);
             inspectPopup.offsetMin = Vector2.zero;
             inspectPopup.offsetMax = Vector2.zero;
 
             TMP_Text inspectTitle = CreateText("Title", inspectPopup, boldFont, "Chi tiết", 26, ColWarmGold, TextAlignmentOptions.Left,
                 new Vector2(0.05f, 0.84f), new Vector2(0.83f, 0.96f));
+
+            GameObject inspectIllusObj = new GameObject("InspectIllustration", typeof(RectTransform), typeof(Image));
+            inspectIllusObj.transform.SetParent(inspectPopup, false);
+            RectTransform inspectIllusRt = inspectIllusObj.GetComponent<RectTransform>();
+            inspectIllusRt.anchorMin = new Vector2(0.08f, 0.47f);
+            inspectIllusRt.anchorMax = new Vector2(0.92f, 0.81f);
+            inspectIllusRt.offsetMin = Vector2.zero;
+            inspectIllusRt.offsetMax = Vector2.zero;
+            Image inspectIllusImg = inspectIllusObj.GetComponent<Image>();
+            inspectIllusImg.color = Color.white;
+            inspectIllusImg.preserveAspect = true;
+            inspectIllusImg.raycastTarget = false;
+            inspectIllusObj.SetActive(false);
+
             ScrollRect inspectScroll = CreateScrollableTextArea(
                 "BodyScrollView",
                 inspectPopup,
@@ -825,9 +870,10 @@ namespace NgaBaHoaVang.Editor
             SetPrivateField(stageUI, "counterItemButton", itemBtn);
             SetPrivateField(stageUI, "counterItemImage", itemImg);
             SetPrivateField(stageUI, "counterItemLabelText", itemLabel);
-            SetPrivateField(stageUI, "inspectPopupPanel", inspectPopup.gameObject);
+            SetPrivateField(stageUI, "inspectPopupPanel", inspectOverlay.gameObject);
             SetPrivateField(stageUI, "inspectPopupTitle", inspectTitle);
             SetPrivateField(stageUI, "inspectPopupBody", inspectBody);
+            SetPrivateField(stageUI, "inspectPopupIllustration", inspectIllusImg);
             SetPrivateField(stageUI, "inspectPopupScrollRect", inspectScroll);
             SetPrivateField(stageUI, "inspectPopupCloseButton", inspectClose);
             SetPrivateField(stageUI, "ferryBoatImage", boatImg);
@@ -860,7 +906,7 @@ namespace NgaBaHoaVang.Editor
             listObj.transform.SetParent(tray, false);
             RectTransform listRt = listObj.GetComponent<RectTransform>();
             listRt.anchorMin = new Vector2(0.04f, 0.34f);
-            listRt.anchorMax = new Vector2(0.96f, 0.885f);
+            listRt.anchorMax = new Vector2(0.96f, 0.910f);
             listRt.offsetMin = Vector2.zero;
             listRt.offsetMax = Vector2.zero;
 
@@ -962,16 +1008,28 @@ namespace NgaBaHoaVang.Editor
             vlg.childForceExpandWidth = true;
             vlg.childForceExpandHeight = false;
 
-            // Template 1 dòng sản phẩm bùa
+            // Template 1 dòng sản phẩm bùa (có IconImage hiển thị Tal_01..06)
             RectTransform rowTpl = CreatePanel("ShopRowTemplate", listPanel, new Color(0.20f, 0.16f, 0.13f, 0.96f));
             LayoutElement rowLe = rowTpl.gameObject.AddComponent<LayoutElement>();
             rowLe.minHeight = 72f;
             rowLe.preferredHeight = 72f;
 
+            GameObject shopIconObj = new GameObject("IconImage", typeof(RectTransform), typeof(Image));
+            shopIconObj.transform.SetParent(rowTpl, false);
+            RectTransform shopIconRt = shopIconObj.GetComponent<RectTransform>();
+            shopIconRt.anchorMin = new Vector2(0.015f, 0.10f);
+            shopIconRt.anchorMax = new Vector2(0.075f, 0.90f);
+            shopIconRt.offsetMin = Vector2.zero;
+            shopIconRt.offsetMax = Vector2.zero;
+            Image shopIconImg = shopIconObj.GetComponent<Image>();
+            shopIconImg.color = Color.white;
+            shopIconImg.preserveAspect = true;
+            shopIconImg.raycastTarget = false;
+
             CreateText("NameText", rowTpl, boldFont, "Bùa Kính Chiếu", 20, ColWarmGold, TextAlignmentOptions.MidlineLeft,
-                new Vector2(0.02f, 0.10f), new Vector2(0.23f, 0.90f));
+                new Vector2(0.085f, 0.10f), new Vector2(0.25f, 0.90f));
             CreateText("DescText", rowTpl, serifFont, "Mô tả tác dụng lá bùa.", 16, ColDoPaper, TextAlignmentOptions.MidlineLeft,
-                new Vector2(0.24f, 0.08f), new Vector2(0.60f, 0.92f));
+                new Vector2(0.26f, 0.08f), new Vector2(0.60f, 0.92f));
             CreateText("StockOwnedText", rowTpl, uiFont, "Trong túi: 0 • Còn lượt: 2/2", 16, ColDoPaper, TextAlignmentOptions.Center,
                 new Vector2(0.61f, 0.10f), new Vector2(0.81f, 0.90f));
             CreateButton("BuyButton", rowTpl, ColVermilion, boldFont, "Chế tạo (15 HH)", 17, Color.white,
@@ -1012,7 +1070,7 @@ namespace NgaBaHoaVang.Editor
         private static DecisionPanelUI BuildDecisionPanelUI(Transform parent, TMP_FontAsset boldFont, TMP_FontAsset uiFont)
         {
             RectTransform root = CreatePanel("DecisionPanel_Right", parent, new Color(0.14f, 0.11f, 0.09f, 0.92f));
-            root.anchorMin = new Vector2(0.76f, 0.37f);
+            root.anchorMin = new Vector2(0.76f, 0.41f);
             root.anchorMax = new Vector2(0.98f, 0.88f);
             root.offsetMin = Vector2.zero;
             root.offsetMax = Vector2.zero;
@@ -1139,77 +1197,114 @@ namespace NgaBaHoaVang.Editor
             LedgerUI ui = overlay.gameObject.AddComponent<LedgerUI>();
 
             RectTransform book = CreatePanel("SoHoaVangBook", overlay, ColDoPaper);
-            book.anchorMin = new Vector2(0.12f, 0.11f);
-            book.anchorMax = new Vector2(0.88f, 0.89f);
+            book.anchorMin = new Vector2(0.11f, 0.08f);
+            book.anchorMax = new Vector2(0.89f, 0.86f);
             book.offsetMin = Vector2.zero;
             book.offsetMax = Vector2.zero;
 
             RectTransform header = CreatePanel("BookHeader", book, ColWoodDark);
-            header.anchorMin = new Vector2(0f, 0.88f);
-            header.anchorMax = new Vector2(1f, 1f);
+            header.anchorMin = new Vector2(0.052f, 0.912f);
+            header.anchorMax = new Vector2(0.948f, 1.015f);
             header.offsetMin = Vector2.zero;
             header.offsetMax = Vector2.zero;
 
-            CreateText("BookTitle", header, boldFont, "SỔ HÓA VÀNG", 30, ColDoPaper, TextAlignmentOptions.Left,
-                new Vector2(0.03f, 0.1f), new Vector2(0.32f, 0.9f));
-            Button closeBtn = CreateButton("CloseBookBtn", header, ColVermilion, boldFont, "Đóng Sổ (X)", 19, Color.white,
-                new Vector2(0.84f, 0.16f), new Vector2(0.98f, 0.84f));
+            CreateText("BookTitle", header, boldFont, "SỔ HÓA VÀNG", 26, ColDoPaper, TextAlignmentOptions.Left,
+                new Vector2(0.02f, 0.10f), new Vector2(0.28f, 0.90f));
+            Button closeBtn = CreateButton("CloseBookBtn", header, ColVermilion, boldFont, "Đóng Sổ (X)", 18, Color.white,
+                new Vector2(0.83f, 0.16f), new Vector2(0.98f, 0.84f));
 
-            Button tab1 = CreateButton("Tab_Rules", header, ColVermilion, uiFont, "Phong tục & Lễ", 18, Color.white,
-                new Vector2(0.33f, 0.16f), new Vector2(0.49f, 0.84f));
-            Button tab2 = CreateButton("Tab_Signs", header, ColWoodDark, uiFont, "Âm Dương", 18, Color.white,
-                new Vector2(0.50f, 0.16f), new Vector2(0.65f, 0.84f));
-            Button tab3 = CreateButton("Tab_Journal", header, ColWoodDark, uiFont, "Ghi chép & Vật chứng", 18, Color.white,
-                new Vector2(0.66f, 0.16f), new Vector2(0.83f, 0.84f));
+            Button tab1 = CreateButton("Tab_Rules", header, ColVermilion, uiFont, "Phong tục & Lễ", 17, Color.white,
+                new Vector2(0.29f, 0.16f), new Vector2(0.46f, 0.84f));
+            Button tab2 = CreateButton("Tab_Signs", header, ColWoodDark, uiFont, "Âm Dương", 17, Color.white,
+                new Vector2(0.47f, 0.16f), new Vector2(0.62f, 0.84f));
+            Button tab3 = CreateButton("Tab_Journal", header, ColWoodDark, uiFont, "Ghi chép & Vật chứng", 17, Color.white,
+                new Vector2(0.63f, 0.16f), new Vector2(0.82f, 0.84f));
 
-            // Trang trái: sửa dứt điểm lỗi chồng dòng bằng childControlHeight = true + LayoutElement minHeight = 64
+            // Trang trái: nằm gọn trong viền đỏ trang trái, có RectMask2D + ScrollRect tránh tràn khi mở nhiều mục
             RectTransform leftPage = CreatePanel("LeftPage", book, ColDoPaperDark);
-            leftPage.anchorMin = new Vector2(0.02f, 0.04f);
-            leftPage.anchorMax = new Vector2(0.37f, 0.85f);
+            leftPage.anchorMin = new Vector2(0.125f, 0.195f);
+            leftPage.anchorMax = new Vector2(0.448f, 0.805f);
             leftPage.offsetMin = Vector2.zero;
             leftPage.offsetMax = Vector2.zero;
+            leftPage.gameObject.AddComponent<RectMask2D>();
 
-            GameObject listObj = new GameObject("EntryList", typeof(RectTransform), typeof(VerticalLayoutGroup));
+            GameObject listObj = new GameObject("EntryList", typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
             listObj.transform.SetParent(leftPage, false);
             RectTransform listRt = listObj.GetComponent<RectTransform>();
-            StretchFull(listRt);
+            listRt.anchorMin = new Vector2(0f, 1f);
+            listRt.anchorMax = new Vector2(1f, 1f);
+            listRt.pivot = new Vector2(0.5f, 1f);
+            listRt.offsetMin = Vector2.zero;
+            listRt.offsetMax = Vector2.zero;
             VerticalLayoutGroup vlg = listObj.GetComponent<VerticalLayoutGroup>();
-            vlg.padding = new RectOffset(14, 14, 16, 16);
-            vlg.spacing = 12f;
+            vlg.padding = new RectOffset(8, 8, 8, 8);
+            vlg.spacing = 8f;
             vlg.childAlignment = TextAnchor.UpperCenter;
             vlg.childControlWidth = true;
             vlg.childControlHeight = true;
             vlg.childForceExpandWidth = true;
             vlg.childForceExpandHeight = false;
+            ContentSizeFitter listFitter = listObj.GetComponent<ContentSizeFitter>();
+            listFitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+            listFitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-            Button entryTemplate = CreateButton("EntryBtnTemplate", leftPage, new Color(0.24f, 0.19f, 0.14f, 0.94f), uiFont, "Mục ghi chép", 20, ColDoPaper,
+            ScrollRect leftScroll = leftPage.gameObject.AddComponent<ScrollRect>();
+            leftScroll.content = listRt;
+            leftScroll.viewport = leftPage;
+            leftScroll.horizontal = false;
+            leftScroll.vertical = true;
+            leftScroll.movementType = ScrollRect.MovementType.Clamped;
+            leftScroll.scrollSensitivity = 30f;
+
+            Button entryTemplate = CreateButton("EntryBtnTemplate", leftPage, new Color(0.24f, 0.19f, 0.14f, 0.94f), uiFont, "Mục ghi chép", 17, ColDoPaper,
                 Vector2.zero, Vector2.one);
             TMP_Text entryLabel = entryTemplate.GetComponentInChildren<TMP_Text>();
             entryLabel.alignment = TextAlignmentOptions.MidlineLeft;
-            entryLabel.margin = new Vector4(14, 4, 10, 4);
+            entryLabel.enableWordWrapping = true;
+            entryLabel.enableAutoSizing = true;
+            entryLabel.fontSizeMin = 13f;
+            entryLabel.fontSizeMax = 17f;
+            entryLabel.margin = new Vector4(10, 4, 8, 4);
             LayoutElement le = entryTemplate.gameObject.AddComponent<LayoutElement>();
-            le.minHeight = 64f;
-            le.preferredHeight = 64f;
+            le.minHeight = 56f;
+            le.preferredHeight = 56f;
             entryTemplate.gameObject.SetActive(false);
 
-            // Trang phải: Nội dung chi tiết (có ScrollRect + RectMask2D cho các mục dài như Ledger_10, Ledger_12)
+            // Trang phải: Nội dung chi tiết (nằm gọn trong viền đỏ trang phải, tách hẳn gáy sổ, có ScrollRect + RectMask2D)
             RectTransform rightPage = CreatePanel("RightPage", book, new Color(0.94f, 0.89f, 0.74f, 1f));
-            rightPage.anchorMin = new Vector2(0.39f, 0.04f);
-            rightPage.anchorMax = new Vector2(0.98f, 0.85f);
+            rightPage.anchorMin = new Vector2(0.552f, 0.195f);
+            rightPage.anchorMax = new Vector2(0.875f, 0.805f);
             rightPage.offsetMin = Vector2.zero;
             rightPage.offsetMax = Vector2.zero;
 
-            TMP_Text detailTitle = CreateText("DetailTitle", rightPage, boldFont, "", 30, ColVermilion, TextAlignmentOptions.Left,
-                new Vector2(0.05f, 0.83f), new Vector2(0.95f, 0.95f));
+            TMP_Text detailTitle = CreateText("DetailTitle", rightPage, boldFont, "", 23, ColVermilion, TextAlignmentOptions.MidlineLeft,
+                new Vector2(0.03f, 0.83f), new Vector2(0.97f, 0.98f));
+            detailTitle.enableWordWrapping = true;
+            detailTitle.enableAutoSizing = true;
+            detailTitle.fontSizeMin = 17f;
+            detailTitle.fontSizeMax = 23f;
+            GameObject detailIllusObj = new GameObject("DetailIllustration", typeof(RectTransform), typeof(Image));
+            detailIllusObj.transform.SetParent(rightPage, false);
+            RectTransform detailIllusRt = detailIllusObj.GetComponent<RectTransform>();
+            detailIllusRt.anchorMin = new Vector2(0.06f, 0.48f);
+            detailIllusRt.anchorMax = new Vector2(0.94f, 0.81f);
+            detailIllusRt.offsetMin = Vector2.zero;
+            detailIllusRt.offsetMax = Vector2.zero;
+            Image detailIllusImg = detailIllusObj.GetComponent<Image>();
+            detailIllusImg.color = Color.white;
+            detailIllusImg.preserveAspect = true;
+            detailIllusImg.raycastTarget = false;
+            detailIllusObj.SetActive(false);
+
             ScrollRect detailScroll = CreateScrollableTextArea(
                 "DetailBodyScrollView",
                 rightPage,
                 serifFont,
-                23,
+                19,
                 ColInkBlack,
-                8f,
-                new Vector2(0.05f, 0.06f),
-                new Vector2(0.95f, 0.80f),
+                6f,
+                new Vector2(0.03f, 0.03f),
+                new Vector2(0.97f, 0.81f),
                 out TMP_Text detailBody);
 
             SetPrivateField(ui, "rootPanel", overlay.gameObject);
@@ -1222,6 +1317,7 @@ namespace NgaBaHoaVang.Editor
             SetPrivateField(ui, "detailTitleText", detailTitle);
             SetPrivateField(ui, "detailBodyText", detailBody);
             SetPrivateField(ui, "detailScrollRect", detailScroll);
+            SetPrivateField(ui, "detailIllustration", detailIllusImg);
 
             return ui;
         }
@@ -1296,13 +1392,14 @@ namespace NgaBaHoaVang.Editor
             TMP_Text titleText = CreateText("NightTitleText", topBar, uiFont, "Mở Cửa Tiệm", 18, ColDoPaper, TextAlignmentOptions.Center,
                 new Vector2(0.37f, 0.06f), new Vector2(0.66f, 0.48f));
 
-            // Nhãn Bùa Hộ Thân
+            // Nhãn Bùa Hộ Thân (ẩn mặc định theo thiết kế UI mới — dùng bùa dán dưới bàn & ô trong khay bùa)
             RectTransform shieldBadge = CreatePanel("HoThanBadge", topBar, new Color(0.60f, 0.42f, 0.12f, 1f));
             shieldBadge.anchorMin = new Vector2(0.71f, 0.20f);
             shieldBadge.anchorMax = new Vector2(0.81f, 0.80f);
             shieldBadge.offsetMin = Vector2.zero;
             shieldBadge.offsetMax = Vector2.zero;
             CreateText("ShieldTxt", shieldBadge, uiFont, "Hộ Thân: Bật", 16, Color.white, TextAlignmentOptions.Center, Vector2.zero, Vector2.one);
+            shieldBadge.gameObject.SetActive(false);
 
             // Nút Sổ Hóa Vàng + chấm đỏ chưa đọc
             Button ledgerBtn = CreateButton("OpenLedgerBtn", topBar, ColWoodDark, boldFont, "Sổ Hóa Vàng", 20, ColDoPaper,

@@ -67,7 +67,7 @@ namespace NgaBaHoaVang.Data
     public enum ShadowType
     {
         Normal,             // Bóng người thường rõ nét
-        FaintSpirit,        // Bóng mờ nhẹ (vong linh thiện)
+        FaintSpirit,        // Bóng mờ nhẹ (vong linh thiện / oán linh Bến Cũ)
         DistortedOrNone     // Bóng méo mó hoặc không có bóng (ác linh / giả dạng)
     }
 

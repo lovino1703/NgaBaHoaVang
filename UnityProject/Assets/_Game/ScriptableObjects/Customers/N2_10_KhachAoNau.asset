@@ -20,9 +20,9 @@ MonoBehaviour:
     c\xE0i c\xFAc k\xEDn c\u1ED5, \u0111\u1EE9ng khoanh tay ngay ng\u1EAFn ngo\xE0i
     b\u1EADc c\u1EEDa, m\u1EC9m c\u01B0\u1EDDi nh\u1EB9 nh\u01B0ng \xE1nh m\u1EAFt
     r\u1EA5t \xEDt ch\u1EDBp."
-  baseSprite: {fileID: 21300000, guid: 8efbfcc4572a6334a8231ae203079b8e, type: 3}
-  revealedSprite: {fileID: 21300000, guid: d9ed980d19eea414cb4d7eb36306f6f6, type: 3}
-  shadowSprite: {fileID: 21300000, guid: f42f676be80c6eb449633c835c8fd32b, type: 3}
+  baseSprite: {fileID: 21300000, guid: ed28d59d66ee52f45adaec0be4b353ea, type: 3}
+  revealedSprite: {fileID: 21300000, guid: 58f5c175997acbf468abe2dc24d13ef4, type: 3}
+  shadowSprite: {fileID: 21300000, guid: d6002b4f541b4d54690e992ce050eff1, type: 3}
   shadowType: 2
   shadowDescription: "Tr\xEAn v\xE1ch t\u01B0\u1EDDng hi\u1EC7n ra m\u1ED9t b\xF3ng
     ng\u01B0\u1EDDi treo ng\u01B0\u1EE3c \u0111\u1EA7u, \u0111\xF4i c\xE1nh tay \u0111en
@@ -32,7 +32,7 @@ MonoBehaviour:
     g\u1ECDn tr\xEAn m\u1EB7t b\xE0n, nh\xECn b\u1EB1ng m\u1EAFt th\u01B0\u1EDDng
     kh\xF3 ph\xE2n bi\u1EC7t v\u1EDBi ti\u1EC1n \u01B0\u1EDBt m\u01B0a c\u1EE7a kh\xE1ch
     s\u1ED1ng."
-  counterItemSprite: {fileID: 21300000, guid: df8f11ed9c9f9f645bc40eb93caeb082, type: 3}
+  counterItemSprite: {fileID: 0}
   revealedCounterItemSprite: {fileID: 0}
   hiddenClues:
   - clueId: n2_10_clue

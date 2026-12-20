@@ -19,9 +19,9 @@ MonoBehaviour:
     b\xE0 ba s\u1EDDn vai, n\xE1ch k\u1EB9p c\xE2y \u0111\xE0n nh\u1ECB c\u0169 \u0111\xE3
     \u0111\u1EE9t m\u1EA5t m\u1ED9t d\xE2y, n\u01B0\u1EDBc da t\xE1i xanh nh\u1EB9
     nh\u01B0ng n\u1EE5 c\u01B0\u1EDDi hi\u1EC1n h\u1EADu ch\u1EA5t ph\xE1c."
-  baseSprite: {fileID: 21300000, guid: c58836e5eeb00204d8ee0951b2945834, type: 3}
-  revealedSprite: {fileID: 21300000, guid: c58836e5eeb00204d8ee0951b2945834, type: 3}
-  shadowSprite: {fileID: 21300000, guid: e3716b7ca21b44b469fbdabe3aa59322, type: 3}
+  baseSprite: {fileID: 21300000, guid: bbaa5729c336a3444a297e6559dc2a73, type: 3}
+  revealedSprite: {fileID: 21300000, guid: bbaa5729c336a3444a297e6559dc2a73, type: 3}
+  shadowSprite: {fileID: 21300000, guid: 81e56feb57d29fe4ab3dc2f7b6705ae0, type: 3}
   shadowType: 1
   shadowDescription: "B\xF3ng ng\u01B0\u1EDDi \xF4m c\xE2y \u0111\xE0n nh\u1ECB m\u1EDD
     nh\u1EA1t nh\u01B0 l\xE0n s\u01B0\u01A1ng \u0111\xEAm \u2014 Vong linh thi\u1EC7n."
@@ -29,7 +29,7 @@ MonoBehaviour:
   counterItemDescription: "M\xE1t l\u1EA1nh nh\u01B0 s\u01B0\u01A1ng \u0111\xEAm
     nh\u01B0ng thoang tho\u1EA3ng m\xF9i g\u1ED7 th\xF4ng th\u01A1m d\u1ECBu, s\u1EA1ch
     tinh."
-  counterItemSprite: {fileID: 21300000, guid: df8f11ed9c9f9f645bc40eb93caeb082, type: 3}
+  counterItemSprite: {fileID: 0}
   revealedCounterItemSprite: {fileID: 0}
   hiddenClues:
   - clueId: n3_07_clue

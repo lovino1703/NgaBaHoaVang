@@ -268,7 +268,7 @@ namespace NgaBaHoaVang.Editor
             CreateText("GameTitle", innerFrame, boldFont, "NGÃ BA HÓA VÀNG", 64, ColWarmGold, TextAlignmentOptions.Center,
                 new Vector2(0.08f, 0.75f), new Vector2(0.92f, 0.92f));
             CreateText("GameSubtitle", innerFrame, serifFont, "Năm đêm cuối tháng Bảy âm lịch • Tiệm vàng mã cuối ngõ sát Bến Cũ", 24, ColDoPaper,
-                TextAlignmentOptions.Center, new Vector2(0.10f, 0.69f), new Vector2(0.90f, 0.76f));
+                TextAlignmentOptions.Center, new Vector2(0.10f, 0.64f), new Vector2(0.90f, 0.71f));
 
             // Cột 5 nút điều hướng chính
             Button btnNewGame = CreateButton("Btn_NewGame", innerFrame, ColVermilion, boldFont, "Chơi Mới", 26, Color.white,

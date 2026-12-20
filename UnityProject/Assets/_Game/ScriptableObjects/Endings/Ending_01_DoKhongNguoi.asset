@@ -22,21 +22,21 @@ MonoBehaviour:
     cu\u1ED1n v\xE0o m\xE0n s\u01B0\u01A1ng m\xF9 ngo\xE0i B\u1EBFn C\u0169. S\xE1ng
     h\xF4m sau ti\u1EC7m v\u1EABn m\u1EDF c\u1EEDa, nh\u01B0ng ng\u01B0\u1EDDi \u0111\u1EE9ng
     sau qu\u1EA7y \u0111\xE3 kh\xF4ng c\xF2n l\xE0 ng\u01B0\u1EDDi s\u1ED1ng."
-  galleryThumbnail: {fileID: 21300000, guid: fad2c6f35fc6944429c5c3364951b763, type: 3}
+  galleryThumbnail: {fileID: 21300000, guid: 4daad0e7899731044bf9c5761f2393a1, type: 3}
   endingBgm: {fileID: 0}
   slides:
-  - cgSprite: {fileID: 21300000, guid: fad2c6f35fc6944429c5c3364951b763, type: 3}
+  - cgSprite: {fileID: 21300000, guid: 280c3f83ad09d364ebbde586db28206d, type: 3}
     narrationText: "Ng\u1ECDn n\u1EBFn cu\u1ED1i c\xF9ng tr\xEAn qu\u1EA7y v\u1EE5t
       t\u1EAFt. L\xE0n kh\xF3i l\u1EA1nh qu\u1EA5n quanh khung c\u1EEDa g\u1ED7,
       h\u01A1i s\u01B0\u01A1ng xanh r\xEAu t\u1EEB b\u1EBFn s\xF4ng tr\xE0n v\xE0o
       ng\u1EADp k\xEDn gian ti\u1EC7m nh\u1ECF."
-  - cgSprite: {fileID: 21300000, guid: fad2c6f35fc6944429c5c3364951b763, type: 3}
+  - cgSprite: {fileID: 21300000, guid: a81d9a135db8f3a4e99d7e95199fc6c1, type: 3}
     narrationText: "Ti\u1EBFng m\xE1i ch\xE8o khua n\u01B0\u1EDBc \u0111\u1EC1u \u0111\u1EC1u
       v\u1ECDng l\xEAn ngay ngo\xE0i ng\xF5. T\xF4i b\u01B0\u1EDBc ra kh\u1ECFi b\u1EADc
       c\u1EEDa nh\u01B0 b\u1ECB th\xF4i mi\xEAn, r\u1ED3i b\xF3ng d\xE1ng m\xECnh
       d\u1EA7n tan h\xF2a v\xE0o m\xE0n s\u01B0\u01A1ng l\u1EA1nh n\u01A1i B\u1EBFn
       C\u0169."
-  - cgSprite: {fileID: 21300000, guid: fad2c6f35fc6944429c5c3364951b763, type: 3}
+  - cgSprite: {fileID: 21300000, guid: 4daad0e7899731044bf9c5761f2393a1, type: 3}
     narrationText: "S\xE1ng h\xF4m sau, ng\u01B0\u1EDDi trong ng\xF5 th\u1EA5y ti\u1EC7m
       v\xE0ng m\xE3 Ng\xE3 Ba v\u1EABn m\u1EDF c\u1EEDa \u0111\xF3n kh\xE1ch \u2014
       nh\u01B0ng ng\u01B0\u1EDDi l\u1EB7ng l\u1EBD \u0111\u1EE9ng sau qu\u1EA7y \u0111\xE3

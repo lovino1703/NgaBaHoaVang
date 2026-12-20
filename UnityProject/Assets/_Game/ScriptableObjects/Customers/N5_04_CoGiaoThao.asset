@@ -19,16 +19,16 @@ MonoBehaviour:
     v\u1EA3i phin \u0111\xE3 b\u1EA1c m\xE0u, t\xF3c bu\u1ED9c g\u1ECDn, n\xE9t m\u1EB7t
     \u0111i\u1EC1m \u0111\u1EA1m hi\u1EC1n h\xF2a, b\xE0n tay m\u1EA3nh kh\u1EA3nh
     t\xE1i nh\u1EE3t nh\u01B0ng s\u1EA1ch tinh."
-  baseSprite: {fileID: 21300000, guid: c58836e5eeb00204d8ee0951b2945834, type: 3}
-  revealedSprite: {fileID: 21300000, guid: c58836e5eeb00204d8ee0951b2945834, type: 3}
-  shadowSprite: {fileID: 21300000, guid: e3716b7ca21b44b469fbdabe3aa59322, type: 3}
+  baseSprite: {fileID: 21300000, guid: ac55bf5e26247864396745372a28d1f9, type: 3}
+  revealedSprite: {fileID: 21300000, guid: ac55bf5e26247864396745372a28d1f9, type: 3}
+  shadowSprite: {fileID: 21300000, guid: 81e56feb57d29fe4ab3dc2f7b6705ae0, type: 3}
   shadowType: 1
   shadowDescription: "B\xF3ng c\xF4 g\xE1i m\u1EA3nh mai m\u1EDD d\u1ECBu nh\u01B0
     n\xE9t ph\u1EA5n tr\u1EAFng tr\xEAn v\xE1ch \u2014 Vong linh thi\u1EC7n."
   counterItemName: "Vi\xEAn ph\u1EA5n tr\u1EAFng g\xE3y \u0111\xF4i"
   counterItemDescription: "M\xE1t l\u1EA1nh nh\u01B0 s\u01B0\u01A1ng \u0111\xEAm,
     s\u1EA1ch s\u1EBD, kh\xF4ng ch\xFAt m\xF9i b\xF9n s\xF4ng hay o\xE1n kh\xED."
-  counterItemSprite: {fileID: 21300000, guid: df8f11ed9c9f9f645bc40eb93caeb082, type: 3}
+  counterItemSprite: {fileID: 0}
   revealedCounterItemSprite: {fileID: 0}
   hiddenClues:
   - clueId: n5_04_clue

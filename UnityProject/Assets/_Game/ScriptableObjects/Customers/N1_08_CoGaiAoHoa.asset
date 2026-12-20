@@ -18,16 +18,16 @@ MonoBehaviour:
   appearanceNote: "C\xF4 g\xE1i tr\u1EBB x\xE1ch gi\u1ECF hoa c\xFAc v\xE0ng t\u01B0\u01A1i,
     m\xE1 \u1EEDng h\u1ED3ng v\xEC \u0111i b\u1ED9 nhanh tr\xE1nh m\u01B0a, gi\u1ECDng
     n\xF3i li\u1EBFn tho\u1EAFng d\u1EC5 m\u1EBFn."
-  baseSprite: {fileID: 21300000, guid: 05a9b8e6c603f7a40bc7bbe72ad84c63, type: 3}
-  revealedSprite: {fileID: 21300000, guid: 05a9b8e6c603f7a40bc7bbe72ad84c63, type: 3}
-  shadowSprite: {fileID: 21300000, guid: 0d21095d423f1024ca64be4f06e74a89, type: 3}
+  baseSprite: {fileID: 21300000, guid: 4801278d16e17d6478a1518554694272, type: 3}
+  revealedSprite: {fileID: 21300000, guid: 4801278d16e17d6478a1518554694272, type: 3}
+  shadowSprite: {fileID: 21300000, guid: 88e157b480c3397478326d876a3b3a8a, type: 3}
   shadowType: 0
   shadowDescription: "B\xF3ng c\xF4 g\xE1i \xF4m gi\u1ECF hoa \u0111\u1ED5 r\xF5
     r\u1EC7t l\xEAn v\xE1ch g\u1ED7."
   counterItemName: "B\xF3 hoa c\xFAc v\xE0ng t\u01B0\u01A1i"
   counterItemDescription: "C\xE1nh hoa c\xF2n \u0111\u1ECDng s\u01B0\u01A1ng \u0111\xEAm
     th\u01A1m nh\u1EB9 m\xF9i c\u1ECF l\xE1."
-  counterItemSprite: {fileID: 21300000, guid: df8f11ed9c9f9f645bc40eb93caeb082, type: 3}
+  counterItemSprite: {fileID: 0}
   revealedCounterItemSprite: {fileID: 0}
   hiddenClues:
   - clueId: n1_08_clue

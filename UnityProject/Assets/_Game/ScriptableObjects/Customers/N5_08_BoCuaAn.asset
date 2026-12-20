@@ -20,10 +20,10 @@ MonoBehaviour:
     ch\xECm n\u1EEDa trong s\u01B0\u01A1ng l\u1EA1nh, \xE1nh m\u1EAFt nh\xECn t\xF4i
     l\xE2u m\u1ED9t c\xE1ch k\u1EF3 l\u1EA1 \u0111\u1EA7y x\xF3t xa m\xE0 kh\xF4ng
     n\xF3i n\xEAn l\u1EDDi."
-  baseSprite: {fileID: 21300000, guid: c58836e5eeb00204d8ee0951b2945834, type: 3}
-  revealedSprite: {fileID: 21300000, guid: d9ed980d19eea414cb4d7eb36306f6f6, type: 3}
-  shadowSprite: {fileID: 21300000, guid: f42f676be80c6eb449633c835c8fd32b, type: 3}
-  shadowType: 2
+  baseSprite: {fileID: 21300000, guid: 45f6c7770134c7242adebed6067ce122, type: 3}
+  revealedSprite: {fileID: 21300000, guid: 246c471604d387e4fbc23161263208b0, type: 3}
+  shadowSprite: {fileID: 21300000, guid: 81e56feb57d29fe4ab3dc2f7b6705ae0, type: 3}
+  shadowType: 1
   shadowDescription: "B\xF3ng tr\xEAn v\xE1ch h\u01A1i nh\xF2e n\u01B0\u1EDBc, nh\u01B0ng
     giang r\u1ED9ng hai c\xE1nh tay v\u1EC1 ph\xEDa tr\u01B0\u1EDBc nh\u01B0 \u0111ang
     c\u1ED1 che ch\u1EDF \u0111\u1EA9y m\u1ED9t \u0111\u1EE9a b\xE9 l\xEAn b\u1EDD!"
@@ -32,7 +32,7 @@ MonoBehaviour:
   counterItemDescription: "Chi\u1EBFc l\u01B0\u1EE3c s\u1EEBng c\u0169 kh\u1EAFc
     m\u1ED9t ch\u1EEF \"An\" m\u1EDD nh\u1EA1t \u1EDF g\xF3c, \u0111\u1EB7t c\u1EA1nh
     m\u1EA5y t\u1EDD ti\u1EC1n c\u0169 l\u1EA1nh bu\u1ED1t."
-  counterItemSprite: {fileID: 21300000, guid: df8f11ed9c9f9f645bc40eb93caeb082, type: 3}
+  counterItemSprite: {fileID: 0}
   revealedCounterItemSprite: {fileID: 0}
   hiddenClues:
   - clueId: n5_08_clue

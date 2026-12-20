@@ -1,7 +1,7 @@
 # ASSET LIST — NGÃ BA HÓA VÀNG (ART & AUDIO)
 
-> **Mục đích:** Danh mục sản xuất thực chiến cho Bước 6 (Art 2D), Bước 7 (Shader/VFX) và Bước 8 (BGM/Ambience/SFX) ngay sau khi hoàn tất Bước 4–5.  
-> **Đối chiếu kỹ thuật:** Khớp 100% cấu trúc thư mục `UnityProject/Assets/_Game/`, các `ScriptableObject` và khóa âm thanh trong `AudioManager.cs`.  
+> **Mục đích:** Danh mục sản xuất thực chiến cho Bước 6 (Art 2D), Bước 7 (Shader/VFX) và Bước 8 (BGM/Ambience/SFX).  
+> **Cập nhật quan trọng (Chính sách 1 Khách = 1 Bộ Ảnh Độc Bản):** Đã **gỡ bỏ hoàn toàn cơ chế dùng chung `Char_Evil_*` và `Char_Arch_*`** để chống meta-gaming nhớ mặt Ác linh và bảo đảm hình ảnh khớp 100% lời thoại từng khách. Giữ nguyên toàn bộ ảnh **Đợt 1**, **Đợt 2A** và **Đợt 2B** đã tạo; tách riêng 1-1 toàn bộ 37 khách lẻ còn lại theo `customerId` (`Đợt 3`, `Đợt 4`, `Đợt 5`).  
 > **Độ ưu tiên:** **P0** (Bắt buộc để chơi đủ vòng lặp & 5 Ending) · **P1** (Hoàn thiện thẩm mỹ & UX) · **P2** (Polish tăng cảm xúc).
 
 ---
@@ -14,14 +14,14 @@
 | Thành phần UI, HUD, Sổ, Khay | `Art/UI/` | `UI_` |
 | 6 Lá Bùa | `Art/Talismans/` | `Tal_` |
 | Món lễ, Chiếc Đò Giấy, Vật phẩm bàn, Vật chứng | `Art/Items/` | `Item_`, `Boat_` |
-| Chân dung khách & Bóng trên vách | `Art/Characters/` | `Char_`, `Shadow_` |
-| 5 CG Ending & Gallery Thumbnails | `Art/CG_Endings/` | `CG_E1_` .. `CG_E5_` |
+| Chân dung khách (1-1 theo `customerId`) & Bóng vách | `Art/Characters/` | `Char_`, `Shadow_` |
+| 16 CG Ending & Gallery Thumbnails | `Art/CG_Endings/` | `CG_End01_` .. `CG_End05_` |
 | Texture Shader / Particle VFX | `Art/Materials/` | `FX_` |
 | Nhạc nền / Môi trường / Hiệu ứng | `Audio/BGM/`, `Audio/Ambience/`, `Audio/SFX/` | `BGM_`, `AMB_`, `SFX_` |
 
 ---
 
-## 2. UI QUẦY HÀNG, CÁC MÀN HÌNH & HIỆU ỨNG 2D
+## 2. UI QUẦY HÀNG, CÁC MÀN HÌNH & HIỆU ỨNG 2D *(Đợt 1 — Giữ nguyên)*
 
 ### 2.1. Lớp nền Quầy Hàng & Main Menu (`Art/Backgrounds/`)
 
@@ -41,7 +41,7 @@
 | 1 | `UI_HUD_TopBar.png` | `512x128` *(9-slice)* | **P0** | Thanh trạng thái trên cùng (`HUDController`). |
 | 2 | `UI_Icon_Candle_Lit.png` | `96x144` | **P0** | 1 điểm Dương Khí còn sáng (`HUDController.candleIcons`). |
 | 3 | `UI_Icon_Candle_Out.png` | `96x144` | **P0** | 1 điểm Dương Khí đã tắt (bấc khói mảnh). |
-| 4 | `UI_Icon_HuongHoa.png` | `128x128` | **P0** | Biểu tượng nén nhang/tiền Hương Hỏa trên HUD & Shop. |
+| 4 | `UI_Icon_HuongHoa.png` | `128x128` | **P0** | Biểu tượng nén nhang/tiền Hương Hỏa trên HUD & màn Chế tạo bùa. |
 | 5 | `UI_Badge_HoThan.png` | `128x128` | **P0** | Ấn triện báo Bùa Hộ Thân đang kích hoạt (`hoThanBadgeObject`). |
 | 6 | `UI_Icon_LedgerBtn.png` | `128x128` | **P1** | Icon cuốn Sổ Hóa Vàng trên nút mở sổ (`openLedgerButton`). |
 | 7 | `UI_Dot_Unread.png` | `64x64` | **P1** | Chấm mực đỏ son báo trang mới chưa đọc (`ledgerUnreadDot`). |
@@ -69,8 +69,8 @@
 | 3 | `Item_Offer_NguaNhaGiay.png` | `256x256` | **P0** | `Offering_03_NguaNhaGiay.icon` — Ngựa giấy & hình nhân giấy đỏ/vàng. |
 | 4 | `Item_Offer_HoaDangTheDo.png` | `256x256` | **P0** | `Offering_04_HoaDangTheDo.icon` — Đèn hoa đăng sen giấy & thẻ đò nhỏ. |
 | 5 | `Item_Story_DiaryPage.png` | `512x512` | **P1** | Trang nhật ký bị xé của ông nội (thưởng khách đặc biệt Đêm 3 — Sổ/Popup). |
-| 6 | `Item_Story_CrimeEvidence.png` | `512x512` | **P1** | Chứng cứ tội phạm 15 năm trước (thu từ thủ phạm Đêm 4 khi dùng Ép Khai). |
-| 7 | `Item_Story_LiberationRecipe.png` | `512x512` | **P1** | Bản vẽ công thức cải biến **Chiếc Đò Siêu Thoát** (Đêm 4 → đầu Đêm 5). |
+| 6 | `Item_Story_CrimeEvidence.png` | `512x512` | **P1** | Chứng cứ tội phạm 15 năm trước (dao bấm khắc "Hào" + mặt dây chuyền mẹ Đêm 4). |
+| 7 | `Item_Story_LiberationRecipe.png` | `512x512` | **P1** | Tờ giấy chép dở công thức cải biến **Chiếc Đò Siêu Thoát** (Đêm 4 → đầu Đêm 5). |
 
 ### 2.4. Texture Shader & VFX 2D (Bước 7 — `Art/Materials/`)
 
@@ -86,9 +86,9 @@
 
 ---
 
-## 3. BỘ 6 LÁ BÙA (`Art/Talismans/`)
+## 3. BỘ 6 LÁ BÙA (`Art/Talismans/`) *(Đợt 1 — Giữ nguyên)*
 
-Khớp chính xác 6 enum `TalismanType` đã chốt trong `GameEnums.cs` & `docs/handoff/coder.md`:
+Khớp chính xác 6 enum `TalismanType` đã chốt trong `GameEnums.cs`:
 
 | # | Enum / SO | Tên file | Kích thước | `burnGlowColor` | Họa tiết nhận diện nhanh (Silhouette) | Ưu tiên |
 | :-: | :--- | :--- | :---: | :---: | :--- | :-: |
@@ -98,118 +98,171 @@ Khớp chính xác 6 enum `TalismanType` đã chốt trong `GameEnums.cs` & `doc
 | 4 | `TroGao` | `Tal_04_TroGao.png` | `256x512` | `#C2AD80` | Gói giấy dó buộc chỉ đỏ, hé lộ **hạt gạo trắng & tro xám** bên trong. | **P0** |
 | 5 | `HoThan` | `Tal_05_HoThan.png` | `256x512` | `#F2C94C` | Bùa hộ mệnh chữ phù dày kín nét vàng–đỏ, đóng ấn triện vuông giữa lá. | **P0** |
 | 5b | *(State)* | `Tal_05_HoThan_UnderDesk.png` | `256x128` | `#F2C94C` | Phiên bản góc lá bùa dán hé dưới mép quầy khi đã kích hoạt phòng thủ. | **P1** |
-| 6 | `TinhQuan` | `Tal_06_TinhQuan.png` | `256x512` | `#8FA8A1` | Lá bùa thanh tẩy nền sáng dịu, vẽ **ngọn lửa tĩnh & làn khói xanh rêu nhạt** (chỉ dùng ở Cửa hàng cuối đêm). | **P0** |
+| 6 | `TinhQuan` | `Tal_06_TinhQuan.png` | `256x512` | `#8FA8A1` | Lá bùa thanh tẩy nền sáng dịu, vẽ **ngọn lửa tĩnh & làn khói xanh rêu nhạt** (chỉ dùng giữa 2 đêm). | **P0** |
 
 ---
 
-## 4. CHIẾC ĐÒ GIẤY (`Art/Items/`)
+## 4. CHIẾC ĐÒ GIẤY (`Art/Items/`) *(Đợt 1 — Giữ nguyên)*
 
-Khớp trực tiếp với `CustomerStageUI.cs` (`ferryBoatImage`, `liberatedSpiritLights`) và `Offering_05_DoKhongNguoi.asset`:
+Khớp trực tiếp với `CustomerStageUI.cs` (`ferryBoatImage`, `liberatedSpiritLights` cho `4` Oán linh Đêm 5) và `Offering_05_DoKhongNguoi.asset`:
 
 | # | Tên file | Kích thước | Ưu tiên | Trạng thái & Mô tả trực quan |
 | :-: | :--- | :---: | :-: | :--- |
-| 1 | `Boat_01_Unmanned.png` | `640x360` | **P0** | **Chiếc Đò Giấy Không Người (Đêm 1–4):** Đặt ở góc phải mặt bàn; giấy dó vàng cũ gấp thủ công, khoang đò trống rỗng, mũi đò có 1 chấm ấn đỏ của ông nội, dáng vẻ tĩnh lặng, hơi lạnh. |
-| 2 | `Boat_02_Liberation.png` | `640x360` | **P0** | **Chiếc Đò Siêu Thoát (Đêm 5, khi `HasCraftedOffering == true`):** Cùng dáng đò nhưng được gắn thêm **Đèn Hoa Đăng phát sáng vàng ấm** ở mũi đò và **Thẻ Đò giấy đỏ** trên mạn thuyền. |
-| 3 | `Boat_03_SpiritLight.png` | `128x128` | **P0** | **Đốm sáng / Hình nhân giấy nhỏ phát sáng ấm (`#E8C56E`):** Bật dần từng điểm trên khoang đò mỗi khi siêu thoát 1 Oán linh Bến Cũ (`liberatedSpiritLights[0..N]`). *(Có thể tạo thêm `Boat_03_SpiritLight_B.png` ở mức P2 cho đa dạng dáng ngồi).* |
-| 4 | `Boat_04_Icon_UI.png` | `256x256` | **P0** | Icon vuông gọn của Chiếc Đò cho `Offering_05_DoKhongNguoi.icon` (chỉ dùng cho giao diện sự kiện Đêm 4 & thông báo chế tạo đầu Đêm 5). |
+| 1 | `Boat_01_Unmanned.png` | `640x360` | **P0** | **Chiếc Đò Giấy Không Người (Đêm 1–4):** Đặt ở góc phải mặt bàn; giấy dó vàng cũ gấp thủ công, khoang đò trống rỗng, mũi đò có 1 chấm ấn đỏ của ông nội. |
+| 2 | `Boat_02_Liberation.png` | `640x360` | **P0** | **Chiếc Đò Siêu Thoát (Đêm 5, khi `HasCraftedOffering == true`):** Gắn thêm **Đèn Hoa Đăng phát sáng vàng ấm** ở mũi đò và **Thẻ Đò giấy đỏ** trên mạn thuyền. |
+| 3 | `Boat_03_SpiritLight.png` | `128x128` | **P0** | **Đốm sáng / Hình nhân giấy phát sáng ấm (`#E8C56E`):** Bật dần từng điểm trên khoang đò mỗi khi siêu thoát 1 trong 4 Oán linh Bến Cũ (`liberatedSpiritLights[0..3]`). |
+| 4 | `Boat_04_Icon_UI.png` | `256x256` | **P0** | Icon vuông gọn của Chiếc Đò cho `Offering_05_DoKhongNguoi.icon` (sự kiện Đêm 4 & thông báo chế tạo đầu Đêm 5). |
 
 ---
 
-## 5. 5 CG ENDING & GALLERY (`Art/CG_Endings/`)
+## 5. 16 TRANH CG CHO 5 ENDING & GALLERY (`Art/CG_Endings/`)
 
-Tổng **12 tranh CG `1920x1080`** (2–3 slide/Ending — gọn, giàu điện ảnh, vừa sức Solo Dev). **5 Thumbnail Gallery (`640x360`)** cắt/resize trực tiếp từ slide đánh dấu **`[Thumb]`** để không tốn công vẽ thêm.
+Khớp 100% tên file và kịch bản đã chốt trong `docs/story/Endings.md` & `Step4StoryImportTool.cs` (**16 tranh CG `1920x1080`**; 5 Thumbnail Gallery `640x360` cắt trực tiếp từ khung đánh dấu **`[Thumb]`**):
 
-| Ending (`EndingType`) | Slide | Tên file (`1920x1080`) | Mô tả khung hình bám sát GDD | Ưu tiên |
+| Ending (`EndingDataSO`) | Slide | Tên file (`1920x1080`) | Nội dung khung hình | Ưu tiên |
 | :--- | :---: | :--- | :--- | :-: |
-| **1. Đò Không Người** *(Bad 1 — `DuongKhi <= 0`)* | 1 | `CG_E1_01_MistEngulfs.png` | 4 ngọn nến trên quầy tắt lịm; sương mù xanh rêu dày đặc tràn qua ô cửa cuốn lấy bóng An. | **P0** |
-| | 2 | `CG_E1_02_EmptyShopkeeper.png` **`[Thumb]`** | Sáng hôm sau nhìn từ ngoài ngõ: tiệm vẫn mở đèn leo lét, sau ô cửa là bóng chủ tiệm mới bất động, không có bóng đổ. | **P0** |
-| **2. Kẻ Thế Mạng** *(Bad 2 — Lễ thế mạng Đêm 4)* | 1 | `CG_E2_01_CursedMark.png` | Cuối Đêm 5, ấn mực đỏ lễ thế mạng bùng sáng lạnh lẽo trên tay An; mặt bàn phủ bùn sông đen. | **P0** |
-| | 2 | `CG_E2_02_VengefulSpirits.png` **`[Thumb]`** | Các oán linh Bến Cũ từ sương mù đồng loạt ập vào ô cửa gỗ, ánh đèn dầu vỡ tan trong bóng tối. | **P0** |
-| **3. Vòng Lặp Chưa Trọn** *(Normal 1 — Không chế Đò)* | 1 | `CG_E3_01_QuietAlley.png` | Sáng 16/7 yên ắng, ngõ phố sau mưa bình yên trở lại nhưng bến sông phía xa vẫn phủ sương mù xám. | **P0** |
-| | 2 | `CG_E3_02_LedgerCountdown.png` **`[Thumb]`** | Cận cảnh cuốn Sổ Hóa Vàng đặt trên quầy trống; dòng chữ mực đỏ tự hiện lại số ngày đếm ngược cho tháng Bảy năm sau. | **P0** |
-| **4. Công Lý Chưa Đủ** *(Normal 2 — Siêu thoát thiếu)* | 1 | `CG_E4_01_JusticeServed.png` | Kẻ thủ phạm năm xưa bị công an áp giải rời khỏi ngõ nhỏ dưới trời sáng mờ; xấp chứng cứ Đêm 4 nằm trên bàn. | **P0** |
-| | 2 | `CG_E4_02_HalfLitBoat.png` **`[Thumb]`** | Trên quầy là Chiếc Đò Siêu Thoát còn khuyết chỗ trống, bên cạnh trang Sổ Hóa Vàng vẫn hiện dòng đếm ngược. | **P0** |
-| | 3 | `CG_E4_03_VowNextYear.png` | An đứng nhìn ra Bến Cũ còn vài đốm sáng mờ xa xăm, tay nắm chặt lá bùa hứa năm sau sẽ đưa hết họ về. | **P1** |
-| **5. Chuyến Đò Bình Yên** *(True Ending — 100%)* | 1 | `CG_E5_01_DawnCleared.png` | Oán khí tan sạch trên bến sông; tờ báo/hồ sơ vụ án khép lại cùng ánh nắng sớm đầu tiên rọi vào tiệm. | **P0** |
-| | 2 | `CG_E5_02_GrandpaFarewell.png` | Rạng sáng 16/7, bóng ông nội mỉm cười thanh thản từ biệt An nơi đầu ngõ rồi tan nhẹ vào nắng sớm vàng ấm. | **P0** |
-| | 3 | `CG_E5_03_PeacefulFerry.png` **`[Thumb]`** | **Cảnh kết biểu tượng:** Chiếc đò gỗ/giấy trôi êm đềm trên dòng sông sáng trong, chở toàn bộ nạn nhân năm xưa (có cả bố mẹ An) đang trò chuyện vui vẻ, bình yên như thuở sinh thời. | **P0** |
+| **1. Đò Không Người** *(Bad 1)* | 1 | `CG_End01_01_TatNen.png` | Ngọn nến Dương Khí cuối cùng tắt phụt, sương xanh rêu tràn qua khe cửa gỗ. | **P0** |
+| | 2 | `CG_End01_02_BuocRaSuong.png` | Góc sau lưng An bước ra bậc đá Bến Cũ chìm trong sương, mũi đò trống dưới mép nước. | **P0** |
+| | 3 | `CG_End01_03_ChuTiemMoi.png` **`[Thumb]`** | Sáng hôm sau cửa tiệm vẫn mở hé, bóng chủ tiệm giống An đứng bất động, mắt trống rỗng. | **P0** |
+| **2. Kẻ Thế Mạng** *(Bad 2)* | 1 | `CG_End02_01_DauAnCoTay.png` | Cận cảnh cổ tay An hiện ấn đỏ đen loang lổ; góc bàn mất chiếc đò, phủ đầy bùn bèo mục. | **P0** |
+| | 2 | `CG_End02_02_OanLinhVayKin.png` | Từ trong tiệm nhìn ra ô cửa rung bần bật, hàng loạt oán linh Bến Cũ vây kín ngoài sương đỏ đen. | **P0** |
+| | 3 | `CG_End02_03_CuaBatTung.png` **`[Thumb]`** | Hai cánh cửa gỗ bật tung, đèn dầu rơi vỡ tắt lịm, vệt mực đỏ loang trên mặt bàn tối. | **P0** |
+| **3. Vòng Lặp Chưa Trọn** *(Normal 1)* | 1 | `CG_End03_01_Sang16YenTinh.png` | Sáng 16/7 yên ắng, Chiếc Đò Không Người nằm im lìm không đốm sáng trên góc bàn. | **P0** |
+| | 2 | `CG_End03_02_BenCuVangLang.png` | An tựa khung cửa ôm cuốn Sổ Hóa Vàng nhìn ra Bến Cũ còn mấy bóng sương tan chậm. | **P0** |
+| | 3 | `CG_End03_03_DongChuMoi.png` **`[Thumb]`** | Cận cảnh trang cuối Sổ Hóa Vàng tự thấm lên dòng chữ mực đỏ đếm ngược cho năm sau. | **P0** |
+| **4. Công Lý Chưa Đủ** *(Normal 2)* | 1 | `CG_End04_01_BatGiuThuPham.png` | Sáng 16/7: vật chứng (dao bấm "Hào", mặt dây chuyền mẹ) trên bàn; Ông Ba Hào bị còng tay giải đi. | **P0** |
+| | 2 | `CG_End04_02_DoKhuyetDomSang.png` **`[Thumb]`** | Chiếc Đò Siêu Thoát sáng dịu trên bàn nhưng vẫn còn chỗ trống khuyết mất đốm sáng. | **P0** |
+| | 3 | `CG_End04_03_LoiHuaNamSau.png` | An bọc kỹ Chiếc Đò bằng giấy dó sạch bên cuốn Sổ, ánh mắt kiên định hướng ra Bến Cũ. | **P1** |
+| **5. Chuyến Đò Bình Yên** *(True Ending)* | 1 | `CG_End05_01_BonDomSangTanSuong.png` | Đò Siêu Thoát bừng sáng đủ 4 đốm vàng ấm; màn sương 15 năm ngoài ô cửa tan vào ánh bình minh. | **P0** |
+| | 2 | `CG_End05_02_CongLyDuocThucThi.png` | Bình minh đầu làng: Ông Ba Hào bị giải đi; An cầm sợi dây bạc đã nối mặt dây chuyền bên Chú Bảy. | **P0** |
+| | 3 | `CG_End05_03_LoiTuBietOngNoi.png` | Bóng ông nội áo vải nâu mỉm cười thanh thản từ biệt An trong nắng sớm; chữ đỏ Sổ Hóa Vàng phai hết. | **P0** |
+| | 4 | `CG_End05_04_ChuyenDoBinhYen.png` **`[Thumb]`** | **Cảnh kết biểu tượng:** Chiếc đò trôi êm trong nắng mai chở Ông Tư, Cô Ba và bố mẹ An sum vầy vẫy chào An trên bến. | **P0** |
 
 ---
 
-## 6. KHUNG SẢN XUẤT CHÂN DUNG KHÁCH, BÓNG & VẬT PHẨM (SAU BƯỚC 4)
+## 6. BỘ CHÂN DUNG 50 KHÁCH (CHUẨN 1-1 ĐỘC BẢN), BÓNG VÁCH & VẬT PHẨM QUẦY
 
-> Kịch bản chi tiết Đêm 3–5 hoàn thiện ở Bước 4 (tổng 5 đêm × 10 lượt khách). Để Solo Dev làm kịp ở Bước 6 mà vẫn đẹp và rõ manh mối:
+> **Quy tắc mới (BẮT BUỘC):**
+> 1. **Bỏ hoàn toàn dùng chung `Char_Evil_*` và `Char_Arch_*`:** Tổng cộng **47 nhân vật độc bản / 69 file PNG** phủ đủ **50 lượt khách** (chỉ duy nhất **Chú Bảy thật** dùng chung 1 file `Char_Core_ChuBay_Base.png` cho 4 lần xuất hiện ở Đ1, Đ3, Đ4, Đ5 vì là cùng 1 người).
+> 2. **Nguyên tắc chống meta-gaming cho ảnh `Base` Đợt 3–5:** Mọi ảnh `Base` — kể cả `EvilSpirit` và `BenevolentSpirit` — đều vẽ như **người sống bình thường** (da dẻ tự nhiên, trang phục đời thường, không sương khói/aura/dị dạng). Mọi dấu hiệu rùng rợn hoặc hoảng loạn thú tội chỉ lộ ra ở file `_Revealed.png`.
 
-- **Chân dung khách (`Art/Characters/`, `720x960`):**
-  - Đặt tên chuẩn: `Char_N{1..5}_{01..10}_{TenKhongDau}_Base.png` và `_Revealed.png`.
-  - **Tối ưu khối lượng:** Khách cốt truyện (Chú Bảy xuất hiện nhiều đêm, Khách đặc biệt Đêm 3, Kẻ thủ phạm Đêm 4, các Oán linh Bến Cũ Đêm 5) vẽ riêng 100% + có ảnh `Revealed` khác biệt rõ. Khách vãng lai bình thường không có trạng thái biến dạng dùng chung `baseSprite` cho cả 2 slot (chỉ cần tạo `Revealed` cho Ác linh, Kẻ giả dạng, Oán linh và người có vết ẩn cần soi).
-- **Bóng trên vách (`Art/Characters/Shadows/`, `520x840`):**
-  - Tạo sẵn **1 bộ 6 bóng dùng chung** (P0) cho phần lớn khách: `Shadow_Normal_Male.png`, `Shadow_Normal_Female.png`, `Shadow_Normal_Elder.png`, `Shadow_Faint_Spirit.png`, `Shadow_Distorted_Tall.png`, `Shadow_Distorted_Hunched.png` (riêng Ác linh "không bóng" để `shadowSprite = null` đúng logic `CustomerStageUI.cs`).
-- **Vật phẩm đặt quầy (`Art/Items/Counter/`, `512x384`):**
-  - Đặt tên: `Item_N{1..5}_{01..10}_{TenVatPham}.png` (và `_Revealed.png` nếu Kính Chiếu làm thay đổi hình dáng vật phẩm, vd: tờ tiền hóa lá bèo mục). Có thể tái dùng các vật phẩm đời thường lặp lại (tiền lẻ ướt mưa, vé đò, gói trà...).
+### 6.1. Tổng hợp 5 Đợt Chân Dung (`Art/Characters/`, `720x960`, tỉ lệ `3:4`)
+
+#### A. Đợt 2A — Nhân vật cốt truyện Đêm 1–4 *(ĐÃ TẠO — GIỮ NGUYÊN: 6 nhân vật / 10 ảnh)*
+
+| `customerId` | Nhân vật | File `baseSprite` *(Giữ nguyên)* | File `revealedSprite` *(Giữ nguyên)* | Ghi chú |
+| :--- | :--- | :--- | :--- | :--- |
+| `n1_03`, `n3_03`, `n4_04`, `n5_03` | **Chú Bảy (Thật)** | `Char_Core_ChuBay_Base.png` | *(dùng `Base`)* | Cùng 1 nhân vật xuất hiện 4 đêm. |
+| `n2_04` | **"Chú Bảy" (Giả)** | `Char_N2_04_ChuBayGia_Base.png` | `Char_N2_04_ChuBayGia_Revealed.png` | Twist Đêm 2 (`EvilSpirit`). |
+| `n2_05` | **Ông Cả Lân** | `Char_N2_05_OngCaLan_Base.png` | `Char_N2_05_OngCaLan_Revealed.png` | **CHỈ dùng riêng cho `n2_05`** (không gán `n4_03`). |
+| `n2_09` | **Ông Năm Chèo** | `Char_N2_09_OngNamCheo_Base.png` | *(dùng `Base`)* | Vong nhân chứng Đêm 2 (`Ledger_08`). |
+| `n3_08` | **"Ông Nội" (Giả)** | `Char_N3_08_BongGiaOngNoi_Base.png` | `Char_N3_08_BongGiaOngNoi_Revealed.png` | Khách Đặc Biệt Đêm 3 (`isNight3SpecialGuest`). |
+| `n4_10` | **Ông Ba Hào** | `Char_N4_10_OngBaHao_Base.png` | `Char_N4_10_OngBaHao_Revealed.png` | Thủ phạm 15 năm trước (`isNight4Culprit`). |
+
+#### B. Đợt 2B — 4 Linh Hồn Đò Đêm 5 *(ĐÃ TẠO — GIỮ NGUYÊN: 4 nhân vật / 8 ảnh)*
+
+| `customerId` | Nhân vật | File `baseSprite` *(Giữ nguyên)* | File `revealedSprite` *(Giữ nguyên)* | Ghi chú |
+| :--- | :--- | :--- | :--- | :--- |
+| `n5_02` | **Cô Ba Hàng Vải** | `Char_N5_02_CoBaHangVai_Base.png` | `Char_N5_02_CoBaHangVai_Revealed.png` | Oán linh Bến Cũ #1/4 (`FerrySpirit`). |
+| `n5_05` | **Ông Tư Lái Đò** | `Char_N5_05_OngTuLaiDo_Base.png` | `Char_N5_05_OngTuLaiDo_Revealed.png` | Oán linh Bến Cũ #2/4 (`Ledger_14`). |
+| `n5_08` | **Người Đàn Ông Áo Mưa Cũ (Bố An)** | `Char_N5_08_BoCuaAn_Base.png` | `Char_N5_08_BoCuaAn_Revealed.png` | Oán linh Bến Cũ #3/4 (`FerrySpirit`). |
+| `n5_10` | **Người Phụ Nữ Tìm Con (Mẹ An)** | `Char_N5_10_MeCuaAn_Base.png` | `Char_N5_10_MeCuaAn_Revealed.png` | Oán linh Bến Cũ #4/4 (`Ledger_15`). |
+
+#### C. Đợt 3 — 16 Khách Lẻ Độc Bản Đêm 1 & Đêm 2 *(MỚI — 21 ảnh)*
+
+| Đêm | `customerId` | Tên khách | Loại khách | File `baseSprite` | File `revealedSprite` |
+| :-: | :--- | :--- | :--- | :--- | :--- |
+| **Đ1** | `n1_01` | Bà Tư | `LivingNormal` | `Char_n1_01_Base.png` | *(dùng `Base`)* |
+| **Đ1** | `n1_02` | Anh Minh (Lái xe đêm) | `LivingNormal` | `Char_n1_02_Base.png` | *(dùng `Base`)* |
+| **Đ1** | `n1_04` | Cô Mây | `BenevolentSpirit` | `Char_n1_04_Base.png` | *(dùng `Base`)* |
+| **Đ1** | `n1_05` | Ông Sáu (Thợ lưới) | `LivingNormal` | `Char_n1_05_Base.png` | *(dùng `Base`)* |
+| **Đ1** | `n1_06` | Kẻ Trùm Khăn Mưa | `EvilSpirit` | `Char_n1_06_Base.png` | `Char_n1_06_Revealed.png` |
+| **Đ1** | `n1_07` | Chị Lan | `LivingNormal` | `Char_n1_07_Base.png` | *(dùng `Base`)* |
+| **Đ1** | `n1_08` | Cô Hạnh (Chợ đêm) | `LivingNormal` | `Char_n1_08_Base.png` | *(dùng `Base`)* |
+| **Đ1** | `n1_09` | Cụ Đồ Già | `BenevolentSpirit` | `Char_n1_09_Base.png` | *(dùng `Base`)* |
+| **Đ1** | `n1_10` | Gã Áo Tơi | `EvilSpirit` | `Char_n1_10_Base.png` | `Char_n1_10_Revealed.png` |
+| **Đ2** | `n2_01` | Bà Hợi (Bán rau) | `LivingNormal` | `Char_n2_01_Base.png` | *(dùng `Base`)* |
+| **Đ2** | `n2_02` | Cô Gái Che Ô Giấy | `EvilSpirit` | `Char_n2_02_Base.png` | `Char_n2_02_Revealed.png` |
+| **Đ2** | `n2_03` | Anh Thiện (Lái đò) | `LivingNormal` | `Char_n2_03_Base.png` | *(dùng `Base`)* |
+| **Đ2** | `n2_06` | Bé Tí | `BenevolentSpirit` | `Char_n2_06_Base.png` | *(dùng `Base`)* |
+| **Đ2** | `n2_07` | Gã Hành Khách Lỡ Đò | `EvilSpirit` | `Char_n2_07_Base.png` | `Char_n2_07_Revealed.png` |
+| **Đ2** | `n2_08` | Bà Lành | `LivingNormal` | `Char_n2_08_Base.png` | *(dùng `Base`)* |
+| **Đ2** | `n2_10` | Khách Áo Vải Nâu | `EvilSpirit` | `Char_n2_10_Base.png` | `Char_n2_10_Revealed.png` |
+
+#### D. Đợt 4 — 8 Khách Lẻ Độc Bản Đêm 3 *(MỚI — 11 ảnh)*
+
+| Đêm | `customerId` | Tên khách | Loại khách | File `baseSprite` | File `revealedSprite` |
+| :-: | :--- | :--- | :--- | :--- | :--- |
+| **Đ3** | `n3_01` | Anh Đạt (Thợ điện) | `LivingNormal` | `Char_n3_01_Base.png` | *(dùng `Base`)* |
+| **Đ3** | `n3_02` | Chị Thơm (Buôn hương) | `GuiltyLiar` | `Char_n3_02_Base.png` | `Char_n3_02_Revealed.png` |
+| **Đ3** | `n3_04` | Cô Sợi (Thợ may) | `BenevolentSpirit` | `Char_n3_04_Base.png` | *(dùng `Base`)* |
+| **Đ3** | `n3_05` | Bà Cụ Khăn Mỏ Quạ | `EvilSpirit` | `Char_n3_05_Base.png` | `Char_n3_05_Revealed.png` |
+| **Đ3** | `n3_06` | Ông Tám (Huyện bên) | `LivingNormal` | `Char_n3_06_Base.png` | *(dùng `Base`)* |
+| **Đ3** | `n3_07` | Chú Tư Kéo Nhị | `BenevolentSpirit` | `Char_n3_07_Base.png` | *(dùng `Base`)* |
+| **Đ3** | `n3_09` | Cô Nguyệt | `LivingNormal` | `Char_n3_09_Base.png` | *(dùng `Base`)* |
+| **Đ3** | `n3_10` | Kẻ Đội Nón Cũ | `EvilSpirit` | `Char_n3_10_Base.png` | `Char_n3_10_Revealed.png` |
+
+#### E. Đợt 5 — 13 Khách Lẻ Độc Bản Đêm 4 & Đêm 5 *(MỚI — 19 ảnh)*
+
+| Đêm | `customerId` | Tên khách | Loại khách | File `baseSprite` | File `revealedSprite` |
+| :-: | :--- | :--- | :--- | :--- | :--- |
+| **Đ4** | `n4_01` | Anh Quân (Về quê Rằm) | `LivingNormal` | `Char_n4_01_Base.png` | *(dùng `Base`)* |
+| **Đ4** | `n4_02` | Người Phụ Nữ Bế Gói Vải | `EvilSpirit` | `Char_n4_02_Base.png` | `Char_n4_02_Revealed.png` |
+| **Đ4** | `n4_03` | Ông Hai Phán (Thầy bói) | `GuiltyLiar` | `Char_n4_03_Base.png` | `Char_n4_03_Revealed.png` |
+| **Đ4** | `n4_05` | Bà Sáu Bến Mới | `LivingNormal` | `Char_n4_05_Base.png` | *(dùng `Base`)* |
+| **Đ4** | `n4_06` | Gã Thương Lái Áo Đen | `EvilSpirit` | `Char_n4_06_Base.png` | `Char_n4_06_Revealed.png` |
+| **Đ4** | `n4_07` | Cụ Bà Lạc Cháu | `BenevolentSpirit` | `Char_n4_07_Base.png` | *(dùng `Base`)* |
+| **Đ4** | `n4_08` | Chị Hoa | `LivingNormal` | `Char_n4_08_Base.png` | *(dùng `Base`)* |
+| **Đ4** | `n4_09` | Kẻ Kéo Lưới Đêm | `EvilSpirit` | `Char_n4_09_Base.png` | `Char_n4_09_Revealed.png` |
+| **Đ5** | `n5_01` | Bà Năm Xóm Chợ | `LivingNormal` | `Char_n5_01_Base.png` | *(dùng `Base`)* |
+| **Đ5** | `n5_04` | Cô Giáo Thảo | `BenevolentSpirit` | `Char_n5_04_Base.png` | *(dùng `Base`)* |
+| **Đ5** | `n5_06` | Anh Hải (Lái xe đêm) | `LivingNormal` | `Char_n5_06_Base.png` | *(dùng `Base`)* |
+| **Đ5** | `n5_07` | Kẻ Đeo Đá Cổ | `EvilSpirit` | `Char_n5_07_Base.png` | `Char_n5_07_Revealed.png` |
+| **Đ5** | `n5_09` | Bóng Rêu Quấn Mặt | `EvilSpirit` | `Char_n5_09_Base.png` | `Char_n5_09_Revealed.png` |
+
+### 6.2. Bóng trên vách & Vật phẩm đặt quầy
+- **Bóng trên vách (`Art/Characters/`, `520x840` — Đợt 1 giữ nguyên):** 6 bóng dùng chung theo `ShadowType`: `Shadow_Normal_Male.png`, `Shadow_Normal_Female.png`, `Shadow_Normal_Elder.png`, `Shadow_Faint_Spirit.png`, `Shadow_Distorted_Tall.png`, `Shadow_Distorted_Tendrils.png` (riêng Ác linh không bóng để `shadowSprite = null`).
+- **Vật phẩm đặt quầy (`Art/Items/Counter/`, `512x384` — P1/P2):** Đặt tên `Item_{customerId}.png` (và `Item_{customerId}_Revealed.png` nếu Kính Chiếu làm thay đổi vật phẩm trên quầy).
 
 ---
 
-## 7. DANH SÁCH ÂM THANH (BGM / AMBIENCE / SFX)
+## 7. HANDOFF CHO CODER — QUY TẮC MAPPING 1-1 CHO `ArtAutoBindTool`
 
-> Khớp trực tiếp kiến trúc 3 kênh của `AudioManager.cs` (`bgmSource`, `ambienceSource`, `sfxSource` + `sfxLibrary`).
+> Mục tiêu: Chỉnh `ArtAutoBindTool` để tự động bind sạch 50 `CustomerDataSO` mà **giữ nguyên toàn bộ file Đợt 2A & Đợt 2B** và **tự nhận ngay từng đợt mới (Đợt 3 → 4 → 5)** khi thả ảnh vào `Assets/_Game/Art/Characters/`.
 
-### Thông số kỹ thuật xuất file chuẩn Unity
-- **BGM & Ambience:** `.ogg` (Vorbis, Quality `70%`), Stereo `44.1 kHz`, **seamless loop**, loudness mục tiêu `-16` đến `-18 LUFS` (nhường chỗ cho SFX và trải nghiệm đọc thoại). Load Type: `Streaming` (BGM) / `Compressed In Memory` (Ambience).
-- **SFX:** `.wav` `44.1 kHz 16-bit`, cắt sạch khoảng lặng đầu file (`< 5ms`), peak `-3 dBFS`. Load Type: `Decompress On Load`.
-
-### 7.1. BGM — Nhạc nền (`Audio/BGM/`)
-
-| # | Tên file | Độ dài loop | Dùng tại (`NightConfigSO` / Scene) | Màu sắc âm nhạc & Nhạc cụ | Ưu tiên |
-| :-: | :--- | :---: | :--- | :--- | :-: |
-| 1 | `BGM_MainMenu.ogg` | `1:30–2:00` | `MainMenuScene` | Tĩnh lặng, huyền bí; tiếng đàn tranh gảy thưa + nền pad trầm ấm. | **P0** |
-| 2 | `BGM_Night_Calm.ogg` | `2:00–2:30` | Đêm 1 & Đêm 2 | Nhịp chậm đời thường pha u tịch; đàn nguyệt/đàn bầu nhẹ, không dồn dập. | **P0** |
-| 3 | `BGM_Night_Tense.ogg` | `2:00–2:30` | Đêm 3 | Nghi hoặc tăng dần; tiếng mõ/phách gỗ xa xa + âm trầm kéo dài. | **P0** |
-| 4 | `BGM_Night_Climax.ogg` | `2:00–2:30` | Đêm 4 & Đêm 5 | Cao trào tâm linh; **đàn bầu & sáo trúc trầm bi ai**, nhịp tim chậm căng thẳng. | **P0** |
-| 5 | `BGM_Ending_Dark.ogg` | `1:00–1:30` | Bad Ending 1 & 2 | Lạnh lẽo, rờn rợn, nốt trầm nghẹt (tuyệt đối không tiếng hét chói tai). | **P0** |
-| 6 | `BGM_Ending_Bittersweet.ogg` | `1:00–1:30` | Normal Ending 1 & 2 | Man mác, còn dang dở; sáo trúc đơn độc trên hợp âm thứ nhẹ. | **P1** |
-| 7 | `BGM_Ending_True.ogg` | `1:30–2:00` | True Ending (*Chuyến Đò Bình Yên*) | Ấm áp, trong trẻo, giải tỏa; đàn tranh + sáo trúc dịu dàng bình minh. | **P0** |
-
-### 7.2. Ambience — Âm thanh môi trường (`Audio/Ambience/`)
-
-| # | Tên file | Độ dài loop | Dùng tại | Nội dung âm thanh | Ưu tiên |
-| :-: | :--- | :---: | :--- | :--- | :-: |
-| 1 | `AMB_Night_LightRain.ogg` | `1:00` | Đêm 1 | Mưa lất phất mái hiên, côn trùng đêm quê, tiếng nước sông vỗ nhẹ xa xa. | **P0** |
-| 2 | `AMB_Night_HeavyRainRiver.ogg` | `1:00` | Đêm 2 & Đêm 3 | Mưa nặng hạt, gió lùa khe cửa gỗ, sóng sông vỗ bờ rõ hơn. | **P0** |
-| 3 | `AMB_Night_StormClimax.ogg` | `1:00` | Đêm 4 & Đêm 5 | Mưa gió đêm bão, sấm rền xa, tiếng gỗ cửa kẽo kẹt nhẹ. | **P0** |
-| 4 | `AMB_Dawn_PeacefulRiver.ogg` | `1:00` | Normal & True Ending (sáng 16/7) | Nước sông chảy êm, gió sớm mát lành, vài tiếng chim sớm xa xa. | **P1** |
-
-### 7.3. SFX — Hiệu ứng âm thanh (`Audio/SFX/`)
-
-> **Lưu ý:** Cột `Key trong AudioManager` là chuỗi truyền vào `AudioManager.Instance.PlaySfx(key)`. Các dòng có nhãn **`[ĐÃ GỌI TRONG CODE]`** bắt buộc phải đăng ký đúng tên key.
-
-| # | Key trong `AudioManager` | Tên file | Trạng thái code | Mô tả âm thanh & Thời điểm phát | Ưu tiên |
-| :-: | :--- | :--- | :---: | :--- | :-: |
-| 1 | `wood_knock` | `SFX_WoodKnock.wav` | **`[ĐÃ GỌI TRONG CODE]`** | 2–3 tiếng gõ cửa gỗ trầm khi khách mới tới (`EncounterController`). | **P0** |
-| 2 | `ui_click` | `SFX_UiClick.wav` | **`[ĐÃ GỌI TRONG CODE]`** | Tiếng gõ gỗ/giấy dịu tai khi bấm nút, mở popup, qua câu thoại. | **P0** |
-| 3 | `page_flip` | `SFX_PageFlip.wav` | **`[ĐÃ GỌI TRONG CODE]`** | Tiếng lật trang giấy dó sột soạt khi mở/chuyển tab Sổ Hóa Vàng (`LedgerUI`). | **P0** |
-| 4 | `talisman_burn` | `SFX_TalismanBurn.wav` | **`[ĐÃ GỌI TRONG CODE]`** | Tiếng bùa giấy bốc cháy xèo nhanh (khi dùng bùa & khi Hộ Thân tự cháy). | **P0** |
-| 5 | `liberate_chime` | `SFX_LiberateChime.wav` | **`[ĐÃ GỌI TRONG CODE]`** | Tiếng chuông gió / khánh đồng ngân thanh thoát khi siêu thoát 1 Oán linh Đêm 5. | **P0** |
-| 6 | `talisman_kinhchieu` | `SFX_Talisman_KinhChieu.wav` | Bước 3 / 8 | Tiếng ngân thủy tinh trầm + luồng gió nhẹ khi quét Kính Chiếu. | **P0** |
-| 7 | `talisman_soibong` | `SFX_Talisman_SoiBong.wav` | Bước 3 / 8 | Tiếng bấc đèn dầu bùng sáng phụt nhẹ + âm trầm đổ bóng lên vách. | **P0** |
-| 8 | `talisman_epkhai` | `SFX_Talisman_EpKhai.wav` | Bước 3 / 8 | Tiếng châm hương xèo + âm trầm rung nhẹ ép khách khai thật. | **P0** |
-| 9 | `talisman_trogao` | `SFX_Talisman_TroGao.wav` | Bước 3 / 8 | Tiếng rắc hạt gạo & tro lạo xạo trên mặt bàn gỗ. | **P0** |
-| 10 | `talisman_hothan_set` | `SFX_Talisman_HoThanSet.wav` | Bước 3 / 8 | Tiếng miết giấy bùa dán xuống gầm quầy + ấn gỗ nhẹ. | **P1** |
-| 11 | `talisman_tinhquan` | `SFX_Talisman_TinhQuan.wav` | Bước 3 / 8 | Tiếng chuông đồng trầm ấm + hơi khói thanh tẩy hồi +1 Dương Khí. | **P1** |
-| 12 | `offer_serve` | `SFX_OfferServe.wav` | Bước 8 | Tiếng sột soạt đặt gói vàng mã lên bàn giao khách. | **P0** |
-| 13 | `exorcise_banish` | `SFX_ExorciseBanish.wav` | Bước 8 | Tiếng vỗ ấn lệnh dứt khoát + luồng gió rít ngắn xua ác linh. | **P0** |
-| 14 | `duongkhi_loss` | `SFX_DuongKhiLoss.wav` | Bước 8 | Tiếng nến tắt phụt + tiếng gió lạnh lướt qua khi mất -1 Dương Khí. | **P0** |
-| 15 | `spirit_scared` | `SFX_SpiritScared.wav` | Bước 8 | Tiếng thở hắt / giật mình lùi bước khi rắc nhầm Tro Gạo lên khách thiện. | **P1** |
-| 16 | `clue_unlock` | `SFX_ClueUnlock.wav` | Bước 8 | Tiếng bút lông chấm mực quẹt nhẹ khi ghi thêm trang mới vào Sổ Hóa Vàng. | **P1** |
-| 17 | `shop_buy` | `SFX_ShopBuy.wav` | Bước 3 / 8 | Tiếng nén hương / đồng xu chạm nhẹ khi mua bùa ở Cửa hàng cuối đêm. | **P1** |
-| 18 | `boat_craft` | `SFX_BoatCraft.wav` | Bước 4 / 8 | Tiếng gấp giấy + tiếng khánh ấm khi hoàn thành **Chiếc Đò Siêu Thoát** đầu Đêm 5. | **P1** |
-| 19 | `customer_leave` | `SFX_CustomerLeave.wav` | Bước 8 | Tiếng bước chân gỗ/đất ẩm rời khỏi cửa tiệm. | **P2** |
-| 20 | `dialogue_blip` | `SFX_DialogueBlip.wav` | Bước 8 | Tiếng gõ bút mực cực nhỏ khi chữ thoại chạy *(tùy chọn, bật âm lượng 0.25)*. | **P2** |
+1. **Xóa hoàn toàn nhánh dùng chung cũ:**
+   - Gỡ bỏ mọi mapping `Char_Evil_*`, `Char_Arch_*` và gỡ ngoại lệ cũ gán `n4_03` → `Char_N2_05_OngCaLan`.
+   - Nếu một `customerId` chưa có file ảnh trong `Assets/_Game/Art/Characters/` (ví dụ đang vẽ tới Đợt 3, chưa vẽ Đợt 4–5), chỉ `Debug.LogWarning` và **giữ nguyên placeholder**, tuyệt đối không gán chéo mặt khách khác.
+2. **Thứ tự dò tìm sprite cho mỗi `CustomerDataSO` (dựa trên `customer.customerId`, không phân biệt hoa thường):**
+   - **Bước 1 — Ngoại lệ duy nhất (Chú Bảy thật xuất hiện 4 đêm):**
+     - Nếu `customerId` ∈ `{ "n1_03", "n3_03", "n4_04", "n5_03" }` → load `Char_Core_ChuBay_Base.png` cho cả `baseSprite` và `revealedSprite`.
+   - **Bước 2 — Khớp tự động 1-1 theo `customerId` (bắt gọn cả 9 nhân vật Đợt 2A/2B còn lại lẫn toàn bộ 37 khách lẻ Đợt 3–5!):**
+     - Quét thư mục `Assets/_Game/Art/Characters/` (case-insensitive):
+       - **`baseSprite`:** Ưu tiên tìm chính xác `Char_{customerId}_Base.png` (vd: `Char_n1_02_Base.png`); nếu chưa thấy thì khớp tiền tố `Char_{customerId}_*_Base.png` (tự động bắt luôn Đợt 2A/2B như `Char_N2_04_ChuBayGia_Base.png`, `Char_N5_10_MeCuaAn_Base.png`!).
+       - **`revealedSprite`:** Ưu tiên tìm `Char_{customerId}_Revealed.png`, sau đó khớp `Char_{customerId}_*_Revealed.png`. Nếu không có file `_Revealed.png` (nhóm `LivingNormal` / `BenevolentSpirit`) → tự động gán `revealedSprite = baseSprite`.
+3. **Mapping các nhóm Art khác (giữ nguyên):**
+   - **6 Lá Bùa:** `Tal_01_KinhChieu` .. `Tal_06_TinhQuan` → `TalismanDataSO.icon`.
+   - **5 Món Lễ & Đò Giấy:** `Item_Offer_*` + `Boat_04_Icon_UI` → `OfferingDataSO.icon`; `Boat_01_Unmanned` / `Boat_02_Liberation` / `Boat_03_SpiritLight` → `CustomerStageUI`.
+   - **16 CG Ending:** Khớp trực tiếp `CG_End01_01..CG_End05_04` theo thứ tự slide của `Ending_01..05`; gán 5 khung `[Thumb]` vào `galleryThumbnail`.
 
 ---
 
-## 8. THỨ TỰ SẢN XUẤT NHANH NGAY SAU BƯỚC 4–5
+## 8. DANH SÁCH ÂM THANH (TÓM LƯỢC — CHI TIẾT XEM `Audio_Cue_Sheet.md`)
 
-1. **Đợt 1 (Khung xương — Bước 6A):** 4 lớp nền quầy hàng (`BG_Shop_*`), `UI_Dialogue_Box`, `UI_Panel_DarkWood`, `UI_Ledger_BookSpread`, nến Dương Khí, **6 Lá Bùa**, **4 Món lễ**, **Chiếc Đò Giấy (Không Người + Siêu Thoát + Đốm sáng)**. → *Thay sạch placeholder trong `GameplayScene`.*
-2. **Đợt 2 (Nội dung 5 Đêm & 5 Ending — Bước 6B):** Chân dung & vật phẩm khách theo bảng tổng hợp từ Bước 4 + bộ 6 bóng dùng chung + **12 CG Ending** (`MainMenu` & `EndingScene`).
-3. **Đợt 3 (Shader, Lighting & Audio — Bước 7–8):** 3 texture shader P0 (`PaperGrain`, `BurnDissolve`, `KinhChieuMask`) + URP 2D Lights → nạp 7 BGM, 4 Ambience, 14 SFX P0 vào `AudioManager` và `NightConfigSO`.
+Xem đầy đủ prompt sinh nhạc/Foley, thông số LUFS và hướng dẫn gắn vào `NightConfigSO` / `EndingDataSO` / `AudioManager.sfxLibrary` tại [Audio_Cue_Sheet.md](file:///f:/NgaBaHoaVang/NgaBaHoaVang/docs/art_audio/Audio_Cue_Sheet.md):
+- **BGM (`Audio/BGM/`, `.ogg`):** 9 track (`BGM_00_MainMenu`, `BGM_01_NightCalm`, `BGM_02_NightTense`, `BGM_03_NightApRam`, `BGM_04_NightFullMoon`, `BGM_End01_DarkMist`, `BGM_End02_CursedDrum`, `BGM_End03_Bittersweet`, `BGM_End05_PeacefulFerry`).
+- **Ambience (`Audio/Ambience/`, `.ogg`, chuẩn hóa `-14 LUFS`):** 4 track (`AMB_01_LightRainNight`, `AMB_02_HeavyRainRiver`, `AMB_03_StormApRam`, `AMB_04_FullMoonMist`).
+- **SFX (`Audio/SFX/`, `.wav`):** 7 key **P0 đã gọi sẵn trong C#** (`wood_knock`, `ui_click`, `page_flip`, `talisman_use`, `talisman_burn`, `rice_scatter`, `liberate_chime`) + 9 key **P1** mở rộng Bước 8 (`offer_serve`, `exorcise_banish`, `duongkhi_loss`, `lamp_flare`, `clue_unlock`, `shop_craft`, `boat_craft`, `evidence_drop`, `scapegoat_curse`).
+
+---
+
+## 9. LỘ TRÌNH SẢN XUẤT THEO ĐỢT (CẬP NHẬT)
+
+1. **Đợt 1 *(Đã tạo — Giữ nguyên)*:** Background quầy hàng 6 lớp, 6 Lá Bùa, Chiếc Đò Giấy (Thường + Siêu Thoát + SpiritLight), 4 Món lễ, 6 Bóng vách.
+2. **Đợt 2A *(Đã tạo — Giữ nguyên)*:** 6 nhân vật cốt truyện Đêm 1–4 (`Chú Bảy thật`, `Chú Bảy giả`, `Ông Cả Lân`, `Ông Năm Chèo`, `Ông Nội giả`, `Ông Ba Hào` — 10 ảnh).
+3. **Đợt 2B *(Đã tạo — Giữ nguyên)*:** 4 Linh hồn đò Đêm 5 (`Cô Ba Hàng Vải`, `Ông Tư Lái Đò`, `Bố An`, `Mẹ An` — 8 ảnh).
+4. **Đợt 3 *(Tiếp theo)*:** 16 khách lẻ Đêm 1 & Đêm 2 (**21 ảnh** — `Char_n1_*`, `Char_n2_*`).
+5. **Đợt 4:** 8 khách lẻ Đêm 3 (**11 ảnh** — `Char_n3_*`).
+6. **Đợt 5:** 13 khách lẻ Đêm 4 & Đêm 5 (**19 ảnh** — `Char_n4_*`, `Char_n5_*`).
+7. **Đợt 6:** 16 tranh CG Ending (`CG_End01_01` .. `CG_End05_04`) + UI 9-slice & Nến Dương Khí.
+8. **Đợt 7 (Bước 7–8):** 3 Texture Shader P0 (`FX_PaperGrain_Tile`, `FX_BurnDissolve_Noise`, `FX_KinhChieu_Mask`) + URP 2D Lights + trọn bộ Audio trong `Audio_Cue_Sheet.md`.

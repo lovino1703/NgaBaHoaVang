@@ -19,9 +19,9 @@ MonoBehaviour:
     len m\u1ECFng s\u1EDDn tay, \xE1nh m\u1EAFt b\u1ED3n ch\u1ED3n lo l\u1EAFng,
     hai b\xE0n tay n\u1EAFm ch\u1EB7t h\u01A1i run v\xE0 n\xF3i chuy\u1EC7n r\u1EA5t
     d\xE8 d\u1EB7t gi\u1EA5u gi\u1EBFm."
-  baseSprite: {fileID: 21300000, guid: 05a9b8e6c603f7a40bc7bbe72ad84c63, type: 3}
-  revealedSprite: {fileID: 21300000, guid: 05a9b8e6c603f7a40bc7bbe72ad84c63, type: 3}
-  shadowSprite: {fileID: 21300000, guid: 0d21095d423f1024ca64be4f06e74a89, type: 3}
+  baseSprite: {fileID: 21300000, guid: 9807e999bcbc51642931e794ff9921d9, type: 3}
+  revealedSprite: {fileID: 21300000, guid: 9807e999bcbc51642931e794ff9921d9, type: 3}
+  shadowSprite: {fileID: 21300000, guid: 6570c519504c77c4790d913d30bc0b66, type: 3}
   shadowType: 0
   shadowDescription: "B\xF3ng b\xE0 c\u1EE5 nh\u1ECF nh\u1EAFn \u0111\u1ED5 r\xF5
     n\xE9t v\xE0 \u0111\u1EC1u \u0111\u1EB7n l\xEAn v\xE1ch ti\u1EC7m."
@@ -30,7 +30,7 @@ MonoBehaviour:
   counterItemDescription: "G\xF3i gi\u1EA5y tr\u1EAFng nh\u1ECF d\xE2n qu\xEA hay
     b\u1ECF t\xFAi \u0111i \u0111\xEAm, \u0111\u1EB7t c\u1EA1nh m\u1EA5y t\u1EDD
     ti\u1EC1n l\u1EBB kh\xF4 r\xE1o."
-  counterItemSprite: {fileID: 21300000, guid: df8f11ed9c9f9f645bc40eb93caeb082, type: 3}
+  counterItemSprite: {fileID: 0}
   revealedCounterItemSprite: {fileID: 0}
   hiddenClues:
   - clueId: n2_08_clue

@@ -25,23 +25,23 @@ MonoBehaviour:
     O\xE1n linh B\u1EBFn C\u0169, t\xF4i c\u1EA5t k\u1EF9 chi\u1EBFc \u0111\xF2 v\xE0
     t\u1EF1 h\u1EE9a m\xF9a R\u1EB1m n\u0103m sau s\u1EBD \u0111\xF3n n\u1ED1t nh\u1EEFng
     ng\u01B0\u1EDDi c\xF2n s\xF3t l\u1EA1i."
-  galleryThumbnail: {fileID: 21300000, guid: 996dd598cb1b0c545aabbefe9cdbe92d, type: 3}
+  galleryThumbnail: {fileID: 21300000, guid: b5fffdf45e90f164f9a177f0b7a7be4c, type: 3}
   endingBgm: {fileID: 0}
   slides:
-  - cgSprite: {fileID: 21300000, guid: 996dd598cb1b0c545aabbefe9cdbe92d, type: 3}
+  - cgSprite: {fileID: 21300000, guid: 69e5cbe8258f260448f1587904efcf84, type: 3}
     narrationText: "R\u1EA1ng s\xE1ng 16 th\xE1ng B\u1EA3y, t\xF4i \u0111em con dao
       b\u1EA5m kh\u1EAFc t\xEAn 'H\xE0o', chi\u1EBFc m\u1EB7t d\xE2y chuy\u1EC1n
       b\u1EA1c c\u1EE7a m\u1EB9 v\xE0 t\u1EADp ghi ch\xE9p thu \u0111\u01B0\u1EE3c
       \u1EDF \u0110\xEAm 4 tr\xECnh b\xE1o c\xF4ng an. T\u1ED9i \xE1c c\u01B0\u1EDBp
       ti\u1EC1n v\xE0 c\u1EAFt d\xE2y \u0111\xF2 m\u01B0\u1EDDi l\u0103m n\u0103m
       tr\u01B0\u1EDBc cu\u1ED1i c\xF9ng c\u0169ng b\u1ECB ph\u01A1i b\xE0y."
-  - cgSprite: {fileID: 21300000, guid: 996dd598cb1b0c545aabbefe9cdbe92d, type: 3}
+  - cgSprite: {fileID: 21300000, guid: b5fffdf45e90f164f9a177f0b7a7be4c, type: 3}
     narrationText: "\xD4ng Ba H\xE0o \u0111\xE3 ph\u1EA3i tr\u1EA3 gi\xE1 tr\u01B0\u1EDBc
       ph\xE1p lu\u1EADt, n\u1ED7i oan c\u1EE7a l\xE3o l\xE1i \u0111\xF2 n\u0103m
       x\u01B0a \u0111\u01B0\u1EE3c g\u1ED9t s\u1EA1ch. Nh\u01B0ng nh\xECn Chi\u1EBFc
       \u0110\xF2 Si\xEAu Tho\xE1t v\u1EABn c\xF2n khuy\u1EBFt ch\u1ED7 tr\xEAn g\xF3c
       b\xE0n, l\xF2ng t\xF4i ch\u1EB3ng th\u1EC3 n\xE0o nh\u1EB9 h\u1EB3n."
-  - cgSprite: {fileID: 21300000, guid: 996dd598cb1b0c545aabbefe9cdbe92d, type: 3}
+  - cgSprite: {fileID: 21300000, guid: a1238a096b80ee549b773efa80c60cee, type: 3}
     narrationText: "\xD4ng n\u1ED9i v\u1EABn ch\u01B0a tr\u1EDF v\u1EC1, v\xE0 trang
       cu\u1ED1i S\u1ED5 H\xF3a V\xE0ng v\u1EABn \xE2m \u1EC9 l\u1EDDi \u0111\u1EBFm
       ng\u01B0\u1EE3c. T\xF4i c\u1EA5t k\u1EF9 chi\u1EBFc \u0111\xF2 b\xEAn cu\u1ED1n

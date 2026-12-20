@@ -30,4 +30,4 @@ MonoBehaviour:
   epKhaiBonusContent: 
   unlockNight: 3
   unlockedByDefault: 0
-  illustration: {fileID: 0}
+  illustration: {fileID: 21300000, guid: e8e960199704a8a4d82eed349598a312, type: 3}

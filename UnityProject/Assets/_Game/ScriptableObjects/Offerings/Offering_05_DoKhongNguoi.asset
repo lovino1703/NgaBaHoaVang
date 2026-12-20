@@ -16,6 +16,6 @@ MonoBehaviour:
   displayName: "Chi\u1EBFc \u0110\xF2 Gi\u1EA5y Kh\xF4ng Ng\u01B0\u1EDDi"
   description: "C\u1ED5 v\u1EADt gi\u1EA5y \xF4ng n\u1ED9i t\u1EF1 tay d\xE1n \u0111\u1EB7t
     tr\xEAn g\xF3c b\xE0n."
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: a3c0616f3d79f8841a6fa48a3a8d9c4f, type: 3}
   isUnmannedBoat: 1
   isLiberationBoat: 0

@@ -14,6 +14,7 @@ namespace NgaBaHoaVang.UI
     {
         [Header("Dữ liệu dự phòng khi khởi động từ MainMenuScene")]
         [SerializeField] private GameDatabaseSO fallbackDatabase;
+        [SerializeField] private AudioClip mainMenuBgm;
 
         [Header("Các nút điều hướng chính")]
         [SerializeField] private Button newGameButton;
@@ -44,6 +45,10 @@ namespace NgaBaHoaVang.UI
         {
             EnsureCoreManagers();
             GameManager.Instance?.SetGameState(GameState.MainMenu);
+            if (mainMenuBgm != null)
+            {
+                AudioManager.Instance?.PlayBgm(mainMenuBgm);
+            }
             RefreshMenuState();
         }
 

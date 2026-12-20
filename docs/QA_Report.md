@@ -174,3 +174,72 @@
   - Dòng 764: đổi `customer.troGaoPenaltyHuongHoa = 15;`.
   - `SyncTalismanBalance()` (`1229-1268`): cập nhật `SoiBong = 20`, `KinhChieu = 35`, `TroGao = 40`, `EpKhai = 60`, `TinhQuan = 65`, `HoThan = 80`.
   - **Trình tự chạy lại trong Unity Editor sau khi sửa:** `3. Cap nhat Buoc 3` → `5. Dung MainMenuScene & EndingScene` → **`4. Nap Kich Ban Dem 1-5 & 5 Ending`**.
+
+---
+
+## 6. Hậu kiểm Toàn Dự Án sau khi tích hợp Art (Đợt 2 — Đã duyệt chuyển Coder)
+
+> **Tình trạng trước đợt sửa này:** Toàn bộ 50 khách, 6 lá bùa (giá 35/20/60/40/80/65, phạt Tro Gạo = 15), 5 món lễ, 14 mục Sổ Hóa Vàng, 5 Ending (16 CG + 5 thumbnail) đã gắn Art thật; 0 Missing Script; 0 phần tử null trong `GameDatabase.asset`. Các hạng mục Mục 5 đã được cài đặt cơ bản đúng. Danh sách dưới đây là các lỗi/vấn đề mới phát hiện sau khi rà soát lại toàn bộ C#, ScriptableObject, Art 2D, 3 Scene, Shader/VFX và ProjectSettings.
+
+### 6.1. Ưu tiên Cao (Bắt buộc sửa)
+
+- **[R2-H1] Mất tiến độ Đêm 4 & Cửa hàng 4→5 khi thoát ở thoại mở đầu Đêm 5 (`NightFlowController.cs:152-161, 185-208`):**
+  - *Nguyên nhân:* `StartNight(5)` bỏ qua `SaveCurrentNightCheckpoint()` khi `shouldCraftBoatAfterIntro == true`, đợi đến `OnNightIntroFinished()` mới lưu. Nếu người chơi bấm `Menu → Về Menu` hoặc tắt game trong lúc đọc thoại mở đầu Đêm 5, `RunSave.json` vẫn giữ `currentNight = 4`, đẩy người chơi về lại đầu Đêm 4. Ngoài ra, nếu chơi lại Đêm 5 sau khi checkpoint đã lưu `hasCraftedOffering == true`, Chiếc Đò Siêu Thoát hiện sẵn ngay từ khung đầu và bỏ qua popup chế tạo, nhưng thoại mở đầu vẫn chạy lại đoạn `craftedBoatIntroDialogues`.
+  - *Yêu cầu sửa:*
+    1. Gọi `GameManager.Instance.SaveCurrentNightCheckpoint()` ngay trong `StartNight()` cho **mọi đêm kể cả Đêm 5** (không bọc điều kiện `if (!shouldCraftBoatAfterIntro)`), để lưu ngay trạng thái đầu Đêm 5 (`hasCraftedOffering = false`, giữ nguyên Dương Khí, Hương Hỏa và toàn bộ bùa mua ở Cửa hàng 4→5).
+    2. Giữ `OnNightIntroFinished()` chế tạo Đò (`SetHasCraftedOffering(true)` + hiện popup) và gọi lại `SaveCurrentNightCheckpoint()` **chỉ cập nhật `RunSave.json`** (hoặc giữ checkpoint đầu Đêm 5 ở trạng thái `hasCraftedOffering = false` để mỗi lần chơi lại Đêm 5 từ Checkpoint/Chọn Đêm đều phát đồng bộ lời thoại + biến hình Đò + popup).
+
+- **[R2-H2] Thiếu UI `detailIllustration` trên `LedgerUI` — 2 ảnh manh mối Sổ Hóa Vàng không bao giờ hiển thị (`GameplayScene.unity`, `ArtAutoBindTool.cs:1476-1516`, `LedgerUI.cs:174-180`):**
+  - *Nguyên nhân:* `Ledger_10_TrangNhatKyOngNoi.asset` đã gắn `Item_Story_DiaryPage.png` và `Ledger_12_ChungCuVaCongThuc.asset` đã gắn `Item_Story_CrimeEvidence.png`, nhưng trong `GameplayScene.unity`, `LedgerUI.detailIllustration` đang là `null` (`{fileID: 0}`) do chưa có object `Image` trên `RightPage`. Ngoài ra ảnh `Art/Items/Item_Story_LiberationRecipe.png` đã có sẵn nhưng chưa được gắn ở đâu.
+  - *Yêu cầu sửa:*
+    1. Tạo object `DetailIllustration` (có `Image` với `preserveAspect = true`, `raycastTarget = false`) bên trong `SoHoaVangBook/RightPage` và gán vào `LedgerUI.detailIllustration` (đồng bộ trong `ArtAutoBindTool.cs` / `Step2PrototypeSetupTool.cs`).
+    2. Trong `LedgerUI.DisplayEntry()`, khi `entry.illustration != null` thì bật `detailIllustration` (ví dụ chiếm phần trên `Y: 0.48..0.81` của `RightPage`) và co `DetailBodyScrollView` xuống `Y: 0.03..0.46`; khi `entry.illustration == null` thì ẩn `detailIllustration` và trả `DetailBodyScrollView` về full `Y: 0.03..0.81` để không lãng phí không gian đọc các mục chữ thuần.
+    3. *(Khuyến nghị tận dụng Art sẵn có)*: Bổ sung 1 `Image` tùy chọn trong `InspectPopup` (hoặc truyền `Sprite`) để hiển thị `Item_Story_LiberationRecipe.png` ngay trong popup *"CHẾ TẠO THÀNH CÔNG: CHIẾC ĐÒ SIÊU THOÁT"* đầu Đêm 5.
+
+- **[R2-H3] Sai thứ tự lớp (Sibling Order) của `InspectPopup`, `LedgerOverlay` và `TopHUD` (`GameplayScene.unity`, `ArtAutoBindTool.cs`):**
+  - *Nguyên nhân:* Trên `GameplayCanvas`, thứ tự hiện tại là `CustomerStageLayer [1]` (chứa `InspectPopup`) → `OilLampGlow_UI [2]` → `TalismanTray_Left [3]` → `DecisionPanel_Right [4]` → `OfferingPickerPopup [5]` → `DialogueBox_Bottom [6]` → `LedgerOverlay [7]` → `NightSummaryOverlay [8]` → `InterNightShopOverlay [9]` → **`TopHUD [10]`**.
+    - Khi đang mở `NightSummaryOverlay` hoặc `InterNightShopOverlay`, nút **Sổ Hóa Vàng** trên `TopHUD` vẫn bấm được nhưng `LedgerOverlay [7]` bị mở chìm phía sau, gây cảm giác liệt nút và chặn màn hình khi vừa sang đêm mới.
+    - `InspectPopup` nằm trong `CustomerStageLayer [1]` nên bị `OilLampGlow_UI [2]` chiếu đè lên nửa trái chữ và bị `OfferingPickerPopup [5]` đè lên trên.
+  - *Yêu cầu sửa:*
+    1. Tách `InspectPopup` lên làm con trực tiếp của `GameplayCanvas` (đặt trên `DialogueBox_Bottom` và dưới `LedgerOverlay`, kèm tấm nền mờ `raycastTarget = true` chặn bấm xuyên xuống khay bùa/bảng quyết định khi popup đang mở).
+    2. Đặt `LedgerOverlay` lên **trên** `NightSummaryOverlay` & `InterNightShopOverlay` (hoặc vô hiệu hóa nút mở Sổ trên `TopHUD` và tự đóng Sổ khi mở màn Tổng kết / Cửa hàng giữa đêm).
+    3. Thứ tự khuyến nghị trên `GameplayCanvas` (dưới → trên): `ShopBackground` → `CustomerStageLayer` → `OilLampGlow_UI` → `TalismanTray_Left` → `DecisionPanel_Right` → `OfferingPickerPopup` → `DialogueBox_Bottom` → `InspectPopup` → `TopHUD` → `NightSummaryOverlay` → `InterNightShopOverlay` → `LedgerOverlay` → `ToastPanel` → `ConfirmDialogOverlay` → *(1 lớp Grain/Vignette duy nhất)*.
+
+### 6.2. Ưu tiên Trung bình (Nên sửa để sạch UX, VFX và dữ liệu)
+
+- **[R2-M1] Chồng 2 lớp Paper Grain toàn màn hình & dư hệ thống VFX/Light2D chưa nối (`GameplayScene.unity`, `ArtAutoBindTool.cs`, `Step7VfxSetupTool.cs`):**
+  - *Nguyên nhân:* `GameplayCanvas` đang bật đồng thời cả `PaperGrainVignetteOverlay` (`MAT_PaperGrainVignette.mat`) lẫn `PaperGrainOverlay` (`UI_PaperGrainMultiply.mat`), gây gấp đôi vân giấy và gấp đôi fill-rate. Đồng thời `GameplayCanvas` là `Screen Space - Overlay` (`m_RenderMode: 0`) nên `_Lighting2D` (`Global_Light2D` + `OilLamp_Light2D`) không tác động được lên bất kỳ UI nào. 3 texture `FX_BurnDissolve_Noise.png`, `FX_KinhChieu_Mask.png`, `FX_PaperGrain_Tile.png` bị lặp ở cả `Art/Materials/` lẫn `Shaders/Textures/`.
+  - *Yêu cầu sửa:*
+    1. Chỉ giữ **1 lớp overlay toàn màn hình duy nhất** trên `GameplayCanvas` (nếu giữ `PaperGrainVignetteOverlay` vì có cả Vignette + Mist thì tắt/xóa `PaperGrainOverlay`; hoặc nếu thích chất liệu Multiply của `UI_PaperGrainMultiply` thì đặt `_GrainIntensity = 0` trong `MAT_PaperGrainVignette` để chỉ giữ Vignette).
+    2. Xóa hoặc vô hiệu hóa cụm `_Lighting2D` thừa trong `GameplayScene.unity` (giữ `OilLampFlicker2D` chạy trực tiếp trên `OilLampGlow_UI`), và gọi `OilLampFlicker2D.TriggerFlare()` khi người chơi dùng **Bùa Soi Bóng** (`TalismanController.cs`).
+    3. Hợp nhất 3 texture `FX_*` về một thư mục duy nhất (`Art/Materials/` hoặc `Shaders/Textures/`), bỏ bản trùng lặp.
+
+- **[R2-M2] Phím `Space` / `Enter` trong `DialogueUI` tua thoại xuyên qua Popup đang mở (`DialogueUI.cs:60-68`):**
+  - *Nguyên nhân:* `DialogueUI.Update()` chỉ kiểm tra `if (!_isActive) return;`, không kiểm tra xem `LedgerUI`, `ConfirmDialogUI` hay `InspectPopup` có đang mở hay không.
+  - *Yêu cầu sửa:* Bổ sung kiểm tra trạng thái modal đang mở (ví dụ `LedgerUI.IsOpen`, `ConfirmDialogUI.IsOpen`, hoặc `CustomerStageUI.IsInspectPopupOpen`) trong `DialogueUI.Update()` — nếu có bất kỳ popup nào đang mở thì bỏ qua phím `Space` / `Return`.
+
+- **[R2-M3] Cache tồn kho Shop giữa đêm vô hiệu hóa bảo hiểm `DuongKhi <= 2` / `HoThan` khi chơi lại đêm (`InterNightShopUI.cs:145-157, 330-346`):**
+  - *Nguyên nhân:* Khi `savedRoll != null`, code lấy thẳng `savedCount` mà không áp lại điều kiện sàn tối thiểu `>= 1` cho `TinhQuan` (khi `DuongKhi <= 2`) và `HoThan` (khi `HasDiaryPage && count == 0 && !IsHoThanArmed`).
+  - *Yêu cầu sửa:* Ngay sau khi lấy `rolledStock` từ `savedRoll`, áp lại sàn bảo hiểm:
+    - Nếu `type == TalismanType.TinhQuan && GameManager.Instance.DuongKhi <= 2` → `rolledStock = Mathf.Max(rolledStock, 1);`
+    - Nếu `type == TalismanType.HoThan && StoryFlagManager.Instance.HasDiaryPage && GetTalismanCount(HoThan) == 0 && !IsHoThanArmed` → `rolledStock = Mathf.Max(rolledStock, 1);`
+
+- **[R2-M4] Gỡ tham chiếu Placeholder `PH_CounterItem.png` trên toàn bộ 50 `CustomerDataSO` (`CustomerStageUI.cs:196`, `Step4StoryImportTool.cs:937-939`):**
+  - *Nguyên nhân:* Toàn bộ 50 asset khách vẫn trỏ `counterItemSprite` tới `Art/UI/GeneratedPlaceholders/PH_CounterItem.png`; nếu xóa thư mục `GeneratedPlaceholders/` trước khi đóng gói sẽ gây `Missing Sprite` hàng loạt.
+  - *Yêu cầu sửa:* Xóa tham chiếu `PH_CounterItem.png` trên 50 `CustomerDataSO` (gán về `null` hoặc thay bằng 1 sprite khung vật phẩm chính thức trong `Art/UI/`), và trong `CustomerStageUI.ShowCustomer()` chỉ ghi đè `counterItemImage.sprite` khi `customer.counterItemSprite != null` để không làm mất sprite nền mặc định của `CounterItemSlot`.
+
+### 6.3. Hoàn thiện & Chuẩn bị đóng gói Build (Polish / Pre-Release)
+
+- **[R2-L1] Bố cục `GameSubtitle` vs `TitleLogoImage` ở `MainMenuScene.unity`:** `TitleLogoImage` (`Y: 0.72..0.96`) và `GameSubtitle` (`Y: 0.69..0.76`, đang `active=1`) đang giao nhau ở khoảng `Y: 0.72..0.76`. Kiểm tra trên Game View nhiều tỉ lệ màn hình và hạ `GameSubtitle` xuống khoảng `Y: 0.64..0.71` (hoặc ẩn nếu logo đã đủ ý).
+- **[R2-L2] Hiển thị icon 6 lá bùa trong `InterNightShopUI` (`InterNightShopUI.cs:159-185`):** Bổ sung `IconImage` vào `ShopRowTemplate` (tương tự `TalismanSlotTemplate` và `OfferingBtnTemplate`) để hiển thị `Tal_01..06` đồng bộ toàn game.
+- **[R2-L3] Âm thanh (`Assets/_Game/Audio/`):** Hiện đang có 0 file audio (`NightConfig_01..05.bgmClip/ambienceClip = null`, `MainMenuController.mainMenuBgm = null`). Sau khi thêm BGM, Ambience và SFX vào `Assets/_Game/Audio/`, chạy `AudioAutoBindTool` để tự động gắn vào 5 NightConfig, MainMenuScene và AudioManager.
+- **[R2-L4] Cấu hình `ProjectSettings.asset` & tối ưu Texture Art (729.5 MB):**
+  - Đổi `productName` từ `UnityProject` sang tên game chính thức (vd: `Nga Ba Hoa Vang`) và `companyName` khỏi `DefaultCompany` để tiêu đề cửa sổ `.exe` và đường dẫn lưu Save (`persistentDataPath`) chuẩn chỉnh.
+  - Giảm `maxTextureSize` theo nhóm sử dụng (icon bùa `Tal_01..06` và item nhỏ: `512`; chân dung/bóng nhân vật: `1024`; giữ `2048` cho BG/CG) và dọn ảnh thừa chưa dùng (`Art/Talismans/Tal_05_HoThan_UnderDesk.png`, thư mục `GeneratedPlaceholders/` sau khi hoàn tất `[R2-M4]`).
+
+### 6.4. Checklist kiểm thử nhanh sau khi Coder sửa Đợt 2
+1. Hoàn thành Đêm 4 (đã có Chứng cứ), mua bùa ở Cửa hàng 4→5, sang Đêm 5 rồi bấm `Menu → Về Menu` **ngay ở dòng thoại mở đầu Đêm 5** → bấm `Tiếp Tục`: phải vào lại đúng đầu Đêm 5 (không lùi về Đêm 4), vẫn còn đủ bùa đã mua, và chạy lại đúng nhịp chế tạo Đò + popup.
+2. Mở Sổ Hóa Vàng chọn mục Đêm 3 (`Trang Nhật Ký Ông Nội`) và Đêm 4 (`Chứng Cứ & Công Thức`): phải thấy rõ 2 ảnh minh họa `Item_Story_DiaryPage` và `Item_Story_CrimeEvidence`, không bị tràn chữ.
+3. Mở Sổ Hóa Vàng khi đang ở màn Tổng kết đêm / Cửa hàng giữa đêm (không bị chìm sau nền), và mở `InspectPopup` / Popup chế tạo Đò Đêm 5 (không bị quầng đèn dầu `OilLampGlow_UI` chiếu đè chữ).
+4. Mở Sổ Hóa Vàng hoặc popup `Về Menu` giữa đoạn thoại rồi nhấn `Space` / `Enter`: thoại phía sau không được nhảy dòng.
+5. Kiểm tra `GameplayCanvas` chỉ còn 1 lớp Paper Grain hoạt động và sau khi ẩn/xóa `GeneratedPlaceholders/` không phát sinh bất kỳ lỗi `Missing Sprite` nào trên cả 3 Scene và 50 khách.

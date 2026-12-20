@@ -23,22 +23,22 @@ MonoBehaviour:
     Chi\u1EBFc \u0110\xF2 Kh\xF4ng Ng\u01B0\u1EDDi, nh\u01B0ng \xF4ng n\u1ED9i v\u1EABn
     b\u1EB7t v\xF4 \xE2m t\xEDn v\xE0 cu\u1ED1n S\u1ED5 H\xF3a V\xE0ng l\u1EA1i hi\u1EC7n
     d\xF2ng ch\u1EEF \u0111\u1EBFm ng\u01B0\u1EE3c cho n\u0103m sau."
-  galleryThumbnail: {fileID: 21300000, guid: 96bdaad9ab0148f4789f2c951c2689fb, type: 3}
+  galleryThumbnail: {fileID: 21300000, guid: 0cb75fa3652e211429d21cc7f8c9999f, type: 3}
   endingBgm: {fileID: 0}
   slides:
-  - cgSprite: {fileID: 21300000, guid: 96bdaad9ab0148f4789f2c951c2689fb, type: 3}
+  - cgSprite: {fileID: 21300000, guid: 8e614b219a120c94782ab01a81c040c9, type: 3}
     narrationText: "\xC1nh n\u1EAFng s\u1EDBm ng\xE0y 16 th\xE1ng B\u1EA3y r\u1ECDi
       qua khe c\u1EEDa g\u1ED7. S\u01B0\u01A1ng m\xF9 ngo\xE0i B\u1EBFn C\u0169 d\u1EA7n
       r\xFAt xu\u1ED1ng m\u1EB7t s\xF4ng, ti\u1EBFng rao s\xE1ng quen thu\u1ED9c
       l\u1EA1i vang l\xEAn ngo\xE0i \u0111\u1EA7u ng\xF5."
-  - cgSprite: {fileID: 21300000, guid: 96bdaad9ab0148f4789f2c951c2689fb, type: 3}
+  - cgSprite: {fileID: 21300000, guid: cb9425ad8d0633441810a780aa6c6af9, type: 3}
     narrationText: "T\xF4i \u0111\xE3 tr\u1EE5 v\u1EEFng qua n\u0103m \u0111\xEAm
       th\u1EED th\xE1ch v\xE0 gi\u1EEF \u0111\u01B0\u1EE3c Chi\u1EBFc \u0110\xF2
       Kh\xF4ng Ng\u01B0\u1EDDi kh\u1ECFi tay k\u1EBB gian. Th\u1EBF nh\u01B0ng nh\u1EEFng
       linh h\u1ED3n oan \u1EE9c n\u0103m x\u01B0a v\u1EABn ch\u1EC9 c\xF3 th\u1EC3
       l\u1EB7ng l\u1EBD r\u1EDDi \u0111i trong n\u01B0\u1EDBc m\u1EAFt, c\xF2n \xF4ng
       n\u1ED9i v\u1EABn b\u1EB7t v\xF4 \xE2m t\xEDn."
-  - cgSprite: {fileID: 21300000, guid: 96bdaad9ab0148f4789f2c951c2689fb, type: 3}
+  - cgSprite: {fileID: 21300000, guid: 0cb75fa3652e211429d21cc7f8c9999f, type: 3}
     narrationText: "Khi t\xF4i kh\xE9p cu\u1ED1n S\u1ED5 H\xF3a V\xE0ng l\u1EA1i,
       \u1EDF trang cu\u1ED1i b\u1ED7ng r\u1EC9 ra h\xE0ng ch\u1EEF m\u1EF1c \u0111\u1ECF
       m\u1EDBi: 'N\u1EE3 B\u1EBFn C\u0169 ch\u01B0a d\u1EE9t. H\u1EB9n m\xF9a R\u1EB1m

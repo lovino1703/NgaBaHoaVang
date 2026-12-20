@@ -39,6 +39,7 @@ namespace NgaBaHoaVang.UI
             public TalismanDataSO Data;
             public Button Button;
             public Image Background;
+            public Image IconImage;
             public TMP_Text NameText;
             public TMP_Text StatusText;
         }
@@ -52,6 +53,11 @@ namespace NgaBaHoaVang.UI
             if (useSelectedButton != null)
             {
                 useSelectedButton.onClick.AddListener(OnUseSelectedClicked);
+            }
+
+            if (hoThanStatusText != null)
+            {
+                hoThanStatusText.gameObject.SetActive(false);
             }
         }
 
@@ -115,6 +121,18 @@ namespace NgaBaHoaVang.UI
 
                 TMP_Text nameText = FindChildText(btn.transform, "NameText");
                 TMP_Text statusText = FindChildText(btn.transform, "CountText");
+                Transform iconTf = btn.transform.Find("IconImage");
+                Image iconImage = iconTf != null ? iconTf.GetComponent<Image>() : null;
+                if (iconImage != null)
+                {
+                    bool hasIcon = data.icon != null;
+                    iconImage.gameObject.SetActive(hasIcon);
+                    if (hasIcon)
+                    {
+                        iconImage.sprite = data.icon;
+                        iconImage.preserveAspect = true;
+                    }
+                }
 
                 // Fallback an toàn nếu người dùng tự kéo prefab tùy chỉnh
                 if (nameText == null || statusText == null)
@@ -132,6 +150,7 @@ namespace NgaBaHoaVang.UI
                     Data = data,
                     Button = btn,
                     Background = btn.GetComponent<Image>(),
+                    IconImage = iconImage,
                     NameText = nameText,
                     StatusText = statusText
                 });
@@ -166,6 +185,12 @@ namespace NgaBaHoaVang.UI
                 bool alreadyUsed = talismanController != null && talismanController.HasUsedOnCurrentCustomer(type);
                 bool canUseNow = talismanController != null && talismanController.CanUseTalisman(type, out _);
                 bool isSelected = _selectedTalisman != null && _selectedTalisman.talismanType == type;
+
+                if (view.IconImage != null && view.Data.icon != null)
+                {
+                    view.IconImage.sprite = view.Data.icon;
+                    view.IconImage.color = unlocked ? Color.white : new Color(0.55f, 0.50f, 0.45f, 0.55f);
+                }
 
                 if (view.NameText != null)
                 {
@@ -229,11 +254,8 @@ namespace NgaBaHoaVang.UI
 
             if (hoThanStatusText != null)
             {
-                hoThanStatusText.gameObject.SetActive(isHoThanArmed);
-                if (isHoThanArmed)
-                {
-                    hoThanStatusText.text = "Dưới quầy: Bùa Hộ Thân ĐANG BẬT";
-                }
+                // Đã bỏ dòng chữ phụ "Dưới quầy: Bùa Hộ Thân ĐANG BẬT" cho gọn giao diện
+                hoThanStatusText.gameObject.SetActive(false);
             }
 
             RefreshSelectedDetailPanel();

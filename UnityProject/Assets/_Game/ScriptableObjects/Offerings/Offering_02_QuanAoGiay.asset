@@ -16,6 +16,6 @@ MonoBehaviour:
   displayName: "Qu\u1EA7n \xC1o Gi\u1EA5y (\xC1o Binh)"
   description: "L\u1EC5 y ph\u1EE5c gi\u1EA5y d\xE0nh cho vong linh thi\u1EC7n hay
     ng\u01B0\u1EDDi th\xE2n c\xFAng m\xF9a Vu Lan."
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 060816a3cc9f63145a6793fab306e647, type: 3}
   isUnmannedBoat: 0
   isLiberationBoat: 0

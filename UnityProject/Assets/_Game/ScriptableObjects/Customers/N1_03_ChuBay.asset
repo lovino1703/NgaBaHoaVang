@@ -19,16 +19,16 @@ MonoBehaviour:
     n\u0103m m\u01B0\u01A1i, d\xE1ng ng\u01B0\u1EDDi kh\u1EAFc kh\u1ED5 m\xE0 g\u1EA7n
     g\u0169i, tay x\xE1ch g\xF3i gi\u1EA5y b\xE1o nh\u1ECF, \xE1nh m\u1EAFt \u0111\u1EA7y
     v\u1EBB s\u1ED1t ru\u1ED9t h\u1ECFi th\u0103m \xF4ng n\u1ED9i."
-  baseSprite: {fileID: 21300000, guid: d27458cc884766d47a049b96d5de0290, type: 3}
-  revealedSprite: {fileID: 21300000, guid: d27458cc884766d47a049b96d5de0290, type: 3}
-  shadowSprite: {fileID: 21300000, guid: 0d21095d423f1024ca64be4f06e74a89, type: 3}
+  baseSprite: {fileID: 21300000, guid: b518d792521c5084ebadece41efe4293, type: 3}
+  revealedSprite: {fileID: 21300000, guid: b518d792521c5084ebadece41efe4293, type: 3}
+  shadowSprite: {fileID: 21300000, guid: 04aedf2b888cb8d44a59d4804ac5c8bc, type: 3}
   shadowType: 0
   shadowDescription: "B\xF3ng ch\xFA B\u1EA3y r\xF5 n\xE9t, h\u01A1i khom l\u01B0ng
     b\xEAn \xE1nh \u0111\xE8n d\u1EA7u \u1EA5m."
   counterItemName: "G\xF3i tr\xE0 m\u1EA1n kh\xF4"
   counterItemDescription: "G\xF3i tr\xE0 c\u1ED9t d\xE2y l\u1EA1t mang sang g\u1EEDi
     cho \xF4ng n\u1ED9i u\u1ED1ng n\u01B0\u1EDBc."
-  counterItemSprite: {fileID: 21300000, guid: df8f11ed9c9f9f645bc40eb93caeb082, type: 3}
+  counterItemSprite: {fileID: 0}
   revealedCounterItemSprite: {fileID: 0}
   hiddenClues:
   - clueId: n1_03_clue

@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using NgaBaHoaVang.Core;
 using NgaBaHoaVang.Data;
+using NgaBaHoaVang.VFX;
 
 namespace NgaBaHoaVang.Gameplay
 {
@@ -11,8 +12,9 @@ namespace NgaBaHoaVang.Gameplay
     /// </summary>
     public class TalismanController : MonoBehaviour
     {
-        [Header("Liên kết Gameplay")]
+        [Header("Liên kết Gameplay & VFX")]
         [SerializeField] private EncounterController encounterController;
+        [SerializeField] private OilLampFlicker2D oilLampFlicker;
 
         public event Action<TalismanType> OnTalismanUsed;
         public event Action OnTalismanStateChanged;
@@ -217,6 +219,7 @@ namespace NgaBaHoaVang.Gameplay
                         return false;
                     }
                     AudioManager.Instance?.PlaySfx("talisman_use");
+                    TriggerOilLampFlare();
                     encounterController.NotifySoiBongUsed();
                     break;
 
@@ -287,6 +290,15 @@ namespace NgaBaHoaVang.Gameplay
             OnTalismanUsed?.Invoke(TalismanType.TinhQuan);
             OnTalismanStateChanged?.Invoke();
             return true;
+        }
+
+        private void TriggerOilLampFlare()
+        {
+            if (oilLampFlicker == null)
+            {
+                oilLampFlicker = FindObjectOfType<OilLampFlicker2D>();
+            }
+            oilLampFlicker?.TriggerFlare(1.55f, 1.0f);
         }
 
         private HiddenClueData PickNextHiddenClue(CustomerDataSO customer, int index)

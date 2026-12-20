@@ -19,16 +19,16 @@ MonoBehaviour:
     \u1EA9m s\u01B0\u01A1ng \u0111\xEAm, n\u01B0\u1EDBc da t\xE1i nh\u1EE3t, b\xE0n
     tay \u0111\u1EB7t kh\u1EBD l\xEAn m\xE9p qu\u1EA7y l\u1EA1nh ng\u1EAFt, gi\u1ECDng
     n\xF3i r\u1EA5t nh\u1EB9 v\xE0 bu\u1ED3n."
-  baseSprite: {fileID: 21300000, guid: c58836e5eeb00204d8ee0951b2945834, type: 3}
-  revealedSprite: {fileID: 21300000, guid: c58836e5eeb00204d8ee0951b2945834, type: 3}
-  shadowSprite: {fileID: 21300000, guid: e3716b7ca21b44b469fbdabe3aa59322, type: 3}
+  baseSprite: {fileID: 21300000, guid: f02d1ad81ac153946852ee8b4c33a578, type: 3}
+  revealedSprite: {fileID: 21300000, guid: f02d1ad81ac153946852ee8b4c33a578, type: 3}
+  shadowSprite: {fileID: 21300000, guid: 81e56feb57d29fe4ab3dc2f7b6705ae0, type: 3}
   shadowType: 1
   shadowDescription: "B\xF3ng ng\u01B0\u1EDDi tr\xEAn v\xE1ch m\u1EDD nh\u1EA1t nh\u01B0
     l\xE0n kh\xF3i s\u01B0\u01A1ng \u2014 d\u1EA5u hi\u1EC7u c\u1EE7a Vong linh thi\u1EC7n."
   counterItemName: "\u0110\u1ED3ng xu c\u1ED5 r\u1EC9 xanh"
   counterItemDescription: "\u0110\u1ED3ng ti\u1EC1n c\u0169 l\u1EA1nh ng\u1EAFt,
     h\u01A1i \u1EA9m s\u01B0\u01A1ng \u0111\xEAm."
-  counterItemSprite: {fileID: 21300000, guid: df8f11ed9c9f9f645bc40eb93caeb082, type: 3}
+  counterItemSprite: {fileID: 0}
   revealedCounterItemSprite: {fileID: 0}
   hiddenClues:
   - clueId: n1_04_clue

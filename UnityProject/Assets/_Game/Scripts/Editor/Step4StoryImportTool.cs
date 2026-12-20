@@ -731,7 +731,7 @@ namespace NgaBaHoaVang.Editor
             customer.customerType = customerType;
             customer.appearanceNote = appearanceNote;
 
-            SyncPlaceholderSprites(customer, customerId, customerType, shadowType, sprites);
+            SyncPlaceholderSprites(customer, customerId, customerType, shadowType, shadowDesc, sprites);
 
             customer.shadowType = shadowType;
             customer.shadowDescription = shadowDesc;
@@ -896,6 +896,7 @@ namespace NgaBaHoaVang.Editor
             string customerId,
             CustomerType type,
             ShadowType shadowType,
+            string shadowDesc,
             PlaceholderSpriteSet sprites)
         {
             if (IsPlaceholderOrNull(customer.baseSprite))
@@ -926,19 +927,102 @@ namespace NgaBaHoaVang.Editor
                     : customer.baseSprite;
             }
 
-            if (IsPlaceholderOrNull(customer.shadowSprite))
+            bool shadowTypeChanged = customer.shadowType != shadowType;
+            bool shadowSpriteMismatch = IsShadowSpriteMismatched(customer.shadowSprite, shadowType);
+            if (IsPlaceholderOrNull(customer.shadowSprite) || shadowTypeChanged || shadowSpriteMismatch)
             {
-                customer.shadowSprite = shadowType switch
-                {
-                    ShadowType.FaintSpirit => sprites.ShadowFaint,
-                    ShadowType.DistortedOrNone => sprites.ShadowDistorted,
-                    _ => sprites.ShadowNormal
-                };
+                customer.shadowSprite = ResolveRealOrPlaceholderShadow(customer.displayName, shadowType, shadowDesc, sprites);
             }
 
-            if (IsPlaceholderOrNull(customer.counterItemSprite))
+            // R2-M4: Không gắn PH_CounterItem.png từ GeneratedPlaceholders nữa; gỡ về null nếu vẫn đang trỏ placeholder
+            if (customer.counterItemSprite != null && IsPlaceholderOrNull(customer.counterItemSprite))
             {
-                customer.counterItemSprite = sprites.CounterItem;
+                customer.counterItemSprite = null;
+            }
+        }
+
+        private static bool IsShadowSpriteMismatched(Sprite currentSprite, ShadowType targetType)
+        {
+            if (currentSprite == null)
+            {
+                return targetType != ShadowType.DistortedOrNone;
+            }
+
+            string spriteName = currentSprite.name ?? string.Empty;
+            return targetType switch
+            {
+                ShadowType.FaintSpirit => !spriteName.StartsWith("Shadow_Faint", StringComparison.OrdinalIgnoreCase),
+                ShadowType.Normal => !spriteName.StartsWith("Shadow_Normal", StringComparison.OrdinalIgnoreCase),
+                ShadowType.DistortedOrNone => !spriteName.StartsWith("Shadow_Distorted", StringComparison.OrdinalIgnoreCase),
+                _ => false
+            };
+        }
+
+        private static Sprite ResolveRealOrPlaceholderShadow(
+            string displayName,
+            ShadowType shadowType,
+            string shadowDesc,
+            PlaceholderSpriteSet sprites)
+        {
+            const string charArtDir = "Assets/_Game/Art/Characters";
+            string desc = shadowDesc ?? string.Empty;
+            string name = displayName ?? string.Empty;
+
+            switch (shadowType)
+            {
+                case ShadowType.FaintSpirit:
+                {
+                    Sprite realFaint = AssetDatabase.LoadAssetAtPath<Sprite>($"{charArtDir}/Shadow_Faint_Spirit.png");
+                    return realFaint != null ? realFaint : sprites.ShadowFaint;
+                }
+
+                case ShadowType.DistortedOrNone:
+                {
+                    if (desc.IndexOf("không hề có bóng", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        desc.IndexOf("không có bóng", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        desc.IndexOf("không hề có hình bóng", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        return null;
+                    }
+
+                    bool preferTendrils =
+                        desc.IndexOf("rong", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        desc.IndexOf("rêu", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        desc.IndexOf("lưới", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        desc.IndexOf("dây", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        desc.IndexOf("quấn", StringComparison.OrdinalIgnoreCase) >= 0;
+
+                    Sprite realDistorted = AssetDatabase.LoadAssetAtPath<Sprite>(
+                        preferTendrils ? $"{charArtDir}/Shadow_Distorted_Tendrils.png" : $"{charArtDir}/Shadow_Distorted_Tall.png");
+                    if (realDistorted == null)
+                    {
+                        realDistorted = AssetDatabase.LoadAssetAtPath<Sprite>($"{charArtDir}/Shadow_Distorted_Tall.png");
+                    }
+                    return realDistorted != null ? realDistorted : sprites.ShadowDistorted;
+                }
+
+                default:
+                {
+                    string fileName = "Shadow_Normal_Male.png";
+                    if (name.IndexOf("Cụ", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        name.IndexOf("Ông", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        name.IndexOf("Bà", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        name.IndexOf("Lão", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        fileName = "Shadow_Normal_Elder.png";
+                    }
+                    else if (name.IndexOf("Cô", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             name.IndexOf("Chị", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             name.IndexOf("Phụ Nữ", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             name.IndexOf("Gái", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             name.IndexOf("Mẹ", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        fileName = "Shadow_Normal_Female.png";
+                    }
+
+                    Sprite realNormal = AssetDatabase.LoadAssetAtPath<Sprite>($"{charArtDir}/{fileName}");
+                    return realNormal != null ? realNormal : sprites.ShadowNormal;
+                }
             }
         }
 

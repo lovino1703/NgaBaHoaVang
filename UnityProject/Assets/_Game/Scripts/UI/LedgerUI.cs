@@ -117,7 +117,7 @@ namespace NgaBaHoaVang.UI
             {
                 if (detailTitleText != null) detailTitleText.text = "Chưa có ghi chép";
                 if (detailBodyText != null) detailBodyText.text = "Những manh mối và vật chứng thu thập trong các đêm sẽ tự động lưu tại trang này.";
-                if (detailIllustration != null) detailIllustration.gameObject.SetActive(false);
+                ApplyDetailIllustrationLayout(null);
                 return;
             }
 
@@ -166,17 +166,39 @@ namespace NgaBaHoaVang.UI
                 detailScrollRect = detailBodyText.GetComponentInParent<ScrollRect>(true);
             }
 
+            ApplyDetailIllustrationLayout(entry.illustration);
+
             if (detailScrollRect != null)
             {
                 Canvas.ForceUpdateCanvases();
                 detailScrollRect.verticalNormalizedPosition = 1f;
             }
+        }
 
+        private void ApplyDetailIllustrationLayout(Sprite illustration)
+        {
+            bool hasImg = detailIllustration != null && illustration != null;
             if (detailIllustration != null)
             {
-                bool hasImg = entry.illustration != null;
                 detailIllustration.gameObject.SetActive(hasImg);
-                if (hasImg) detailIllustration.sprite = entry.illustration;
+                if (hasImg)
+                {
+                    detailIllustration.sprite = illustration;
+                    detailIllustration.preserveAspect = true;
+                }
+            }
+
+            // R2-H2: Co vùng chữ xuống Y: 0.03..0.46 khi có ảnh minh họa, trả về full Y: 0.03..0.81 khi chỉ có chữ
+            if (detailScrollRect != null)
+            {
+                RectTransform scrollRt = detailScrollRect.GetComponent<RectTransform>();
+                if (scrollRt != null)
+                {
+                    scrollRt.anchorMin = new Vector2(0.03f, 0.03f);
+                    scrollRt.anchorMax = new Vector2(0.97f, hasImg ? 0.46f : 0.81f);
+                    scrollRt.offsetMin = Vector2.zero;
+                    scrollRt.offsetMax = Vector2.zero;
+                }
             }
         }
     }

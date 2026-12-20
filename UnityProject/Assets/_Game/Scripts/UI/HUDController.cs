@@ -16,6 +16,8 @@ namespace NgaBaHoaVang.UI
     {
         [Header("Dương Khí (4 ngọn nến/hồn đăng)")]
         [SerializeField] private List<Image> candleIcons = new List<Image>();
+        [SerializeField] private Sprite litCandleSprite;
+        [SerializeField] private Sprite extinguishedCandleSprite;
         [SerializeField] private Color litCandleColor = new Color(0.95f, 0.72f, 0.25f, 1f);
         [SerializeField] private Color extinguishedCandleColor = new Color(0.28f, 0.28f, 0.30f, 0.65f);
         [SerializeField] private TMP_Text duongKhiValueText;
@@ -55,6 +57,7 @@ namespace NgaBaHoaVang.UI
 
             if (toastPanel != null) toastPanel.SetActive(false);
             if (ledgerUnreadDot != null) ledgerUnreadDot.SetActive(false);
+            if (hoThanBadgeObject != null) hoThanBadgeObject.SetActive(false);
         }
 
         private void OnEnable()
@@ -102,11 +105,22 @@ namespace NgaBaHoaVang.UI
 
         private void UpdateDuongKhiUI(int current, int max)
         {
+            bool hasArtSprites = litCandleSprite != null && extinguishedCandleSprite != null;
             for (int i = 0; i < candleIcons.Count; i++)
             {
                 if (candleIcons[i] != null)
                 {
-                    candleIcons[i].color = i < current ? litCandleColor : extinguishedCandleColor;
+                    bool isLit = i < current;
+                    if (hasArtSprites)
+                    {
+                        candleIcons[i].sprite = isLit ? litCandleSprite : extinguishedCandleSprite;
+                        candleIcons[i].color = Color.white;
+                        candleIcons[i].preserveAspect = true;
+                    }
+                    else
+                    {
+                        candleIcons[i].color = isLit ? litCandleColor : extinguishedCandleColor;
+                    }
                 }
             }
 
@@ -126,9 +140,10 @@ namespace NgaBaHoaVang.UI
 
         private void UpdateHoThanBadge(bool isArmed)
         {
+            // Đã bỏ nhãn "Hộ Thân: Bật/Tắt" trên HUD theo thiết kế UI mới (chỉ hiển thị bùa dán dưới bàn & ô trong khay bùa)
             if (hoThanBadgeObject != null)
             {
-                hoThanBadgeObject.SetActive(isArmed);
+                hoThanBadgeObject.SetActive(false);
             }
         }
 

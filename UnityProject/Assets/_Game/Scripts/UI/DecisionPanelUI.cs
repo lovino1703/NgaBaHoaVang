@@ -137,6 +137,20 @@ namespace NgaBaHoaVang.UI
                     label.text = offering.displayName;
                 }
 
+                Transform iconTf = btn.transform.Find("IconImage");
+                Image iconImg = iconTf != null ? iconTf.GetComponent<Image>() : null;
+                if (iconImg != null)
+                {
+                    bool hasIcon = offering.icon != null;
+                    iconImg.gameObject.SetActive(hasIcon);
+                    if (hasIcon)
+                    {
+                        iconImg.sprite = offering.icon;
+                        iconImg.color = Color.white;
+                        iconImg.preserveAspect = true;
+                    }
+                }
+
                 OfferingDataSO captured = offering;
                 btn.onClick.AddListener(() =>
                 {

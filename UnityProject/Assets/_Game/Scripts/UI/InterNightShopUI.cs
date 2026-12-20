@@ -40,6 +40,7 @@ namespace NgaBaHoaVang.UI
         {
             public TalismanDataSO Data;
             public GameObject RowObject;
+            public Image IconImage;
             public TMP_Text NameText;
             public TMP_Text DescText;
             public TMP_Text StockAndOwnedText;
@@ -149,16 +150,30 @@ namespace NgaBaHoaVang.UI
             {
                 if (data == null || data.maxStockPerNight <= 0) continue;
 
-                // Chốt 5A + chống save-scum Shop: nạp tồn kho đã roll của đêm này nếu có, ngược lại mới roll mới và lưu vào RunSave.json
+                // Chốt 5A + chống save-scum Shop + R2-M3: luôn áp lại sàn bảo hiểm TinhQuan/HoThan ngay cả khi đọc cache
                 int rolledStock = (savedRoll != null && savedRoll.TryGetValue(data.talismanType, out int savedCount))
                     ? savedCount
                     : RollInterNightCraftStock(data.talismanType);
+                rolledStock = ApplyStockSafetyFloor(data.talismanType, rolledStock);
                 _rolledMaxStock[data.talismanType] = rolledStock;
                 _remainingStock[data.talismanType] = rolledStock;
 
                 GameObject rowObj = Instantiate(shopRowTemplate, shopListContainer);
                 rowObj.name = $"ShopRow_{data.talismanType}";
                 rowObj.SetActive(true);
+
+                Transform iconTf = rowObj.transform.Find("IconImage");
+                Image iconImage = iconTf != null ? iconTf.GetComponent<Image>() : null;
+                if (iconImage != null)
+                {
+                    bool hasIcon = data.icon != null;
+                    iconImage.gameObject.SetActive(hasIcon);
+                    if (hasIcon)
+                    {
+                        iconImage.sprite = data.icon;
+                        iconImage.preserveAspect = true;
+                    }
+                }
 
                 TMP_Text nameText = FindChildText(rowObj.transform, "NameText");
                 TMP_Text descText = FindChildText(rowObj.transform, "DescText");
@@ -176,6 +191,7 @@ namespace NgaBaHoaVang.UI
                 {
                     Data = data,
                     RowObject = rowObj,
+                    IconImage = iconImage,
                     NameText = nameText,
                     DescText = descText,
                     StockAndOwnedText = stockOwnedText,
@@ -213,6 +229,14 @@ namespace NgaBaHoaVang.UI
                 bool unlockedForNextNight = IsUnlockedForCrafting(row.Data);
                 bool canAfford = currentHuongHoa >= row.Data.huongHoaCost;
                 bool canCraft = unlockedForNextNight && stock > 0 && canAfford;
+
+                if (row.IconImage != null && row.Data.icon != null)
+                {
+                    row.IconImage.sprite = row.Data.icon;
+                    row.IconImage.color = (unlockedForNextNight && stock > 0)
+                        ? Color.white
+                        : new Color(0.55f, 0.50f, 0.45f, 0.55f);
+                }
 
                 if (row.NameText != null)
                 {
@@ -313,6 +337,28 @@ namespace NgaBaHoaVang.UI
             }
 
             return data.unlockNight <= _nextNightNumber;
+        }
+
+        private int ApplyStockSafetyFloor(TalismanType type, int stock)
+        {
+            if (type == TalismanType.TinhQuan &&
+                GameManager.Instance != null &&
+                GameManager.Instance.DuongKhi <= 2)
+            {
+                return Mathf.Max(stock, 1);
+            }
+
+            if (type == TalismanType.HoThan &&
+                StoryFlagManager.Instance != null &&
+                StoryFlagManager.Instance.HasDiaryPage &&
+                GameManager.Instance != null &&
+                GameManager.Instance.GetTalismanCount(TalismanType.HoThan) == 0 &&
+                !GameManager.Instance.IsHoThanArmed)
+            {
+                return Mathf.Max(stock, 1);
+            }
+
+            return stock;
         }
 
         private int RollInterNightCraftStock(TalismanType type)

@@ -16,6 +16,6 @@ MonoBehaviour:
   displayName: "\u0110\xE8n Hoa \u0110\u0103ng & Th\u1EBB \u0110\xF2"
   description: "D\xF9ng th\u1EA3 s\xF4ng c\u1EA7u si\xEAu ho\u1EB7c d\u1EABn \u0111\u01B0\u1EDDng
     cho vong linh n\u01A1i s\xF4ng n\u01B0\u1EDBc."
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 36e34e6e8b7d9d044b9a2493f9ff38a6, type: 3}
   isUnmannedBoat: 0
   isLiberationBoat: 0

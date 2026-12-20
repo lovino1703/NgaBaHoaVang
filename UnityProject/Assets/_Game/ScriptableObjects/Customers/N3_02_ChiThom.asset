@@ -19,9 +19,9 @@ MonoBehaviour:
     m\u1EB7c \xE1o kho\xE1c hoa, x\xE1ch gi\u1ECF nh\u1EF1a c\xF3 n\u1EAFp \u0111\u1EADy
     k\xEDn, \u0103n n\xF3i ng\u1ECDt x\u1EDBt nh\u01B0ng m\u1EAFt li\xEAn t\u1EE5c
     \u0111\u1EA3o quanh khay b\xF9a gi\u1EA5y tr\xEAn qu\u1EA7y."
-  baseSprite: {fileID: 21300000, guid: 13d25e649e55e7341ada0e9e43a7c3ab, type: 3}
-  revealedSprite: {fileID: 21300000, guid: 13d25e649e55e7341ada0e9e43a7c3ab, type: 3}
-  shadowSprite: {fileID: 21300000, guid: 0d21095d423f1024ca64be4f06e74a89, type: 3}
+  baseSprite: {fileID: 21300000, guid: e9b680e4840ab2542be67590d3b661ac, type: 3}
+  revealedSprite: {fileID: 21300000, guid: 8d45b0ff6bf201a408f44af8ebdaf3ed, type: 3}
+  shadowSprite: {fileID: 21300000, guid: 88e157b480c3397478326d876a3b3a8a, type: 3}
   shadowType: 0
   shadowDescription: "B\xF3ng ng\u01B0\u1EDDi ph\u1EE5 n\u1EEF x\xE1ch gi\u1ECF \u0111\u1ED5
     r\xF5 n\xE9t b\xECnh th\u01B0\u1EDDng \u2014 \u0111\xE2y l\xE0 ng\u01B0\u1EDDi
@@ -30,7 +30,7 @@ MonoBehaviour:
   counterItemDescription: "Ti\u1EC1n kh\xF4 r\xE1o nh\u01B0ng nh\xE0u r\xE1ch qu\xE1
     n\u1EEDa, ch\u1ECB \u0111\u1EB7t h\u1EDD m\xE9p qu\u1EA7y r\u1ED3i ng\u1ECF \xFD
     mu\u1ED1n \"mua ch\u1ECBu\" ho\u1EB7c xin th\xEAm v\xE0i l\xE1 b\xF9a."
-  counterItemSprite: {fileID: 21300000, guid: df8f11ed9c9f9f645bc40eb93caeb082, type: 3}
+  counterItemSprite: {fileID: 0}
   revealedCounterItemSprite: {fileID: 0}
   hiddenClues:
   - clueId: n3_02_clue

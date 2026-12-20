@@ -29,6 +29,11 @@ namespace NgaBaHoaVang.UI
         [Header("Cấu hình gõ chữ")]
         [SerializeField] private float charsPerSecond = 45f;
 
+        [Header("Chặn Space/Enter xuyên qua Popup đang mở (R2-M2)")]
+        [SerializeField] private LedgerUI ledgerUI;
+        [SerializeField] private ConfirmDialogUI confirmDialogUI;
+        [SerializeField] private CustomerStageUI customerStageUI;
+
         private List<DialogueLineData> _currentLines;
         private int _currentIndex;
         private Action _onComplete;
@@ -60,11 +65,23 @@ namespace NgaBaHoaVang.UI
         private void Update()
         {
             if (!_isActive) return;
+            if (IsBlockedByModalOverlay()) return;
 
             if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return))
             {
                 OnAdvanceClicked();
             }
+        }
+
+        private bool IsBlockedByModalOverlay()
+        {
+            if (ledgerUI == null) ledgerUI = FindObjectOfType<LedgerUI>(true);
+            if (confirmDialogUI == null) confirmDialogUI = FindObjectOfType<ConfirmDialogUI>(true);
+            if (customerStageUI == null) customerStageUI = FindObjectOfType<CustomerStageUI>(true);
+
+            return (ledgerUI != null && ledgerUI.IsOpen) ||
+                   (confirmDialogUI != null && confirmDialogUI.IsOpen) ||
+                   (customerStageUI != null && customerStageUI.IsInspectPopupOpen);
         }
 
         /// <summary>

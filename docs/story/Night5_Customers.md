@@ -35,7 +35,7 @@
 | Lá bùa (`TalismanType`) | Nhóm | Trạng thái Đêm 5 | Ghi chú chiến thuật |
 | :--- | :--- | :--- | :--- |
 | **Bùa Kính Chiếu** (`KinhChieu`) | Soi | Đã mở | **Rất lợi ở Đêm 5:** Soi lên Oán linh Bến Cũ (`isNight5FerrySpirit`) sẽ **vạch trần ngay (`IsExposed = true`)** để mở nút `Siêu thoát`! |
-| **Bùa Soi Bóng** (`SoiBong`) | Soi | Đã mở | Phân biệt người sống / vong thiện / bóng chập chờn mang oán khí *(không tự đặt `IsExposed = true` — vẫn cần `Kính Chiếu`, `Ép Khai` hoặc `Tro Gạo` để vạch trần Oán linh).* |
+| **Bùa Soi Bóng** (`SoiBong`) | Soi | Đã mở | Phân biệt người sống (`Normal`), vong thiện & Oán linh Bến Cũ (`FaintSpirit`) với Ác linh (`DistortedOrNone`) *(không tự đặt `IsExposed = true` — vẫn cần `Kính Chiếu`, `Ép Khai` hoặc `Tro Gạo` để vạch trần Oán linh).* |
 | **Bùa Ép Khai** (`EpKhai`) | Ép khai | Đã mở | Vạch trần Oán linh Bến Cũ (`IsExposed = true`), khiến họ than khóc kể lại khoảnh khắc đêm bão 15 năm trước; cũng vạch trần Ác linh giả than khóc (`n5_07`, `n5_09`). |
 | **Bùa Tro Gạo** (`TroGao`) | Ép khai | Đã mở | Vạch trần nhanh cả Ác linh lẫn Oán linh Bến Cũ (`troGaoExposesCustomer = true`, `IsExposed = true`)! Phạt `-10 HH` nếu dùng nhầm lên người sống hoặc vong thiện (`n5_04`). |
 | **Bùa Hộ Thân** (`HoThan`) | Phòng thủ | Đã mở nếu `HasDiaryPage == true` | Dán sẵn dưới quầy, tự cháy chặn `-1 Dương Khí` nếu phán đoán sai trong đêm cuối. |
@@ -64,15 +64,15 @@
 | # | ID | Tên hiển thị | Loại khách (`CustomerType`) | Vật phẩm đặt quầy | Manh mối ẩn (`KinhChieu`) | Bóng (`SoiBong`) | Tro Gạo (`TroGao`) | Quyết định đúng | Thưởng (+Bonus) | Vai trò Puzzle / Lore |
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
 | 1 | `n5_01` | **Bà Năm Xóm Chợ** | `LivingNormal` | Tiền lẻ gấp gọn & bó hương mới | Khăn rằn khô & tờ giấy ghi đồ bày mâm cỗ Rằm | `Normal` | Phạt `-10 HH` (hoảng vía) | Giao **Tiền Vàng & Nhang Đèn** | `15` (+`5`) | Mở màn Đêm Rằm: người sống đi mua sớm cho kịp lễ sáng 15/7. |
-| 2 | `n5_02` | **Cô Ba Hàng Vải** | `FerrySpirit` (`isNight5FerrySpirit`) | Bọc vải sồi ướt bạc màu & xu cũ | **Mảnh vải sồi buộc cổ tay & cuống vé đò 15/7 năm xưa** *(Vạch trần!)* | `DistortedOrNone` | **Vạch trần** (bật khóc hiện nguyên hình) | **Vạch trần -> Siêu thoát** *(hoặc Từ chối nếu chưa có Đò)* | `30` (+`0`) | **Oán linh Bến Cũ #1/4:** Tiểu thương chuyến đò chợ Rằm 15 năm trước. |
+| 2 | `n5_02` | **Cô Ba Hàng Vải** | `FerrySpirit` (`isNight5FerrySpirit`) | Bọc vải sồi ướt bạc màu & xu cũ | **Mảnh vải sồi buộc cổ tay & cuống vé đò 15/7 năm xưa** *(Vạch trần!)* | `FaintSpirit` | **Vạch trần** (bật khóc hiện nguyên hình) | **Vạch trần -> Siêu thoát** *(hoặc Từ chối nếu chưa có Đò)* | `30` (+`0`) | **Oán linh Bến Cũ #1/4:** Tiểu thương chuyến đò chợ Rằm 15 năm trước. |
 | 3 | `n5_03` | **Chú Bảy** (Hàng xóm) | `RegularCustomer` | Tờ tiền ấm tay & nén nhang trầm | Tờ giấy ghi ngày giỗ Bến Cũ gấp trong túi áo | `Normal` | Phạt `-10 HH` (giật mình) | Giao **Đèn Hoa Đăng & Thẻ Đò** | `15` (+`5`) | **Người quen duy nhất Đ5:** Sang mua hoa đăng thả sáng Rằm cho người khuất mặt 15 năm trước. |
 | 4 | `n5_04` | **Cô Giáo Thảo** | `BenevolentSpirit` | Chiếc phấn trắng gãy đôi lạnh sương | Sổ điểm cũ sạch tinh thoảng mùi giấy mực | `FaintSpirit` | Phạt `-10 HH` (tủi thân) | Giao **Quần Áo Giấy** | `20` (+`10`) | **Vong thiện qua đường:** Không phải nạn nhân Bến Cũ -> giao đúng lễ, thử sự phân biệt với `FerrySpirit`. |
-| 5 | `n5_05` | **Ông Tư Lái Đò** | `FerrySpirit` (`isNight5FerrySpirit`) | Khúc gỗ mục giống cán mái chèo | **Hai bàn tay trầy xước bầm tím níu dây neo bị dao cắt** *(Vạch trần!)* | `DistortedOrNone` | **Vạch trần** (khóc uất ức hiện nguyên hình) | **Vạch trần -> Siêu thoát** *(hoặc Từ chối nếu chưa có Đò)* | `35` (+`0`) | **Oán linh Bến Cũ #2/4:** Lão lái đò bị Ba Hào vu oan Đêm 4; mở `Ledger_14`. |
+| 5 | `n5_05` | **Ông Tư Lái Đò** | `FerrySpirit` (`isNight5FerrySpirit`) | Khúc gỗ mục giống cán mái chèo | **Hai bàn tay trầy xước bầm tím níu dây neo bị dao cắt** *(Vạch trần!)* | `FaintSpirit` | **Vạch trần** (khóc uất ức hiện nguyên hình) | **Vạch trần -> Siêu thoát** *(hoặc Từ chối nếu chưa có Đò)* | `35` (+`0`) | **Oán linh Bến Cũ #2/4:** Lão lái đò bị Ba Hào vu oan Đêm 4; mở `Ledger_14`. |
 | 6 | `n5_06` | **Anh Hải** (Khách đi lễ Rằm) | `LivingNormal` | Tiền mới ấm & chùm chìa khóa ô tô | Giấy thu phí cao tốc in đêm 15/7 trong ví | `Normal` | Phạt `-10 HH` (bực/hoảng) | Giao **Ngựa & Hình Nhân Giấy** | `20` (+`10`) | **Red Herring Đêm Rằm:** Mắt đỏ thức đêm lái xe về giỗ cha, áo ẩm sương dễ gây nhầm. |
 | 7 | `n5_07` | **Kẻ Đeo Đá Cổ** | `EvilSpirit` | Viên sỏi đen ướt & đồng xu mốc | **Sợi dây thừng buộc đá quanh cổ & hàm răng đen sát ý** | `DistortedOrNone` | **Lộ sơ hở** (gầm gừ lộ ác ý) | **Trấn yểm** hoặc **Từ chối** | `30` (+`10`) | **Ác linh thật sự #1:** Không khóc mà lộ sát ý hung dữ -> phân biệt dứt khoát với Oán linh! |
-| 8 | `n5_08` | **Người Đàn Ông Áo Mưa Cũ** | `FerrySpirit` (`isNight5FerrySpirit`) | Chiếc lược sừng nhỏ & tiền ẩm lạnh | **Tấm ảnh gia đình ố nước chụp bố mẹ ôm An hồi nhỏ trước tiệm** *(Vạch trần!)* | `DistortedOrNone` | **Vạch trần** (bật khóc nhận ra An) | **Vạch trần -> Siêu thoát** *(hoặc Từ chối nếu chưa có Đò)* | `40` (+`0`) | **Oán linh Bến Cũ #3/4 — BỐ RUỘT CỦA AN:** Đẩy An vào mép bờ đêm bão; nhắn mẹ vẫn đi tìm An ngoài bến. |
+| 8 | `n5_08` | **Người Đàn Ông Áo Mưa Cũ** | `FerrySpirit` (`isNight5FerrySpirit`) | Chiếc lược sừng nhỏ & tiền ẩm lạnh | **Tấm ảnh gia đình ố nước chụp bố mẹ ôm An hồi nhỏ trước tiệm** *(Vạch trần!)* | `FaintSpirit` | **Vạch trần** (bật khóc nhận ra An) | **Vạch trần -> Siêu thoát** *(hoặc Từ chối nếu chưa có Đò)* | `40` (+`0`) | **Oán linh Bến Cũ #3/4 — BỐ RUỘT CỦA AN:** Đẩy An vào mép bờ đêm bão; nhắn mẹ vẫn đi tìm An ngoài bến. |
 | 9 | `n5_09` | **Bóng Rêu Quấn Mặt** | `EvilSpirit` | Khăn tay ướt bọc tiền mốc mùi tanh | **Nụ cười rách mép đầy bùn đen dưới lớp khăn ướt** | `DistortedOrNone` | **Lộ sơ hở** (cười điên dại) | **Trấn yểm** hoặc **Từ chối** | `30` (+`10`) | **Ác linh thật sự #2 (Bẫy giả khóc!):** Giả vờ thút thít giống Oán linh, nhưng vạch trần ra lộ ngay ác ý! |
-| 10 | `n5_10` | **Người Phụ Nữ Tìm Con** | `FerrySpirit` (`isNight5FerrySpirit`) | Sợi dây bạc đứt khoen lạnh buốt | **Sợi dây bạc đứt khoen & gương mặt dịu hiền của mẹ** | `DistortedOrNone` | **Vạch trần** (vỡ òa gọi tên An) | **Vạch trần -> Siêu thoát** *(hoặc Từ chối nếu chưa có Đò)* | `50` (+`0`) | **Oán linh Bến Cũ #4/4 — MẸ RUỘT CỦA AN (Linh hồn duy nhất Đ5 nhắc thoáng góc bàn):** Hoàn tất mảnh ghép gia đình, mở `Ledger_15`! |
+| 10 | `n5_10` | **Người Phụ Nữ Tìm Con** | `FerrySpirit` (`isNight5FerrySpirit`) | Sợi dây bạc đứt khoen lạnh buốt | **Sợi dây bạc đứt khoen & gương mặt dịu hiền của mẹ** | `FaintSpirit` | **Vạch trần** (vỡ òa gọi tên An) | **Vạch trần -> Siêu thoát** *(hoặc Từ chối nếu chưa có Đò)* | `50` (+`0`) | **Oán linh Bến Cũ #4/4 — MẸ RUỘT CỦA AN (Linh hồn duy nhất Đ5 nhắc thoáng góc bàn):** Hoàn tất mảnh ghép gia đình, mở `Ledger_15`! |
 
 ---
 
@@ -148,7 +148,7 @@
 | Lá bùa | Hiệu ứng / Phản ứng |
 | :--- | :--- |
 | **Kính Chiếu** | **VẠCH TRẦN (`IsExposed = true`)!** Soi lộ *Vải sồi buộc cổ tay & vé đò đêm Rằm 15 năm trước*, màn sương tan ra để lộ gương mặt đẫm nước mắt của nạn nhân chuyến đò! |
-| **Soi Bóng** | `DistortedOrNone` — "Bóng trên vách chập chờn như làn sóng nước, đôi vai rung lên từng chặp như đang khóc thầm trong mưa bão!" |
+| **Soi Bóng** | `FaintSpirit` — "Bóng trên vách chập chờn như làn sóng nước, đôi vai rung lên từng chặp như đang khóc thầm trong mưa bão!" |
 | **Ép Khai** | **VẠCH TRẦN (`IsExposed = true`, `useRevealedPortrait = true`)!** Bật khóc nức nở nhớ khoảnh khắc gã Ba Hào giật túi tiền làm đò lật úp, mười lăm năm vẫn mắc kẹt ngoài bến chưa kịp về thăm con nhỏ! |
 | **Tro Gạo** | **VẠCH TRẦN (`troGaoExposesCustomer = true`, `IsExposed = true`, `useRevealedPortrait = true`)!** Hạt gạo làm tan lớp ảo ảnh sương mù, cô khuỵu xuống nấc nghẹn cầu xin được qua bờ! |
 | **Hộ Thân** | Dán dưới quầy (nếu có); chặn `-1 Dương Khí` nếu lỡ Trấn yểm hoặc giao sai lễ. |
@@ -285,7 +285,7 @@
 | Lá bùa | Hiệu ứng / Phản ứng |
 | :--- | :--- |
 | **Kính Chiếu** | **VẠCH TRẦN (`IsExposed = true`)!** Soi lộ *Hai bàn tay trầy xước bầm tím vì níu dây neo*, màn sương ảo tan đi lộ gương mặt lão lái đò già nua đẫm nước mắt! |
-| **Soi Bóng** | `DistortedOrNone` — "Bóng ông lão trên vách gập lưng xuống như đang dùng hết sức ghì chặt một sợi dây thừng vô hình giữa bão tố!" |
+| **Soi Bóng** | `FaintSpirit` — "Bóng ông lão trên vách gập lưng xuống như đang dùng hết sức ghì chặt một sợi dây thừng vô hình giữa bão tố!" |
 | **Ép Khai** | **VẠCH TRẦN (`IsExposed = true`, `useRevealedPortrait = true`)!** Bật khóc nghẹn ngào giải oan 15 năm: chính Ba Hào vung dao cắt phăng dây neo làm đò trôi vào xoáy! |
 | **Tro Gạo** | **VẠCH TRẦN (`troGaoExposesCustomer = true`, `IsExposed = true`, `useRevealedPortrait = true`)!** Màn sương đen quanh ông tan vỡ, ông giơ hai bàn tay rách bầm lên khóc nức nở! |
 | **Hộ Thân** | Dán dưới quầy (nếu có); chặn `-1 Dương Khí` nếu xử lý sai. |
@@ -424,7 +424,7 @@
 | Lá bùa | Hiệu ứng / Phản ứng |
 | :--- | :--- |
 | **Kính Chiếu** | **VẠCH TRẦN (`IsExposed = true`)!** Soi lộ *Tấm ảnh gia đình ố nước trước hiên tiệm Ngã Ba*, lớp sương trước mặt ông tan biến để lộ ánh mắt ấm áp đẫm lệ của bố An! |
-| **Soi Bóng** | `DistortedOrNone` — "Bóng trên vách hơi nhòe nước, nhưng giang rộng hai cánh tay về phía trước như đang cố che chở đẩy một đứa bé lên bờ!" |
+| **Soi Bóng** | `FaintSpirit` — "Bóng trên vách hơi nhòe nước, nhưng giang rộng hai cánh tay về phía trước như đang cố che chở đẩy một đứa bé lên bờ!" |
 | **Ép Khai** | **VẠCH TRẦN (`IsExposed = true`, `useRevealedPortrait = true`)!** Sững người bật khóc khi nhìn rõ gương mặt An, kể khoảnh khắc bị Ba Hào xô xuống xoáy chỉ kịp dùng chút sức cuối cùng đẩy An về phía bờ cho ông nội vớt lên! |
 | **Tro Gạo** | **VẠCH TRẦN (`troGaoExposesCustomer = true`, `IsExposed = true`, `useRevealedPortrait = true`)!** Màn sương quanh ông tan ra, ông không hề giận mà run rẩy gọi tên An trong nước mắt! |
 | **Hộ Thân** | Dán dưới quầy (nếu có); chặn `-1 Dương Khí` nếu xử lý sai. |
@@ -521,7 +521,7 @@
 | Lá bùa | Hiệu ứng / Phản ứng |
 | :--- | :--- |
 | **Kính Chiếu** | **VẠCH TRẦN (`IsExposed = true`)!** Soi lộ *Sợi dây bạc đứt khoen & gương mặt dịu hiền của mẹ*, màn sương tan hẳn lộ gương mặt hiền hậu ngập nước mắt của mẹ tôi! |
-| **Soi Bóng** | `DistortedOrNone` — "Bóng trên vách chập chờn trong làn sương, đôi tay khum lại trước ngực như đang ôm ấp một đứa trẻ nhỏ trong cơn bão!" |
+| **Soi Bóng** | `FaintSpirit` — "Bóng trên vách chập chờn trong làn sương, đôi tay khum lại trước ngực như đang ôm ấp một đứa trẻ nhỏ trong cơn bão!" |
 | **Ép Khai** | **VẠCH TRẦN (`IsExposed = true`, `useRevealedPortrait = true`)!** Màn sương tan biến, bà òa khóc gọi tên An, mừng rỡ vì con trai đã sống sót lớn khôn suốt mười lăm năm qua! |
 | **Tro Gạo** | **VẠCH TRẦN (`troGaoExposesCustomer = true`, `IsExposed = true`, `useRevealedPortrait = true`)!** Sương mù tách ra hai bên, bà rưng rưng nhìn An mỉm cười hiền hậu giữa hai hàng nước mắt! |
 | **Hộ Thân** | Dán dưới quầy (nếu có); chặn `-1 Dương Khí` nếu xử lý sai. |

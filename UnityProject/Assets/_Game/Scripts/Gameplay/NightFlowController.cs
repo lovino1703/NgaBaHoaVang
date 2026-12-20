@@ -24,6 +24,9 @@ namespace NgaBaHoaVang.Gameplay
         [SerializeField] private NightSummaryUI nightSummaryUI;
         [SerializeField] private InterNightShopUI interNightShopUI;
 
+        [Header("Ảnh minh họa Popup chế tạo Đò Siêu Thoát (Đêm 5)")]
+        [SerializeField] private Sprite liberationRecipeIllustration;
+
         private NightConfigSO _currentNightConfig;
         private int _currentCustomerIndex;
         private int _correctCountThisNight;
@@ -149,16 +152,22 @@ namespace NgaBaHoaVang.Gameplay
                     StoryFlagManager.Instance.SetTotalFerrySpirits(ferrySpiritCount);
                 }
 
+                // R2-H1: Đảm bảo đầu Đêm 5 luôn bắt đầu ở trạng thái trước khi biến hình Đò
+                // để mỗi lần Tiếp Tục / Chọn Đêm Đ5 đều khớp trọn nhịp thoại mở đầu + biến hình Đò + popup
+                if (StoryFlagManager.Instance.CanCraftLiberationBoat() &&
+                    StoryFlagManager.Instance.HasCraftedOffering &&
+                    StoryFlagManager.Instance.LiberatedFerrySpiritsCount == 0)
+                {
+                    StoryFlagManager.Instance.SetHasCraftedOffering(false);
+                }
+
                 shouldCraftBoatAfterIntro =
                     StoryFlagManager.Instance.CanCraftLiberationBoat() &&
                     !StoryFlagManager.Instance.HasCraftedOffering;
             }
 
-            // Lưu Checkpoint đầu đêm sau khi đã mở Sổ tự động (nếu Đêm 5 chờ chế tạo Đò thì sẽ lưu ngay khi chế tạo xong)
-            if (!shouldCraftBoatAfterIntro)
-            {
-                GameManager.Instance.SaveCurrentNightCheckpoint();
-            }
+            // R2-H1: Luôn lưu Checkpoint đầu đêm cho MỌI đêm kể cả Đêm 5 (bảo toàn bùa mua ở Cửa hàng 4->5 nếu thoát giữa thoại đầu Đ5)
+            GameManager.Instance.SaveCurrentNightCheckpoint();
 
             // Cập nhật âm thanh, HUD và hình ảnh Chiếc Đò Giấy trên bàn
             if (_currentNightConfig.bgmClip != null) AudioManager.Instance?.PlayBgm(_currentNightConfig.bgmClip);
@@ -191,7 +200,6 @@ namespace NgaBaHoaVang.Gameplay
             {
                 StoryFlagManager.Instance.SetHasCraftedOffering(true);
                 AudioManager.Instance?.PlaySfx("liberate_chime");
-                GameManager.Instance?.SaveCurrentNightCheckpoint();
 
                 if (customerStageUI != null)
                 {
@@ -199,7 +207,8 @@ namespace NgaBaHoaVang.Gameplay
                         "CHẾ TẠO THÀNH CÔNG: CHIẾC ĐÒ SIÊU THOÁT",
                         "Tôi đã gắn thêm Đèn Hoa Đăng, Thẻ Đò và điểm nét mực son lên mạn Chiếc Đò Giấy Không Người để hoàn thành Chiếc Đò Siêu Thoát đặt trang trọng trên góc bàn.\n\n" +
                         "<b>Lưu ý Đêm Rằm:</b> Hãy dùng <b>Bùa Kính Chiếu</b>, <b>Bùa Ép Khai</b> hoặc <b>Bùa Tro Gạo</b> để vạch trần các Oán linh Bến Cũ, sau đó chọn <b>Mời Lên Đò Siêu Thoát</b> đưa họ qua sông.",
-                        StartNextCustomer);
+                        StartNextCustomer,
+                        liberationRecipeIllustration);
                     return;
                 }
             }

@@ -19,9 +19,9 @@ MonoBehaviour:
     nilon m\u1ECFng \u01B0\u1EDBt m\u01B0a, tay x\xE1ch gi\u1ECF \u0111\u1EF1ng tr\u1EA7u
     cau, g\u01B0\u01A1ng m\u1EB7t h\u1ED3ng h\xE0o nhanh nh\u1EB9n d\xF9 tr\u1EDDi
     khuya gi\xF3 l\u1EDBn."
-  baseSprite: {fileID: 21300000, guid: 05a9b8e6c603f7a40bc7bbe72ad84c63, type: 3}
-  revealedSprite: {fileID: 21300000, guid: 05a9b8e6c603f7a40bc7bbe72ad84c63, type: 3}
-  shadowSprite: {fileID: 21300000, guid: 0d21095d423f1024ca64be4f06e74a89, type: 3}
+  baseSprite: {fileID: 21300000, guid: bd13e40c68bf8234cb81732a0a41c02a, type: 3}
+  revealedSprite: {fileID: 21300000, guid: bd13e40c68bf8234cb81732a0a41c02a, type: 3}
+  shadowSprite: {fileID: 21300000, guid: 6570c519504c77c4790d913d30bc0b66, type: 3}
   shadowType: 0
   shadowDescription: "B\xF3ng b\xE0 l\xE3o kho\xE1c \xE1o m\u01B0a \u0111\u1ED5 r\xF5
     n\xE9t l\xEAn v\xE1ch ti\u1EC7m."
@@ -29,7 +29,7 @@ MonoBehaviour:
     t\u01B0\u01A1i"
   counterItemDescription: "Ti\u1EC1n kh\xF4 r\xE1o \u1EA5m h\u01A1i tay, qu\u1EA3
     cau xanh t\u01B0\u01A1i c\xF2n cu\u1ED1ng non th\u01A1m m\xE1t."
-  counterItemSprite: {fileID: 21300000, guid: df8f11ed9c9f9f645bc40eb93caeb082, type: 3}
+  counterItemSprite: {fileID: 0}
   revealedCounterItemSprite: {fileID: 0}
   hiddenClues:
   - clueId: n4_05_clue
