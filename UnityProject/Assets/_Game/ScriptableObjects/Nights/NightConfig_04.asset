@@ -58,8 +58,8 @@ MonoBehaviour:
   ambientLightIntensity: 0.4225
   oilLampIntensity: 1.25
   rainIntensity: 0.78
-  bgmClip: {fileID: 0}
-  ambienceClip: {fileID: 0}
+  bgmClip: {fileID: 8300000, guid: f277c9338d40e854eb1bcf09466a97ac, type: 3}
+  ambienceClip: {fileID: 8300000, guid: 59720c45523a9a74bbca926a8ffc8bd0, type: 3}
   hasInterNightShop: 1
   shopTalismans:
   - {fileID: 11400000, guid: ebf3ba53e3b50e34498dd9ff50112969, type: 2}

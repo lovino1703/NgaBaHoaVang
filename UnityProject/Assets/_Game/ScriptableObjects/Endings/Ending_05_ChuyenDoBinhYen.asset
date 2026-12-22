@@ -25,7 +25,7 @@ MonoBehaviour:
     \u2014 g\u1ED3m c\u1EA3 b\u1ED1 m\u1EB9 t\xF4i \u2014 xu\xF4i d\xF2ng trong n\u1EAFng
     s\u1EDBm."
   galleryThumbnail: {fileID: 21300000, guid: fa8ecaf4f3e9cda40a6fdb20f98ed4a4, type: 3}
-  endingBgm: {fileID: 0}
+  endingBgm: {fileID: 8300000, guid: 5ff0c81d500c9794a8899765e49dcc0e, type: 3}
   slides:
   - cgSprite: {fileID: 21300000, guid: ffbb4b2cd0e1500458947692d309abbd, type: 3}
     narrationText: "Khi \u0111\u1ED1m s\xE1ng th\u1EE9 t\u01B0 \u0111\xE1p xu\u1ED1ng

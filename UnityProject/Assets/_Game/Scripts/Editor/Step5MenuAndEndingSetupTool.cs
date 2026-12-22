@@ -530,7 +530,7 @@ namespace NgaBaHoaVang.Editor
             cgFrame.offsetMin = Vector2.zero;
             cgFrame.offsetMax = Vector2.zero;
 
-            GameObject cgObj = new GameObject("CGImage", typeof(RectTransform), typeof(Image));
+            GameObject cgObj = new GameObject("CGImage", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
             cgObj.transform.SetParent(cgFrame, false);
             RectTransform cgRt = cgObj.GetComponent<RectTransform>();
             cgRt.anchorMin = new Vector2(0.01f, 0.02f);
@@ -539,6 +539,8 @@ namespace NgaBaHoaVang.Editor
             cgRt.offsetMax = Vector2.zero;
             Image cgImg = cgObj.GetComponent<Image>();
             cgImg.preserveAspect = true;
+            CanvasGroup cgGroup = cgObj.GetComponent<CanvasGroup>();
+            cgGroup.alpha = 1f;
 
             // Hộp lời dẫn chuyện phía dưới
             RectTransform narrBox = CreatePanel("NarrationBox", root, new Color(0.10f, 0.09f, 0.08f, 0.96f));

@@ -217,6 +217,10 @@ namespace NgaBaHoaVang.Core
 
             if (duongKhi != previous)
             {
+                if (delta < 0 && duongKhi < previous)
+                {
+                    AudioManager.Instance?.PlaySfx("duongkhi_loss");
+                }
                 GameEvents.RaiseDuongKhiChanged(duongKhi, MaxDuongKhi);
             }
 

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
@@ -17,6 +18,7 @@ namespace NgaBaHoaVang.UI
     {
         [Header("Ô cửa gỗ & Chân dung khách")]
         [SerializeField] private GameObject customerRoot;
+        [SerializeField] private CanvasGroup customerCanvasGroup;
         [SerializeField] private Image customerPortraitImage;
         [SerializeField] private Button customerPortraitButton;
         [SerializeField] private TMP_Text customerNamePlateText;
@@ -53,6 +55,10 @@ namespace NgaBaHoaVang.UI
         [SerializeField] private GameObject hoThanUnderDeskObject;
         [SerializeField] private Image hoThanUnderDeskImage;
 
+        [Header("Hiệu ứng phản hồi (Polish / Juice)")]
+        [SerializeField] private RectTransform shakeTargetRect;
+        [SerializeField] private Image screenFlashOverlay;
+
         public event Action OnCustomerPortraitClicked;
 
         private CustomerDataSO _currentCustomer;
@@ -62,6 +68,13 @@ namespace NgaBaHoaVang.UI
         private Action _onInspectPopupClosed;
         private Sprite _defaultCounterItemSprite;
 
+        private Vector3 _customerRootBaseScale = Vector3.one;
+        private Vector2 _stageBaseAnchoredPos = Vector2.zero;
+        private Coroutine _customerFadeCoroutine;
+        private Coroutine _revealPunchCoroutine;
+        private Coroutine _stageShakeCoroutine;
+        private Coroutine _screenFlashCoroutine;
+
         public bool IsInspectPopupOpen => inspectPopupPanel != null && inspectPopupPanel.activeSelf;
 
         private void Awake()
@@ -69,6 +82,36 @@ namespace NgaBaHoaVang.UI
             if (counterItemImage != null)
             {
                 _defaultCounterItemSprite = counterItemImage.sprite;
+            }
+
+            if (customerRoot != null)
+            {
+                _customerRootBaseScale = customerRoot.transform.localScale;
+                if (customerCanvasGroup == null)
+                {
+                    customerCanvasGroup = customerRoot.GetComponent<CanvasGroup>();
+                    if (customerCanvasGroup == null)
+                    {
+                        customerCanvasGroup = customerRoot.AddComponent<CanvasGroup>();
+                    }
+                }
+            }
+
+            if (shakeTargetRect == null)
+            {
+                shakeTargetRect = GetComponent<RectTransform>();
+            }
+            if (shakeTargetRect != null)
+            {
+                _stageBaseAnchoredPos = shakeTargetRect.anchoredPosition;
+            }
+
+            if (screenFlashOverlay != null)
+            {
+                screenFlashOverlay.raycastTarget = false;
+                Color c = screenFlashOverlay.color;
+                c.a = 0f;
+                screenFlashOverlay.color = c;
             }
             if (counterItemButton != null)
             {
@@ -112,6 +155,7 @@ namespace NgaBaHoaVang.UI
         {
             GameEvents.OnStoryFlagsChanged -= SyncFerryBoatFromStoryFlags;
             GameEvents.OnHoThanArmedChanged -= UpdateHoThanUnderDeskVisual;
+            ResetTransientVisualEffects();
         }
 
         private void UpdateHoThanUnderDeskVisual(bool isArmed)
@@ -173,7 +217,19 @@ namespace NgaBaHoaVang.UI
                 return;
             }
 
-            if (customerRoot != null) customerRoot.SetActive(true);
+            StopCustomerTransitions();
+
+            if (customerRoot != null)
+            {
+                customerRoot.transform.localScale = _customerRootBaseScale;
+                customerRoot.SetActive(true);
+
+                if (customerCanvasGroup != null)
+                {
+                    customerCanvasGroup.alpha = 0f;
+                    _customerFadeCoroutine = StartCoroutine(FadeCustomerCanvasRoutine(0.28f));
+                }
+            }
 
             if (customerPortraitImage != null)
             {
@@ -217,7 +273,13 @@ namespace NgaBaHoaVang.UI
         public void HideCustomer()
         {
             _currentCustomer = null;
-            if (customerRoot != null) customerRoot.SetActive(false);
+            StopCustomerTransitions();
+            if (customerRoot != null)
+            {
+                customerRoot.transform.localScale = _customerRootBaseScale;
+                if (customerCanvasGroup != null) customerCanvasGroup.alpha = 1f;
+                customerRoot.SetActive(false);
+            }
             if (wallShadowImage != null) wallShadowImage.gameObject.SetActive(false);
             if (shadowNoteBanner != null) shadowNoteBanner.SetActive(false);
             if (counterItemButton != null) counterItemButton.gameObject.SetActive(false);
@@ -287,6 +349,174 @@ namespace NgaBaHoaVang.UI
                 customerStatusBadgeText.text = statusTag;
                 customerStatusBadgeText.gameObject.SetActive(true);
             }
+
+            if (revealed && customerRoot != null && customerRoot.activeInHierarchy)
+            {
+                if (_revealPunchCoroutine != null) StopCoroutine(_revealPunchCoroutine);
+                _revealPunchCoroutine = StartCoroutine(RevealScalePunchRoutine(1.035f, 0.22f));
+            }
+        }
+
+        /// <summary>
+        /// Rung nhẹ sân khấu quầy khi mất Dương Khí (luôn trả chính xác anchoredPosition gốc về ban đầu kể cả khi bị ngắt).
+        /// </summary>
+        public void PlayStageShake(float amplitude = 8f, float duration = 0.25f)
+        {
+            if (shakeTargetRect == null || !gameObject.activeInHierarchy) return;
+
+            if (_stageShakeCoroutine != null)
+            {
+                StopCoroutine(_stageShakeCoroutine);
+                shakeTargetRect.anchoredPosition = _stageBaseAnchoredPos;
+            }
+            _stageShakeCoroutine = StartCoroutine(StageShakeRoutine(amplitude, duration));
+        }
+
+        /// <summary>
+        /// Nháy nhẹ màn hình bằng màu huyết tối (mất Dương Khí) hoặc ánh vàng ấm (Bùa Hộ Thân đỡ đòn).
+        /// </summary>
+        public void PlayScreenFlash(Color tint, float maxAlpha, float duration)
+        {
+            if (screenFlashOverlay == null || !gameObject.activeInHierarchy) return;
+
+            if (_screenFlashCoroutine != null)
+            {
+                StopCoroutine(_screenFlashCoroutine);
+            }
+            _screenFlashCoroutine = StartCoroutine(ScreenFlashRoutine(tint, Mathf.Clamp01(maxAlpha), Mathf.Max(0.05f, duration)));
+        }
+
+        private void StopCustomerTransitions()
+        {
+            if (_customerFadeCoroutine != null)
+            {
+                StopCoroutine(_customerFadeCoroutine);
+                _customerFadeCoroutine = null;
+            }
+            if (_revealPunchCoroutine != null)
+            {
+                StopCoroutine(_revealPunchCoroutine);
+                _revealPunchCoroutine = null;
+            }
+        }
+
+        private void ResetTransientVisualEffects()
+        {
+            StopCustomerTransitions();
+            if (customerRoot != null) customerRoot.transform.localScale = _customerRootBaseScale;
+            if (customerCanvasGroup != null) customerCanvasGroup.alpha = 1f;
+
+            if (_stageShakeCoroutine != null)
+            {
+                StopCoroutine(_stageShakeCoroutine);
+                _stageShakeCoroutine = null;
+            }
+            if (shakeTargetRect != null) shakeTargetRect.anchoredPosition = _stageBaseAnchoredPos;
+
+            if (_screenFlashCoroutine != null)
+            {
+                StopCoroutine(_screenFlashCoroutine);
+                _screenFlashCoroutine = null;
+            }
+            if (screenFlashOverlay != null)
+            {
+                Color c = screenFlashOverlay.color;
+                c.a = 0f;
+                screenFlashOverlay.color = c;
+            }
+        }
+
+        private IEnumerator FadeCustomerCanvasRoutine(float duration)
+        {
+            float elapsed = 0f;
+            float safeDuration = Mathf.Max(0.05f, duration);
+            while (elapsed < safeDuration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                if (customerCanvasGroup != null)
+                {
+                    customerCanvasGroup.alpha = Mathf.Clamp01(elapsed / safeDuration);
+                }
+                yield return null;
+            }
+
+            if (customerCanvasGroup != null) customerCanvasGroup.alpha = 1f;
+            _customerFadeCoroutine = null;
+        }
+
+        private IEnumerator RevealScalePunchRoutine(float peakMultiplier, float duration)
+        {
+            float half = Mathf.Max(0.04f, duration * 0.5f);
+            Vector3 peakScale = _customerRootBaseScale * peakMultiplier;
+
+            float t = 0f;
+            while (t < half)
+            {
+                t += Time.unscaledDeltaTime;
+                if (customerRoot != null)
+                {
+                    customerRoot.transform.localScale = Vector3.Lerp(_customerRootBaseScale, peakScale, Mathf.Clamp01(t / half));
+                }
+                yield return null;
+            }
+
+            t = 0f;
+            while (t < half)
+            {
+                t += Time.unscaledDeltaTime;
+                if (customerRoot != null)
+                {
+                    customerRoot.transform.localScale = Vector3.Lerp(peakScale, _customerRootBaseScale, Mathf.Clamp01(t / half));
+                }
+                yield return null;
+            }
+
+            if (customerRoot != null) customerRoot.transform.localScale = _customerRootBaseScale;
+            _revealPunchCoroutine = null;
+        }
+
+        private IEnumerator StageShakeRoutine(float amplitude, float duration)
+        {
+            float elapsed = 0f;
+            float safeDuration = Mathf.Max(0.05f, duration);
+
+            while (elapsed < safeDuration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float progress = Mathf.Clamp01(elapsed / safeDuration);
+                float damper = 1f - progress;
+                float offsetX = (UnityEngine.Random.value * 2f - 1f) * amplitude * damper;
+                float offsetY = (UnityEngine.Random.value * 2f - 1f) * amplitude * 0.6f * damper;
+                if (shakeTargetRect != null)
+                {
+                    shakeTargetRect.anchoredPosition = _stageBaseAnchoredPos + new Vector2(offsetX, offsetY);
+                }
+                yield return null;
+            }
+
+            if (shakeTargetRect != null) shakeTargetRect.anchoredPosition = _stageBaseAnchoredPos;
+            _stageShakeCoroutine = null;
+        }
+
+        private IEnumerator ScreenFlashRoutine(Color tint, float maxAlpha, float duration)
+        {
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(elapsed / duration);
+                if (screenFlashOverlay != null)
+                {
+                    screenFlashOverlay.color = new Color(tint.r, tint.g, tint.b, Mathf.Lerp(maxAlpha, 0f, t));
+                }
+                yield return null;
+            }
+
+            if (screenFlashOverlay != null)
+            {
+                screenFlashOverlay.color = new Color(tint.r, tint.g, tint.b, 0f);
+            }
+            _screenFlashCoroutine = null;
         }
 
         public void RevealShadow()

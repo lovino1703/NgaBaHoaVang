@@ -218,7 +218,7 @@ namespace NgaBaHoaVang.Gameplay
                     {
                         return false;
                     }
-                    AudioManager.Instance?.PlaySfx("talisman_use");
+                    AudioManager.Instance?.PlaySfx("lamp_flare");
                     TriggerOilLampFlare();
                     encounterController.NotifySoiBongUsed();
                     break;

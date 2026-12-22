@@ -33,6 +33,7 @@ namespace NgaBaHoaVang.Core
         private float _bgmVolume = 0.7f;
         private float _ambienceVolume = 0.65f;
         private float _sfxVolume = 0.85f;
+        private float _currentAmbienceScale = 1f;
 
         public float BgmVolume => _bgmVolume;
         public float AmbienceVolume => _ambienceVolume;
@@ -103,16 +104,22 @@ namespace NgaBaHoaVang.Core
 
         private void ApplyVolumes()
         {
-            if (bgmSource != null) bgmSource.volume = _bgmVolume;
-            if (ambienceSource != null) ambienceSource.volume = _ambienceVolume;
+            if (bgmSource != null && _bgmFadeCoroutine == null)
+            {
+                bgmSource.volume = _bgmVolume;
+            }
+            if (ambienceSource != null)
+            {
+                ambienceSource.volume = _ambienceVolume * _currentAmbienceScale;
+            }
             // Giữ sfxSource.volume = 1f vì PlayOneShot đã nhân trực tiếp với _sfxVolume (tránh suy giảm thành _sfxVolume²)
             if (sfxSource != null) sfxSource.volume = 1f;
         }
 
         /// <summary>
-        /// Cập nhật và lưu âm lượng từ màn hình Cài đặt.
+        /// Cập nhật âm lượng real-time; chỉ ghi MetaSave.json ra ổ đĩa khi saveToDisk == true (tránh ghi JSON mỗi frame lúc kéo Slider).
         /// </summary>
-        public void SetVolumes(float bgm, float ambience, float sfx)
+        public void SetVolumes(float bgm, float ambience, float sfx, bool saveToDisk = true)
         {
             _bgmVolume = Mathf.Clamp01(bgm);
             _ambienceVolume = Mathf.Clamp01(ambience);
@@ -123,7 +130,11 @@ namespace NgaBaHoaVang.Core
             meta.bgmVolume = _bgmVolume;
             meta.ambienceVolume = _ambienceVolume;
             meta.sfxVolume = _sfxVolume;
-            SaveSystem.SaveMeta();
+
+            if (saveToDisk)
+            {
+                SaveSystem.SaveMeta();
+            }
         }
 
         /// <summary>
@@ -174,6 +185,7 @@ namespace NgaBaHoaVang.Core
         public void PlayAmbience(AudioClip clip, float intensityScale = 1f)
         {
             if (clip == null) return;
+            _currentAmbienceScale = Mathf.Clamp01(intensityScale);
             if (ambienceSource.clip != clip)
             {
                 ambienceSource.clip = clip;
@@ -184,7 +196,7 @@ namespace NgaBaHoaVang.Core
                 ambienceSource.Play();
             }
 
-            ambienceSource.volume = _ambienceVolume * Mathf.Clamp01(intensityScale);
+            ambienceSource.volume = _ambienceVolume * _currentAmbienceScale;
         }
 
         public void StopAmbience()

@@ -24,12 +24,14 @@ namespace NgaBaHoaVang.UI
         [SerializeField] private TMP_Text nightSelectButtonLabel;
         [SerializeField] private Button endingGalleryButton;
         [SerializeField] private TMP_Text endingGalleryButtonLabel;
+        [SerializeField] private Button settingsButton;
         [SerializeField] private Button quitButton;
 
         [Header("Thông báo phụ & Popup")]
         [SerializeField] private TMP_Text statusHintText;
         [SerializeField] private NightSelectUI nightSelectUI;
         [SerializeField] private EndingGalleryUI endingGalleryUI;
+        [SerializeField] private SettingsUI settingsUI;
         [SerializeField] private ConfirmDialogUI confirmDialogUI;
 
         private void Awake()
@@ -38,6 +40,7 @@ namespace NgaBaHoaVang.UI
             if (continueButton != null) continueButton.onClick.AddListener(OnContinueClicked);
             if (nightSelectButton != null) nightSelectButton.onClick.AddListener(OnNightSelectClicked);
             if (endingGalleryButton != null) endingGalleryButton.onClick.AddListener(OnEndingGalleryClicked);
+            if (settingsButton != null) settingsButton.onClick.AddListener(OnSettingsClicked);
             if (quitButton != null) quitButton.onClick.AddListener(OnQuitClicked);
         }
 
@@ -45,6 +48,7 @@ namespace NgaBaHoaVang.UI
         {
             EnsureCoreManagers();
             GameManager.Instance?.SetGameState(GameState.MainMenu);
+            AudioManager.Instance?.StopAmbience();
             if (mainMenuBgm != null)
             {
                 AudioManager.Instance?.PlayBgm(mainMenuBgm);
@@ -183,6 +187,18 @@ namespace NgaBaHoaVang.UI
         {
             AudioManager.Instance?.PlaySfx("ui_click");
             endingGalleryUI?.Show();
+        }
+
+        private void OnSettingsClicked()
+        {
+            if (settingsUI != null)
+            {
+                settingsUI.Show();
+            }
+            else
+            {
+                AudioManager.Instance?.PlaySfx("ui_click");
+            }
         }
 
         private void OnQuitClicked()

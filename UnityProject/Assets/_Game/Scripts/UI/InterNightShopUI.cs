@@ -424,7 +424,7 @@ namespace NgaBaHoaVang.UI
             GameManager.Instance.AddTalisman(type, 1);
             _remainingStock[type] = stock - 1;
 
-            AudioManager.Instance?.PlaySfx("ui_click");
+            AudioManager.Instance?.PlaySfx("shop_craft");
             GameEvents.RaiseNotificationToast($"Đã chế tạo 1 {talisman.displayName} (-{talisman.huongHoaCost} Hương Hỏa).");
             RefreshAll();
         }

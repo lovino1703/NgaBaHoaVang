@@ -78,6 +78,7 @@ namespace NgaBaHoaVang.Editor
             ("scapegoat_curse", "SFX_16_ScapegoatCurse", false)
         };
 
+        [MenuItem("NgaBaHoaVang/8. Auto-Bind Audio Assets")]
         [MenuItem("Tools/Ngã Ba Hóa Vàng/Auto-Bind Audio Assets")]
         public static void AutoBindAllAudioAssets()
         {
@@ -89,6 +90,10 @@ namespace NgaBaHoaVang.Editor
             reimportedCount += ConfigureAudioFolder(BgmDir, AudioClipLoadType.Streaming, AudioCompressionFormat.Vorbis, 0.7f);
             reimportedCount += ConfigureAudioFolder(AmbienceDir, AudioClipLoadType.CompressedInMemory, AudioCompressionFormat.Vorbis, 0.7f);
             reimportedCount += ConfigureAudioFolder(SfxDir, AudioClipLoadType.DecompressOnLoad, AudioCompressionFormat.PCM, 1f);
+            if (reimportedCount > 0)
+            {
+                AssetDatabase.Refresh();
+            }
 
             // 2. Quét danh mục AudioClip theo 3 thư mục (case-insensitive)
             var bgmClips = IndexAudioClipsInFolder(BgmDir);
@@ -114,18 +119,26 @@ namespace NgaBaHoaVang.Editor
                 missingLog.Add("BGM/BGM_00_MainMenu.ogg");
             }
 
-            // 6. Gắn vào AudioManager trong Prefabs (nếu có) và trong các Scene (MainMenuScene, GameplayScene, Scene đang mở)
-            int audioManagersUpdated = BindAudioManagersAndMainMenu(resolvedSfx, mainMenuBgm);
+            // 6. Gắn vào AudioManager trong Prefabs (nếu có) và tự lưu cả MainMenuScene lẫn GameplayScene
+            int audioManagersUpdated = BindAudioManagersAndMainMenu(resolvedSfx, mainMenuBgm, out int scenesSaved);
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 
-            PrintSummaryToConsole(
-                $"Đã cấu hình lại AudioImporter: {reimportedCount} clip | " +
+            string headline =
+                $"AudioImporter cập nhật: {reimportedCount} clip | " +
                 $"NightConfig gắn audio: {nightsBound}/5 | Ending BGM: {endingsBound}/5 | " +
-                $"SFX có file: {resolvedSfx.Count}/{SfxCueSpecs.Length} | AudioManager cập nhật: {audioManagersUpdated}",
-                boundLog,
-                missingLog);
+                $"SFX có file: {resolvedSfx.Count}/{SfxCueSpecs.Length} | AudioManager cập nhật: {audioManagersUpdated} | Scene đã lưu: {scenesSaved}";
+
+            PrintSummaryToConsole(headline, boundLog, missingLog);
+
+            EditorUtility.DisplayDialog(
+                "Hoàn tất Auto-Bind Audio Assets!",
+                $"{headline}\n\n" +
+                $"- Số mục đã gắn: {boundLog.Count}\n" +
+                $"- Số mục P1 tùy chọn chưa có file: {missingLog.Count}\n\n" +
+                "Xem chi tiết trong Console. Bạn có thể bấm Play từ MainMenuScene để nghe thử ngay!",
+                "OK");
         }
 
         // ============================================================
@@ -333,9 +346,11 @@ namespace NgaBaHoaVang.Editor
 
         private static int BindAudioManagersAndMainMenu(
             List<(string key, AudioClip clip)> resolvedSfx,
-            AudioClip mainMenuBgm)
+            AudioClip mainMenuBgm,
+            out int scenesSaved)
         {
             int updatedCount = 0;
+            scenesSaved = 0;
 
             // 1. Cập nhật mọi Prefab chứa AudioManager trong Assets/_Game/Prefabs/ (nếu có)
             if (AssetDatabase.IsValidFolder(PrefabsDir))
@@ -357,36 +372,58 @@ namespace NgaBaHoaVang.Editor
                 }
             }
 
-            // 2. Cập nhật trong Scene đang mở
-            Scene activeScene = SceneManager.GetActiveScene();
-            string originalScenePath = activeScene.IsValid() ? activeScene.path : string.Empty;
-            bool activeModified = ApplyAudioToScene(activeScene, resolvedSfx, mainMenuBgm, ref updatedCount);
-            if (activeModified)
+            // 2. Bảo vệ nếu người dùng đang sửa dở Scene hiện tại chưa lưu
+            Scene initialScene = SceneManager.GetActiveScene();
+            string originalScenePath = initialScene.IsValid() ? initialScene.path : string.Empty;
+            if (initialScene.isDirty && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
             {
-                EditorSceneManager.MarkSceneDirty(activeScene);
+                Debug.LogWarning("[AudioAutoBindTool] Đã hủy cập nhật Audio vào Scene vì Scene hiện tại chưa lưu.");
+                return updatedCount;
             }
 
-            // 3. Nếu không có scene nào đang bị sửa dở chưa lưu, tự cập nhật luôn MainMenuScene & GameplayScene còn lại
-            if (!activeScene.isDirty || EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            // 3. Tự cập nhật & tự lưu sạch cả MainMenuScene.unity lẫn GameplayScene.unity
+            string[] targetScenes = { MainMenuScenePath, GameplayScenePath };
+            bool switchedScene = false;
+
+            foreach (string scenePath in targetScenes)
             {
-                string[] targetScenes = { MainMenuScenePath, GameplayScenePath };
-                bool switchedScene = false;
-
-                foreach (string scenePath in targetScenes)
+                if (AssetDatabase.LoadAssetAtPath<SceneAsset>(scenePath) == null && !File.Exists(scenePath))
                 {
-                    if (!File.Exists(scenePath)) continue;
-                    if (string.Equals(scenePath, originalScenePath, StringComparison.OrdinalIgnoreCase)) continue;
-
-                    Scene opened = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
-                    switchedScene = true;
-                    if (ApplyAudioToScene(opened, resolvedSfx, mainMenuBgm, ref updatedCount))
-                    {
-                        EditorSceneManager.MarkSceneDirty(opened);
-                        EditorSceneManager.SaveScene(opened);
-                    }
+                    Debug.LogWarning($"[AudioAutoBindTool] Không tìm thấy scene: {scenePath}");
+                    continue;
                 }
 
-                if (switchedScene && !string.IsNullOrEmpty(originalScenePath) && File.Exists(originalScenePath))
+                // Luôn lấy lại activeScene hiện tại (tránh dùng handle scene cũ đã bị unload sau OpenSceneMode.Single)
+                Scene currentActive = SceneManager.GetActiveScene();
+                Scene target;
+                if (currentActive.IsValid() &&
+                    currentActive.isLoaded &&
+                    string.Equals(scenePath, currentActive.path, StringComparison.OrdinalIgnoreCase))
+                {
+                    target = currentActive;
+                }
+                else
+                {
+                    target = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+                    switchedScene = true;
+                }
+
+                if (ApplyAudioToScene(target, resolvedSfx, mainMenuBgm, ref updatedCount))
+                {
+                    EditorSceneManager.MarkSceneDirty(target);
+                    if (EditorSceneManager.SaveScene(target))
+                    {
+                        scenesSaved++;
+                    }
+                }
+            }
+
+            // 4. Mở lại đúng Scene người dùng đang mở ban đầu
+            if (switchedScene && !string.IsNullOrEmpty(originalScenePath))
+            {
+                Scene nowActive = SceneManager.GetActiveScene();
+                if (!string.Equals(nowActive.path, originalScenePath, StringComparison.OrdinalIgnoreCase) &&
+                    (AssetDatabase.LoadAssetAtPath<SceneAsset>(originalScenePath) != null || File.Exists(originalScenePath)))
                 {
                     EditorSceneManager.OpenScene(originalScenePath, OpenSceneMode.Single);
                 }

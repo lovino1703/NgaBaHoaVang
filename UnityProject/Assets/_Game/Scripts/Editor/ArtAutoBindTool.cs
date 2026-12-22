@@ -42,6 +42,8 @@ namespace NgaBaHoaVang.Editor
 
         private const string MainMenuScenePath = "Assets/_Game/Scenes/MainMenuScene.unity";
         private const string GameplayScenePath = "Assets/_Game/Scenes/GameplayScene.unity";
+        private const string BoldFontPath = "Assets/_Game/Art/Fonts/VietnameseSerifBold_SDF.asset";
+        private const string UiFontPath = "Assets/_Game/Art/Fonts/VietnameseUI_SDF.asset";
 
         private const string PaperGrainShaderName = "NgaBaHoaVang/UI/PaperGrainMultiply";
         private const string PaperGrainShaderPath = "Assets/_Game/Art/Materials/UI_PaperGrainMultiply.shader";
@@ -307,8 +309,10 @@ namespace NgaBaHoaVang.Editor
                 fileName.Equals("UI_Menu_TitleLogo", StringComparison.OrdinalIgnoreCase);
 
             bool isCharacter = fileName.StartsWith("Char_", StringComparison.OrdinalIgnoreCase);
+            bool isStoryClue = fileName.StartsWith("Item_Story_", StringComparison.OrdinalIgnoreCase);
 
-            int targetMaxSize = isLargeFullScreen ? 2048 : (isCharacter ? 1024 : 512);
+            // Nâng riêng 3 ảnh manh mối cốt truyện (Item_Story_*) lên 1024 để nét vẽ & chữ trong Sổ/Popup sắc nét tối đa
+            int targetMaxSize = isLargeFullScreen ? 2048 : ((isCharacter || isStoryClue) ? 1024 : 512);
             TextureImporterCompression targetCompression = isLargeFullScreen
                 ? TextureImporterCompression.Compressed
                 : TextureImporterCompression.CompressedHQ;
@@ -925,7 +929,7 @@ namespace NgaBaHoaVang.Editor
                 }
             }
 
-            // Tắt hẳn PaperGrainOverlay trên MainMenuScene để nền mặt tiền tiệm vàng mã trong trẻo, sắc nét 100%
+            // Tắt hẳn PaperGrainOverlay trên MainMenuScene, cân lại cụm 6 nút (thêm nút Cài Đặt) & dựng SettingsOverlay
             Canvas canvas = FindComponentInScene<Canvas>(scene);
             if (canvas != null)
             {
@@ -937,6 +941,65 @@ namespace NgaBaHoaVang.Editor
                     modified = true;
                     boundLog.Add("MainMenuScene: đã tắt hẳn PaperGrainOverlay (nền sạch sắc nét 100%)");
                 }
+
+                Transform innerTf = FindTransformByNameInScene(scene, "InnerFrame");
+                Button settingsBtn = null;
+                if (innerTf != null)
+                {
+                    SetAnchors(innerTf.Find("Btn_NewGame"), 0.32f, 0.540f, 0.68f, 0.614f);
+                    SetAnchors(innerTf.Find("Btn_Continue"), 0.32f, 0.451f, 0.68f, 0.525f);
+                    SetAnchors(innerTf.Find("Btn_NightSelect"), 0.32f, 0.362f, 0.68f, 0.436f);
+                    SetAnchors(innerTf.Find("Btn_EndingGallery"), 0.32f, 0.273f, 0.68f, 0.347f);
+                    settingsBtn = EnsureNamedButton(
+                        innerTf,
+                        "Btn_Settings",
+                        "Cài Đặt",
+                        new Color(0.20f, 0.145f, 0.105f, 1f),
+                        new Color(0.902f, 0.835f, 0.663f, 1f),
+                        23f,
+                        useBoldFont: true,
+                        0.32f, 0.184f, 0.68f, 0.258f);
+                    SetAnchors(innerTf.Find("Btn_Quit"), 0.38f, 0.095f, 0.62f, 0.165f);
+                    SetAnchors(innerTf.Find("StatusHintText"), 0.10f, 0.020f, 0.90f, 0.080f);
+                }
+
+                SettingsUI settingsUi = EnsureSettingsOverlay(canvas.transform);
+
+                MainMenuController menuCtrl = FindComponentInScene<MainMenuController>(scene);
+                if (menuCtrl != null)
+                {
+                    SerializedObject menuSo = new SerializedObject(menuCtrl);
+                    SerializedProperty pBtn = menuSo.FindProperty("settingsButton");
+                    SerializedProperty pUi = menuSo.FindProperty("settingsUI");
+                    if (pBtn != null && settingsBtn != null) pBtn.objectReferenceValue = settingsBtn;
+                    if (pUi != null && settingsUi != null) pUi.objectReferenceValue = settingsUi;
+                    menuSo.ApplyModifiedPropertiesWithoutUndo();
+                    EditorUtility.SetDirty(menuCtrl);
+                }
+
+                // Đặt SettingsOverlay trên NightSelectOverlay/EndingGalleryOverlay và dưới ConfirmDialogOverlay
+                string[] menuOrder =
+                {
+                    "Background",
+                    "NightSelectOverlay",
+                    "EndingGalleryOverlay",
+                    "SettingsOverlay",
+                    "ConfirmDialogOverlay",
+                    "PaperGrainOverlay"
+                };
+                int menuSib = 0;
+                foreach (string childName in menuOrder)
+                {
+                    Transform tf = canvas.transform.Find(childName);
+                    if (tf != null)
+                    {
+                        tf.SetSiblingIndex(menuSib++);
+                        EditorUtility.SetDirty(tf);
+                    }
+                }
+
+                modified = true;
+                boundLog.Add("MainMenuScene: đã thêm nút Cài Đặt (cân lại cụm 6 nút) + SettingsOverlay");
             }
 
             return modified;
@@ -1648,14 +1711,82 @@ namespace NgaBaHoaVang.Editor
             }
 
             // ------------------------------------------------------------
-            // 4. R2-M1 (PHƯƠNG ÁN A), R2-M2 & R2-H3:
-            //    - Chỉ giữ 1 lớp overlay duy nhất (PaperGrainVignetteOverlay), tắt PaperGrainOverlay cũ
-            //    - Chuyển OilLampFlicker2D chạy trực tiếp trên OilLampGlow_UI, tắt _Lighting2D thừa & nối vào TalismanController
-            //    - Sắp xếp chuẩn Sibling Order toàn bộ GameplayCanvas & nối modal guard cho DialogueUI
+            // 4. R2-M1 (PHƯƠNG ÁN A), R2-M2, R2-H3 & PHẦN A+B (SETTINGS + JUICE):
+            //    - Nút Cài Đặt trên TopHUD + SettingsOverlay dùng chung (nối vào HUDController & DialogueUI)
+            //    - CanvasGroup trên CustomerRoot, ScreenFlashOverlay & SceneFadeOverlay (nối vào CustomerStageUI, HUDController, NightFlowController)
+            //    - Chỉ giữ 1 lớp overlay toàn màn hình duy nhất (PaperGrainVignetteOverlay), tắt _Lighting2D thừa & nối OilLampFlicker2D
+            //    - Chuẩn hóa Sibling Order toàn bộ GameplayCanvas
             // ------------------------------------------------------------
             if (canvas != null)
             {
-                // 4a. Gắn OilLampFlicker2D trực tiếp lên OilLampGlow_UI và vô hiệu hóa _Lighting2D thừa (Canvas Overlay)
+                // 4a. Gắn CanvasGroup cho CustomerRoot & tạo ScreenFlashOverlay / SceneFadeOverlay (Juice)
+                CanvasGroup customerCg = null;
+                if (customerRoot != null)
+                {
+                    customerCg = customerRoot.GetComponent<CanvasGroup>();
+                    if (customerCg == null) customerCg = customerRoot.gameObject.AddComponent<CanvasGroup>();
+                    customerCg.alpha = 1f;
+                    EditorUtility.SetDirty(customerCg);
+                }
+
+                Image screenFlashImg = EnsureFullscreenEffectImage(canvas.transform, "ScreenFlashOverlay", activeByDefault: true);
+                Image sceneFadeImg = EnsureFullscreenEffectImage(canvas.transform, "SceneFadeOverlay", activeByDefault: false);
+
+                SerializedObject stageJuiceSo = new SerializedObject(stageUI);
+                SerializedProperty pCustCg = stageJuiceSo.FindProperty("customerCanvasGroup");
+                SerializedProperty pShake = stageJuiceSo.FindProperty("shakeTargetRect");
+                SerializedProperty pFlash = stageJuiceSo.FindProperty("screenFlashOverlay");
+                if (pCustCg != null && customerCg != null) pCustCg.objectReferenceValue = customerCg;
+                if (pShake != null) pShake.objectReferenceValue = stageLayer as RectTransform;
+                if (pFlash != null) pFlash.objectReferenceValue = screenFlashImg;
+                stageJuiceSo.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(stageUI);
+
+                if (nightFlow != null)
+                {
+                    SerializedObject flowFadeSo = new SerializedObject(nightFlow);
+                    SerializedProperty pFade = flowFadeSo.FindProperty("sceneFadeOverlay");
+                    if (pFade != null)
+                    {
+                        pFade.objectReferenceValue = sceneFadeImg;
+                        flowFadeSo.ApplyModifiedPropertiesWithoutUndo();
+                        EditorUtility.SetDirty(nightFlow);
+                    }
+                }
+
+                // 4b. Thêm nút Cài Đặt cạnh nút Menu trên TopHUD + dựng SettingsOverlay trên GameplayCanvas
+                SettingsUI gameplaySettingsUi = EnsureSettingsOverlay(canvas.transform);
+                Transform topHudTf = canvas.transform.Find("TopHUD");
+                Button hudSettingsBtn = null;
+                if (topHudTf != null)
+                {
+                    SetAnchors(topHudTf.Find("OpenLedgerBtn"), 0.720f, 0.15f, 0.825f, 0.85f);
+                    hudSettingsBtn = EnsureNamedButton(
+                        topHudTf,
+                        "SettingsBtn",
+                        "Cài Đặt",
+                        new Color(0.24f, 0.20f, 0.16f, 1f),
+                        new Color(0.902f, 0.835f, 0.663f, 1f),
+                        19f,
+                        useBoldFont: false,
+                        0.833f, 0.15f, 0.910f, 0.85f);
+                    SetAnchors(topHudTf.Find("MenuBtn"), 0.918f, 0.15f, 0.988f, 0.85f);
+                }
+
+                if (hud != null)
+                {
+                    SerializedObject hudSettingsSo = new SerializedObject(hud);
+                    SerializedProperty pHudSetBtn = hudSettingsSo.FindProperty("settingsButton");
+                    SerializedProperty pHudSetUi = hudSettingsSo.FindProperty("settingsUI");
+                    SerializedProperty pHudStage = hudSettingsSo.FindProperty("customerStageUI");
+                    if (pHudSetBtn != null && hudSettingsBtn != null) pHudSetBtn.objectReferenceValue = hudSettingsBtn;
+                    if (pHudSetUi != null && gameplaySettingsUi != null) pHudSetUi.objectReferenceValue = gameplaySettingsUi;
+                    if (pHudStage != null) pHudStage.objectReferenceValue = stageUI;
+                    hudSettingsSo.ApplyModifiedPropertiesWithoutUndo();
+                    EditorUtility.SetDirty(hud);
+                }
+
+                // 4c. Gắn OilLampFlicker2D trực tiếp lên OilLampGlow_UI và vô hiệu hóa _Lighting2D thừa (Canvas Overlay)
                 Transform lampGlowTf = canvas.transform.Find("OilLampGlow_UI");
                 OilLampFlicker2D activeFlicker = null;
                 if (lampGlowTf != null)
@@ -1698,7 +1829,7 @@ namespace NgaBaHoaVang.Editor
                     }
                 }
 
-                // 4b. Nối các modal overlay vào DialogueUI để chặn Space/Enter tua thoại xuyên popup (R2-M2)
+                // 4d. Nối các modal overlay (kể cả SettingsUI) vào DialogueUI để chặn Space/Enter tua thoại xuyên popup
                 DialogueUI dialogueCtrl = FindComponentInScene<DialogueUI>(scene);
                 if (dialogueCtrl != null)
                 {
@@ -1708,14 +1839,16 @@ namespace NgaBaHoaVang.Editor
                     SerializedProperty pLedger = dlgSo.FindProperty("ledgerUI");
                     SerializedProperty pConfirm = dlgSo.FindProperty("confirmDialogUI");
                     SerializedProperty pStage = dlgSo.FindProperty("customerStageUI");
+                    SerializedProperty pSettings = dlgSo.FindProperty("settingsUI");
                     if (pLedger != null) pLedger.objectReferenceValue = ledgerRef;
                     if (pConfirm != null) pConfirm.objectReferenceValue = confirmRef;
                     if (pStage != null) pStage.objectReferenceValue = stageUI;
+                    if (pSettings != null) pSettings.objectReferenceValue = gameplaySettingsUi;
                     dlgSo.ApplyModifiedPropertiesWithoutUndo();
                     EditorUtility.SetDirty(dialogueCtrl);
                 }
 
-                // 4c. Phương án A (R2-M1): Chỉ giữ duy nhất 1 lớp overlay toàn màn hình
+                // 4e. Phương án A (R2-M1): Chỉ giữ duy nhất 1 lớp overlay toàn màn hình
                 Transform vignetteOverlay = canvas.transform.Find("PaperGrainVignetteOverlay");
                 Transform legacyGrainOverlay = canvas.transform.Find("PaperGrainOverlay");
                 if (vignetteOverlay != null)
@@ -1736,7 +1869,7 @@ namespace NgaBaHoaVang.Editor
                     boundLog.Add("GameplayScene: PaperGrainOverlay (Multiply 0.28) ← FX_PaperGrain_Tile");
                 }
 
-                // 4d. Chuẩn hóa Sibling Order toàn bộ GameplayCanvas (R2-H3)
+                // 4f. Chuẩn hóa Sibling Order toàn bộ GameplayCanvas (SettingsOverlay trên Ledger, dưới Toast/Confirm; ScreenFlash & SceneFade dưới PaperGrainVignetteOverlay)
                 string[] orderedCanvasChildren =
                 {
                     "ShopBackground",
@@ -1751,8 +1884,11 @@ namespace NgaBaHoaVang.Editor
                     "InterNightShopOverlay",
                     "TopHUD",
                     "LedgerOverlay",
+                    "SettingsOverlay",
                     "ToastPanel",
                     "ConfirmDialogOverlay",
+                    "ScreenFlashOverlay",
+                    "SceneFadeOverlay",
                     "PaperGrainVignetteOverlay",
                     "PaperGrainOverlay"
                 };
@@ -1769,15 +1905,311 @@ namespace NgaBaHoaVang.Editor
                 }
 
                 modified = true;
-                boundLog.Add("GameplayScene: đã chuẩn hóa thứ tự lớp GameplayCanvas (InspectPopup, TopHUD, LedgerOverlay, Toast, Confirm)");
+                boundLog.Add("GameplayScene: đã gắn SettingsUI (TopHUD), ScreenFlashOverlay, SceneFadeOverlay & chuẩn hóa Sibling Order");
             }
 
             return modified;
         }
 
         // ============================================================
-        // HÀM TIỆN ÍCH SCENE & SPRITE
+        // HÀM TIỆN ÍCH SCENE, SETTINGS UI, JUICE OVERLAY & SPRITE
         // ============================================================
+
+        private static Image EnsureFullscreenEffectImage(Transform canvasRoot, string objName, bool activeByDefault)
+        {
+            Transform existing = canvasRoot.Find(objName);
+            GameObject obj = existing != null
+                ? existing.gameObject
+                : new GameObject(objName, typeof(RectTransform), typeof(Image));
+            if (existing == null)
+            {
+                obj.transform.SetParent(canvasRoot, false);
+            }
+
+            SetAnchors(obj.transform, 0f, 0f, 1f, 1f);
+            Image img = obj.GetComponent<Image>();
+            if (img == null) img = obj.AddComponent<Image>();
+            img.sprite = null;
+            img.color = new Color(0f, 0f, 0f, 0f);
+            img.raycastTarget = false;
+            obj.SetActive(activeByDefault);
+            EditorUtility.SetDirty(img);
+            return img;
+        }
+
+        private static SettingsUI EnsureSettingsOverlay(Transform canvasRoot)
+        {
+            // Xóa bản cũ (nếu có) để tái dựng sạch 100% đúng bố cục & tham chiếu tiếng Việt (idempotent)
+            Transform existing = canvasRoot.Find("SettingsOverlay");
+            if (existing != null)
+            {
+                UnityEngine.Object.DestroyImmediate(existing.gameObject);
+            }
+
+            TMP_FontAsset boldFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(BoldFontPath);
+            TMP_FontAsset uiFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(UiFontPath) ?? boldFont;
+
+            Color colBackdrop = new Color(0.03f, 0.04f, 0.04f, 0.80f);
+            Color colWoodDark = new Color(0.18f, 0.13f, 0.10f, 0.98f);
+            Color colHeader = new Color(0.11f, 0.09f, 0.08f, 0.98f);
+            Color colVermilion = new Color(0.722f, 0.196f, 0.153f, 1f);
+            Color colWarmGold = new Color(0.910f, 0.773f, 0.431f, 1f);
+            Color colDoPaper = new Color(0.902f, 0.835f, 0.663f, 1f);
+
+            GameObject overlayObj = new GameObject("SettingsOverlay", typeof(RectTransform), typeof(Image), typeof(SettingsUI));
+            overlayObj.transform.SetParent(canvasRoot, false);
+            SetAnchors(overlayObj.transform, 0f, 0f, 1f, 1f);
+            Image overlayBg = overlayObj.GetComponent<Image>();
+            overlayBg.color = colBackdrop;
+            overlayBg.raycastTarget = true;
+
+            SettingsUI settingsUi = overlayObj.GetComponent<SettingsUI>();
+
+            GameObject cardObj = new GameObject("SettingsCard", typeof(RectTransform), typeof(Image));
+            cardObj.transform.SetParent(overlayObj.transform, false);
+            SetAnchors(cardObj.transform, 0.25f, 0.19f, 0.75f, 0.83f);
+            cardObj.GetComponent<Image>().color = colWoodDark;
+
+            // Header
+            GameObject headerObj = new GameObject("Header", typeof(RectTransform), typeof(Image));
+            headerObj.transform.SetParent(cardObj.transform, false);
+            SetAnchors(headerObj.transform, 0f, 0.84f, 1f, 1f);
+            headerObj.GetComponent<Image>().color = colHeader;
+
+            CreateVietnameseTmpText("Title", headerObj.transform, boldFont, "CÀI ĐẶT", 28f, colWarmGold,
+                TextAlignmentOptions.Center, 0.05f, 0.10f, 0.95f, 0.90f);
+
+            // 3 dòng Slider âm lượng
+            CreateSettingsSliderRow(cardObj.transform, "BgmRow", "Nhạc Nền (BGM)", uiFont, colDoPaper, colWarmGold,
+                0.66f, 0.78f, out Slider bgmSlider, out TMP_Text bgmPercent);
+            CreateSettingsSliderRow(cardObj.transform, "AmbienceRow", "Môi Trường (Mưa/Sông)", uiFont, colDoPaper, colWarmGold,
+                0.51f, 0.63f, out Slider ambSlider, out TMP_Text ambPercent);
+            CreateSettingsSliderRow(cardObj.transform, "SfxRow", "Hiệu Ứng (SFX)", uiFont, colDoPaper, colWarmGold,
+                0.36f, 0.48f, out Slider sfxSlider, out TMP_Text sfxPercent);
+
+            // Dòng chuyển Toàn màn hình / Cửa sổ
+            CreateVietnameseTmpText("DisplayLabel", cardObj.transform, uiFont, "Hiển Thị", 20f, colDoPaper,
+                TextAlignmentOptions.MidlineLeft, 0.06f, 0.21f, 0.38f, 0.32f);
+            Button fullscreenBtn = EnsureNamedButton(
+                cardObj.transform,
+                "FullscreenToggleBtn",
+                "Toàn màn hình (Bật)",
+                new Color(0.27f, 0.20f, 0.14f, 1f),
+                colWarmGold,
+                19f,
+                useBoldFont: false,
+                0.40f, 0.22f, 0.94f, 0.31f);
+            TMP_Text fullscreenLabel = fullscreenBtn.GetComponentInChildren<TMP_Text>(true);
+
+            // Hàng nút đáy: Mặc Định & Đóng (Esc)
+            Button resetBtn = EnsureNamedButton(
+                cardObj.transform,
+                "ResetDefaultBtn",
+                "Mặc Định",
+                new Color(0.24f, 0.22f, 0.20f, 1f),
+                colDoPaper,
+                20f,
+                useBoldFont: false,
+                0.08f, 0.05f, 0.46f, 0.155f);
+            Button closeBtn = EnsureNamedButton(
+                cardObj.transform,
+                "CloseBtn",
+                "Đóng (Esc)",
+                colVermilion,
+                Color.white,
+                20f,
+                useBoldFont: true,
+                0.54f, 0.05f, 0.92f, 0.155f);
+
+            SerializedObject so = new SerializedObject(settingsUi);
+            so.FindProperty("rootPanel").objectReferenceValue = overlayObj;
+            so.FindProperty("bgmSlider").objectReferenceValue = bgmSlider;
+            so.FindProperty("bgmPercentText").objectReferenceValue = bgmPercent;
+            so.FindProperty("ambienceSlider").objectReferenceValue = ambSlider;
+            so.FindProperty("ambiencePercentText").objectReferenceValue = ambPercent;
+            so.FindProperty("sfxSlider").objectReferenceValue = sfxSlider;
+            so.FindProperty("sfxPercentText").objectReferenceValue = sfxPercent;
+            so.FindProperty("fullscreenToggleButton").objectReferenceValue = fullscreenBtn;
+            so.FindProperty("fullscreenStatusLabel").objectReferenceValue = fullscreenLabel;
+            so.FindProperty("resetDefaultButton").objectReferenceValue = resetBtn;
+            so.FindProperty("closeButton").objectReferenceValue = closeBtn;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            overlayObj.SetActive(false);
+            EditorUtility.SetDirty(settingsUi);
+            return settingsUi;
+        }
+
+        private static void CreateSettingsSliderRow(
+            Transform parent,
+            string rowName,
+            string labelText,
+            TMP_FontAsset font,
+            Color textColor,
+            Color fillColor,
+            float minY,
+            float maxY,
+            out Slider slider,
+            out TMP_Text percentText)
+        {
+            GameObject rowObj = new GameObject(rowName, typeof(RectTransform));
+            rowObj.transform.SetParent(parent, false);
+            SetAnchors(rowObj.transform, 0.06f, minY, 0.94f, maxY);
+
+            CreateVietnameseTmpText("Label", rowObj.transform, font, labelText, 20f, textColor,
+                TextAlignmentOptions.MidlineLeft, 0.00f, 0.10f, 0.38f, 0.90f);
+
+            GameObject sliderObj = new GameObject("Slider", typeof(RectTransform), typeof(Slider));
+            sliderObj.transform.SetParent(rowObj.transform, false);
+            SetAnchors(sliderObj.transform, 0.39f, 0.18f, 0.84f, 0.82f);
+
+            GameObject bgObj = new GameObject("Background", typeof(RectTransform), typeof(Image));
+            bgObj.transform.SetParent(sliderObj.transform, false);
+            SetAnchors(bgObj.transform, 0f, 0.34f, 1f, 0.66f);
+            bgObj.GetComponent<Image>().color = new Color(0.10f, 0.08f, 0.07f, 1f);
+
+            GameObject fillArea = new GameObject("Fill Area", typeof(RectTransform));
+            fillArea.transform.SetParent(sliderObj.transform, false);
+            SetAnchors(fillArea.transform, 0f, 0.34f, 1f, 0.66f);
+
+            GameObject fillObj = new GameObject("Fill", typeof(RectTransform), typeof(Image));
+            fillObj.transform.SetParent(fillArea.transform, false);
+            SetAnchors(fillObj.transform, 0f, 0f, 1f, 1f);
+            fillObj.GetComponent<Image>().color = fillColor;
+
+            GameObject handleArea = new GameObject("Handle Slide Area", typeof(RectTransform));
+            handleArea.transform.SetParent(sliderObj.transform, false);
+            SetAnchors(handleArea.transform, 0.02f, 0.12f, 0.98f, 0.88f);
+
+            GameObject handleObj = new GameObject("Handle", typeof(RectTransform), typeof(Image));
+            handleObj.transform.SetParent(handleArea.transform, false);
+            RectTransform handleRt = handleObj.GetComponent<RectTransform>();
+            handleRt.anchorMin = new Vector2(0f, 0f);
+            handleRt.anchorMax = new Vector2(0f, 1f);
+            handleRt.sizeDelta = new Vector2(22f, 0f);
+            handleRt.anchoredPosition = Vector2.zero;
+            Image handleImg = handleObj.GetComponent<Image>();
+            handleImg.color = textColor;
+
+            slider = sliderObj.GetComponent<Slider>();
+            slider.fillRect = fillObj.GetComponent<RectTransform>();
+            slider.handleRect = handleRt;
+            slider.targetGraphic = handleImg;
+            slider.direction = Slider.Direction.LeftToRight;
+            slider.minValue = 0f;
+            slider.maxValue = 1f;
+            slider.wholeNumbers = false;
+            slider.value = 0.7f;
+            Navigation nav = slider.navigation;
+            nav.mode = Navigation.Mode.None;
+            slider.navigation = nav;
+
+            percentText = CreateVietnameseTmpText("PercentText", rowObj.transform, font, "70%", 19f, fillColor,
+                TextAlignmentOptions.MidlineRight, 0.85f, 0.10f, 1.00f, 0.90f);
+        }
+
+        private static Button EnsureNamedButton(
+            Transform parent,
+            string buttonName,
+            string labelText,
+            Color bgColor,
+            Color textColor,
+            float fontSize,
+            bool useBoldFont,
+            float minX,
+            float minY,
+            float maxX,
+            float maxY)
+        {
+            TMP_FontAsset boldFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(BoldFontPath);
+            TMP_FontAsset uiFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(UiFontPath) ?? boldFont;
+            TMP_FontAsset chosenFont = useBoldFont ? (boldFont ?? uiFont) : uiFont;
+
+            Transform existing = parent.Find(buttonName);
+            GameObject btnObj;
+            if (existing != null)
+            {
+                btnObj = existing.gameObject;
+            }
+            else
+            {
+                btnObj = new GameObject(buttonName, typeof(RectTransform), typeof(Image), typeof(Button));
+                btnObj.transform.SetParent(parent, false);
+            }
+
+            SetAnchors(btnObj.transform, minX, minY, maxX, maxY);
+
+            Image bg = btnObj.GetComponent<Image>();
+            if (bg == null) bg = btnObj.AddComponent<Image>();
+            bg.color = bgColor;
+            EditorUtility.SetDirty(bg);
+
+            Button btn = btnObj.GetComponent<Button>();
+            if (btn == null) btn = btnObj.AddComponent<Button>();
+            btn.targetGraphic = bg;
+            Navigation nav = btn.navigation;
+            nav.mode = Navigation.Mode.None;
+            btn.navigation = nav;
+            EditorUtility.SetDirty(btn);
+
+            Transform lblTf = btnObj.transform.Find("Label");
+            if (lblTf == null)
+            {
+                CreateVietnameseTmpText("Label", btnObj.transform, chosenFont, labelText, fontSize, textColor,
+                    TextAlignmentOptions.Center, 0.04f, 0.04f, 0.96f, 0.96f);
+            }
+            else if (lblTf.TryGetComponent(out TextMeshProUGUI existingTmp))
+            {
+                existingTmp.text = labelText;
+                existingTmp.fontSize = fontSize;
+                existingTmp.color = textColor;
+                AssignVietnameseFont(existingTmp, chosenFont);
+            }
+
+            return btn;
+        }
+
+        private static TMP_Text CreateVietnameseTmpText(
+            string name,
+            Transform parent,
+            TMP_FontAsset font,
+            string content,
+            float fontSize,
+            Color color,
+            TextAlignmentOptions alignment,
+            float minX,
+            float minY,
+            float maxX,
+            float maxY)
+        {
+            GameObject obj = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
+            obj.transform.SetParent(parent, false);
+            SetAnchors(obj.transform, minX, minY, maxX, maxY);
+
+            TextMeshProUGUI tmp = obj.GetComponent<TextMeshProUGUI>();
+            AssignVietnameseFont(tmp, font);
+            tmp.text = content;
+            tmp.fontSize = fontSize;
+            tmp.color = color;
+            tmp.alignment = alignment;
+            tmp.enableWordWrapping = true;
+            tmp.richText = true;
+            tmp.raycastTarget = false;
+            EditorUtility.SetDirty(tmp);
+            return tmp;
+        }
+
+        private static void AssignVietnameseFont(TextMeshProUGUI tmp, TMP_FontAsset font)
+        {
+            if (tmp == null || font == null) return;
+            tmp.font = font;
+            if (font.material != null) tmp.fontSharedMaterial = font.material;
+
+            SerializedObject so = new SerializedObject(tmp);
+            so.FindProperty("m_fontAsset").objectReferenceValue = font;
+            if (font.material != null) so.FindProperty("m_sharedMaterial").objectReferenceValue = font.material;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
 
         private static void EnsurePaperGrainOverlay(Transform canvasRoot, Texture2D grainTex, float multiplyStrength)
         {

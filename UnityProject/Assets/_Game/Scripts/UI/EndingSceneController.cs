@@ -21,6 +21,7 @@ namespace NgaBaHoaVang.UI
 
         [Header("Hiển thị CG & Lời dẫn chuyện")]
         [SerializeField] private Image cgImage;
+        [SerializeField] private CanvasGroup cgCanvasGroup;
         [SerializeField] private TMP_Text categoryBadgeText;
         [SerializeField] private TMP_Text endingTitleText;
         [SerializeField] private TMP_Text slideProgressText;
@@ -38,11 +39,21 @@ namespace NgaBaHoaVang.UI
         private int _currentSlideIndex;
         private bool _isTyping;
         private Coroutine _typingCoroutine;
+        private Coroutine _cgFadeCoroutine;
 
         private void Awake()
         {
             DisableButtonNavigation(nextSlideButton);
             DisableButtonNavigation(returnMenuButton);
+
+            if (cgImage != null && cgCanvasGroup == null)
+            {
+                cgCanvasGroup = cgImage.GetComponent<CanvasGroup>();
+                if (cgCanvasGroup == null)
+                {
+                    cgCanvasGroup = cgImage.gameObject.AddComponent<CanvasGroup>();
+                }
+            }
 
             if (nextSlideButton != null)
             {
@@ -115,6 +126,8 @@ namespace NgaBaHoaVang.UI
             EndingDataSO endingData = db != null ? db.GetEnding(targetType) : null;
             _slides.Clear();
 
+            AudioManager.Instance?.StopAmbience();
+
             if (endingData == null)
             {
                 if (categoryBadgeText != null) categoryBadgeText.text = "KẾT THÚC";
@@ -162,6 +175,13 @@ namespace NgaBaHoaVang.UI
             {
                 cgImage.sprite = slide.cgSprite;
                 cgImage.color = slide.cgSprite != null ? Color.white : new Color(0.11f, 0.14f, 0.13f, 1f);
+            }
+
+            if (cgCanvasGroup != null)
+            {
+                if (_cgFadeCoroutine != null) StopCoroutine(_cgFadeCoroutine);
+                cgCanvasGroup.alpha = 0f;
+                _cgFadeCoroutine = StartCoroutine(FadeInCgRoutine(0.35f));
             }
 
             if (slideProgressText != null)
@@ -212,12 +232,41 @@ namespace NgaBaHoaVang.UI
             _typingCoroutine = null;
         }
 
+        private IEnumerator FadeInCgRoutine(float duration)
+        {
+            float elapsed = 0f;
+            float safeDuration = Mathf.Max(0.05f, duration);
+            while (elapsed < safeDuration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                if (cgCanvasGroup != null)
+                {
+                    cgCanvasGroup.alpha = Mathf.Clamp01(elapsed / safeDuration);
+                }
+                yield return null;
+            }
+
+            if (cgCanvasGroup != null) cgCanvasGroup.alpha = 1f;
+            _cgFadeCoroutine = null;
+        }
+
         private void FinishTypingImmediately()
         {
             if (_typingCoroutine != null)
             {
                 StopCoroutine(_typingCoroutine);
                 _typingCoroutine = null;
+            }
+
+            // Đảm bảo bấm nhanh không bao giờ làm tranh CG bị kẹt alpha < 1
+            if (_cgFadeCoroutine != null)
+            {
+                StopCoroutine(_cgFadeCoroutine);
+                _cgFadeCoroutine = null;
+            }
+            if (cgCanvasGroup != null)
+            {
+                cgCanvasGroup.alpha = 1f;
             }
 
             if (narrationText != null)

@@ -33,6 +33,7 @@ namespace NgaBaHoaVang.UI
         [SerializeField] private LedgerUI ledgerUI;
         [SerializeField] private ConfirmDialogUI confirmDialogUI;
         [SerializeField] private CustomerStageUI customerStageUI;
+        [SerializeField] private SettingsUI settingsUI;
 
         private List<DialogueLineData> _currentLines;
         private int _currentIndex;
@@ -78,10 +79,12 @@ namespace NgaBaHoaVang.UI
             if (ledgerUI == null) ledgerUI = FindObjectOfType<LedgerUI>(true);
             if (confirmDialogUI == null) confirmDialogUI = FindObjectOfType<ConfirmDialogUI>(true);
             if (customerStageUI == null) customerStageUI = FindObjectOfType<CustomerStageUI>(true);
+            if (settingsUI == null) settingsUI = FindObjectOfType<SettingsUI>(true);
 
             return (ledgerUI != null && ledgerUI.IsOpen) ||
                    (confirmDialogUI != null && confirmDialogUI.IsOpen) ||
-                   (customerStageUI != null && customerStageUI.IsInspectPopupOpen);
+                   (customerStageUI != null && customerStageUI.IsInspectPopupOpen) ||
+                   (settingsUI != null && settingsUI.IsOpen);
         }
 
         /// <summary>

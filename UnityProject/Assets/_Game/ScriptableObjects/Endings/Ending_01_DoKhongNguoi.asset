@@ -23,7 +23,7 @@ MonoBehaviour:
     h\xF4m sau ti\u1EC7m v\u1EABn m\u1EDF c\u1EEDa, nh\u01B0ng ng\u01B0\u1EDDi \u0111\u1EE9ng
     sau qu\u1EA7y \u0111\xE3 kh\xF4ng c\xF2n l\xE0 ng\u01B0\u1EDDi s\u1ED1ng."
   galleryThumbnail: {fileID: 21300000, guid: 4daad0e7899731044bf9c5761f2393a1, type: 3}
-  endingBgm: {fileID: 0}
+  endingBgm: {fileID: 8300000, guid: 1b0095a56be19254caf01eecec415bad, type: 3}
   slides:
   - cgSprite: {fileID: 21300000, guid: 280c3f83ad09d364ebbde586db28206d, type: 3}
     narrationText: "Ng\u1ECDn n\u1EBFn cu\u1ED1i c\xF9ng tr\xEAn qu\u1EA7y v\u1EE5t

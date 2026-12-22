@@ -24,7 +24,7 @@ MonoBehaviour:
     b\u1EB7t v\xF4 \xE2m t\xEDn v\xE0 cu\u1ED1n S\u1ED5 H\xF3a V\xE0ng l\u1EA1i hi\u1EC7n
     d\xF2ng ch\u1EEF \u0111\u1EBFm ng\u01B0\u1EE3c cho n\u0103m sau."
   galleryThumbnail: {fileID: 21300000, guid: 0cb75fa3652e211429d21cc7f8c9999f, type: 3}
-  endingBgm: {fileID: 0}
+  endingBgm: {fileID: 8300000, guid: f66f912c6063af44fb7e4bbe62a04c30, type: 3}
   slides:
   - cgSprite: {fileID: 21300000, guid: 8e614b219a120c94782ab01a81c040c9, type: 3}
     narrationText: "\xC1nh n\u1EAFng s\u1EDBm ng\xE0y 16 th\xE1ng B\u1EA3y r\u1ECDi

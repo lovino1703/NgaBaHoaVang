@@ -26,7 +26,7 @@ MonoBehaviour:
     t\u1EF1 h\u1EE9a m\xF9a R\u1EB1m n\u0103m sau s\u1EBD \u0111\xF3n n\u1ED1t nh\u1EEFng
     ng\u01B0\u1EDDi c\xF2n s\xF3t l\u1EA1i."
   galleryThumbnail: {fileID: 21300000, guid: b5fffdf45e90f164f9a177f0b7a7be4c, type: 3}
-  endingBgm: {fileID: 0}
+  endingBgm: {fileID: 8300000, guid: f66f912c6063af44fb7e4bbe62a04c30, type: 3}
   slides:
   - cgSprite: {fileID: 21300000, guid: 69e5cbe8258f260448f1587904efcf84, type: 3}
     narrationText: "R\u1EA1ng s\xE1ng 16 th\xE1ng B\u1EA3y, t\xF4i \u0111em con dao

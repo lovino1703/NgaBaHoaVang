@@ -1,5 +1,7 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using NgaBaHoaVang.Core;
 using NgaBaHoaVang.Data;
 using NgaBaHoaVang.UI;
@@ -27,10 +29,14 @@ namespace NgaBaHoaVang.Gameplay
         [Header("Ảnh minh họa Popup chế tạo Đò Siêu Thoát (Đêm 5)")]
         [SerializeField] private Sprite liberationRecipeIllustration;
 
+        [Header("Hiệu ứng chuyển cảnh mở màn đầu Đêm")]
+        [SerializeField] private Image sceneFadeOverlay;
+
         private NightConfigSO _currentNightConfig;
         private int _currentCustomerIndex;
         private int _correctCountThisNight;
         private int _huongHoaEarnedThisNight;
+        private Coroutine _sceneFadeCoroutine;
 
         private void Start()
         {
@@ -121,6 +127,7 @@ namespace NgaBaHoaVang.Gameplay
 
             GameManager.Instance.SetGameState(GameState.NightIntro);
             GameEvents.RaiseNightStarted(_currentNightConfig.nightNumber);
+            PlayNightStartFadeIn(0.45f);
 
             // Mở khóa các ghi chép Sổ Hóa Vàng mặc định của đêm này trước khi lưu Checkpoint
             if (StoryFlagManager.Instance != null && _currentNightConfig.autoUnlockLedgerEntries != null)
@@ -199,7 +206,7 @@ namespace NgaBaHoaVang.Gameplay
                 !StoryFlagManager.Instance.HasCraftedOffering)
             {
                 StoryFlagManager.Instance.SetHasCraftedOffering(true);
-                AudioManager.Instance?.PlaySfx("liberate_chime");
+                AudioManager.Instance?.PlaySfx("boat_craft");
 
                 if (customerStageUI != null)
                 {
@@ -214,6 +221,34 @@ namespace NgaBaHoaVang.Gameplay
             }
 
             StartNextCustomer();
+        }
+
+        private void PlayNightStartFadeIn(float duration)
+        {
+            if (sceneFadeOverlay == null || !gameObject.activeInHierarchy) return;
+
+            if (_sceneFadeCoroutine != null) StopCoroutine(_sceneFadeCoroutine);
+            _sceneFadeCoroutine = StartCoroutine(SceneFadeInRoutine(Mathf.Max(0.05f, duration)));
+        }
+
+        private IEnumerator SceneFadeInRoutine(float duration)
+        {
+            sceneFadeOverlay.raycastTarget = false;
+            sceneFadeOverlay.gameObject.SetActive(true);
+            sceneFadeOverlay.color = new Color(0f, 0f, 0f, 1f);
+
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float a = 1f - Mathf.Clamp01(elapsed / duration);
+                sceneFadeOverlay.color = new Color(0f, 0f, 0f, a);
+                yield return null;
+            }
+
+            sceneFadeOverlay.color = new Color(0f, 0f, 0f, 0f);
+            sceneFadeOverlay.gameObject.SetActive(false);
+            _sceneFadeCoroutine = null;
         }
 
         /// <summary>

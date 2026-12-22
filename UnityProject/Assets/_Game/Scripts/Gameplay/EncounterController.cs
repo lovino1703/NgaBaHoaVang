@@ -106,12 +106,19 @@ namespace NgaBaHoaVang.Gameplay
                 customerStageUI?.SetRevealedVisuals(true);
             }
 
-            // Ẩn Chiếc Đò trên góc bàn đúng nhịp câu dẫn n4_c10_scape_03 khi thủ phạm ôm đò bước vào màn mưa
+            // Tiếng dao bấm & mặt dây chuyền rơi cạch xuống bàn gỗ ở cao trào Ép Khai Ông Ba Hào (Đêm 4)
+            if (string.Equals(line.dialogueId, "n4_c10_ep_04", StringComparison.OrdinalIgnoreCase))
+            {
+                AudioManager.Instance?.PlaySfx("evidence_drop");
+            }
+
+            // Ẩn Chiếc Đò trên góc bàn và phát âm thanh lời nguyền đúng nhịp câu dẫn n4_c10_scape_03
             if (_waitingToHideBoatOnScapegoatLine &&
                 string.Equals(line.dialogueId, "n4_c10_scape_03", StringComparison.OrdinalIgnoreCase))
             {
                 _waitingToHideBoatOnScapegoatLine = false;
                 customerStageUI?.RevealBoatTakenByCulprit();
+                AudioManager.Instance?.PlaySfx("scapegoat_curse");
             }
         }
 
@@ -346,6 +353,15 @@ namespace NgaBaHoaVang.Gameplay
                 isCorrect = CurrentCustomer.IsActionCorrect(action, selectedOffering);
                 if (isCorrect)
                 {
+                    if (action == DecisionAction.ServeOffering)
+                    {
+                        AudioManager.Instance?.PlaySfx("offer_serve");
+                    }
+                    else if (action == DecisionAction.Exorcise)
+                    {
+                        AudioManager.Instance?.PlaySfx("exorcise_banish");
+                    }
+
                     huongHoaGained = CurrentCustomer.huongHoaReward;
                     int exorciseBonus = action == DecisionAction.Exorcise ? 10 : 0;
                     int noTalismanBonus = (!UsedAnyTalisman && CurrentCustomer.noTalismanBonus > 0)
@@ -413,6 +429,7 @@ namespace NgaBaHoaVang.Gameplay
                 {
                     _waitingToHideBoatOnScapegoatLine = false;
                     customerStageUI?.RevealBoatTakenByCulprit();
+                    AudioManager.Instance?.PlaySfx("scapegoat_curse");
                 }
 
                 customerStageUI?.HideCustomer();
